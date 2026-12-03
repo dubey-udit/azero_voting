@@ -116,7 +116,7 @@ window.VOTECHAIN_CUSTOM_DEFAULTS = {
     ambientEffects: true,
   },
   brand: {
-    pageTitle: 'AZERO VoteChain – Integrity Demo 2026',
+    pageTitle: 'AZERO VoteChain – Vote for One',
     electionTitleOverride: '',
   },
   visibility: {

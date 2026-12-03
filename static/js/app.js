@@ -1,5 +1,5 @@
 /* ============================================================================
-   AZERO VoteChain – Integrity Demo 2026
+   AZERO VoteChain – Vote for One
    Interactive Frontend Controller across all 4 modules
    ============================================================================ */
 
@@ -130,6 +130,11 @@
       step: 1,
       ocrVerified: false,
       livenessVerified: false,
+      livenessBlinkCount: 0,
+      livenessRequiredBlinks: 2,
+      livenessTimers: [],
+      blinkMonitorTimer: null,
+      selfieCaptured: false,
       gpsVerified: false,
       geoCoords: null,
       verifiedVoter: null,
@@ -146,7 +151,7 @@
       title: '01. Voter Eligibility Verification & MongoDB Registry',
       summary:
         'Guides voters through document matching, simulated OCR extraction, camera liveness detection, and GPS geofence checks validated against stored records in MongoDB.',
-      inputs: 'Voter ID, Full Name, DOB, OCR Fields, Simulated Liveness & GPS Lock',
+      inputs: 'UniqueID Number, Full Name, DOB, OCR Fields, Simulated Liveness & GPS Lock',
       outputs: 'Verified voter flag (verified: true) in MongoDB voters collection',
       scope: 'Demo Simulation (OCR/Liveness/GPS simulated; MongoDB check real)',
     },
@@ -664,12 +669,49 @@
     window.VoteChainHelpDesk?.refreshPreflight();
   }
 
+  function clearLivenessTimers() {
+    if (Array.isArray(state.voterFlow.livenessTimers)) {
+      state.voterFlow.livenessTimers.forEach((id) => clearTimeout(id));
+      state.voterFlow.livenessTimers = [];
+    }
+    if (state.voterFlow.blinkMonitorTimer) {
+      clearInterval(state.voterFlow.blinkMonitorTimer);
+      state.voterFlow.blinkMonitorTimer = null;
+    }
+  }
+
+  function updateBlinkDotsUi(count) {
+    const safeCount = Math.max(0, Math.min(2, Number(count) || 0));
+    ['blinkDot1', 'simBlinkDot1'].forEach((id) => {
+      document.getElementById(id)?.classList.toggle('done', safeCount >= 1);
+    });
+    ['blinkDot2', 'simBlinkDot2'].forEach((id) => {
+      document.getElementById(id)?.classList.toggle('done', safeCount >= 2);
+    });
+    const counterEl = document.getElementById('livenessCameraCounter');
+    if (counterEl) {
+      counterEl.textContent = `Blinks: ${safeCount} / ${state.voterFlow.livenessRequiredBlinks}`;
+    }
+  }
+
   function resetVerificationChecksOnly() {
+    clearLivenessTimers();
     stopCameraStream();
     state.voterFlow.ocrVerified = false;
     state.voterFlow.livenessVerified = false;
+    state.voterFlow.livenessBlinkCount = 0;
+    state.voterFlow.selfieCaptured = false;
     state.voterFlow.gpsVerified = false;
     state.voterFlow.geoCoords = null;
+    updateBlinkDotsUi(0);
+    document.getElementById('livenessCameraWrap')?.classList.remove('approved');
+    document.getElementById('livenessCameraWrap')?.classList.add('hidden');
+    document.getElementById('livenessSimFrame')?.classList.add('hidden');
+    document.getElementById('livenessSelfieCanvas')?.classList.add('hidden');
+    document.getElementById('livenessVideo')?.classList.remove('hidden');
+    document.getElementById('retakeCameraBtn')?.classList.add('hidden');
+    document.getElementById('manualBlinkBtn')?.classList.remove('hidden');
+    document.getElementById('stopCameraBtn')?.classList.remove('hidden');
     updateSimCheckTile('tileOcr', 'statusOcr', false, 'detailOcr', t('voter.ocrDesc'));
     updateSimCheckTile('tileLiveness', 'statusLiveness', false, 'detailLiveness', t('voter.livenessDesc'));
     updateSimCheckTile('tileGps', 'statusGps', false, 'detailGps', t('voter.gpsDesc'));
@@ -716,14 +758,65 @@
     }, 650);
   }
 
-  function runSimulatedLiveness() {
-    stopCameraStream();
-    const stage = document.getElementById('livenessStage');
-    const simFrame = document.getElementById('livenessSimFrame');
-    const video = document.getElementById('livenessVideo');
+  function captureCameraSelfieSnapshot(video) {
+    const selfieCanvas = document.getElementById('livenessSelfieCanvas');
+    if (!selfieCanvas || !video || !video.videoWidth || !video.videoHeight) return false;
+    const ctx = selfieCanvas.getContext('2d');
+    if (!ctx) return false;
+    ctx.clearRect(0, 0, selfieCanvas.width, selfieCanvas.height);
+    ctx.drawImage(video, 0, 0, selfieCanvas.width, selfieCanvas.height);
+    selfieCanvas.classList.remove('hidden');
     video.classList.add('hidden');
-    simFrame.classList.remove('hidden');
-    stage.classList.remove('hidden');
+    state.voterFlow.selfieCaptured = true;
+    return true;
+  }
+
+  function recordLivenessBlink(source = 'camera') {
+    if (state.voterFlow.livenessVerified) return;
+    const next = Math.min(
+      state.voterFlow.livenessRequiredBlinks,
+      (state.voterFlow.livenessBlinkCount || 0) + 1
+    );
+    state.voterFlow.livenessBlinkCount = next;
+    updateBlinkDotsUi(next);
+
+    const hintEl = document.getElementById('livenessCameraHint');
+    const wrapEl = document.getElementById('livenessCameraWrap');
+
+    if (next < state.voterFlow.livenessRequiredBlinks) {
+      state.voterFlow.livenessVerified = false;
+      if (hintEl) {
+        hintEl.textContent = 'Blink 1 of 2 detected — blink one more time to capture & approve your selfie.';
+      }
+      updateSimCheckTile(
+        'tileLiveness',
+        'statusLiveness',
+        false,
+        'detailLiveness',
+        `Blink 1/2 recorded (${source}) — Waiting for 2nd eye blink before approving selfie.`
+      );
+      return;
+    }
+
+    // Strictly approve human selfie only once 2 blinks have been completed
+    clearLivenessTimers();
+    const video = document.getElementById('livenessVideo');
+    const captured = source === 'sim' ? false : captureCameraSelfieSnapshot(video);
+    stopCameraStream({ keepStage: true });
+
+    if (wrapEl && source !== 'sim') {
+      wrapEl.classList.add('approved');
+    }
+    document.getElementById('manualBlinkBtn')?.classList.add('hidden');
+    document.getElementById('stopCameraBtn')?.classList.add('hidden');
+    if (source !== 'sim') {
+      document.getElementById('retakeCameraBtn')?.classList.remove('hidden');
+    }
+    if (hintEl && source !== 'sim') {
+      hintEl.textContent = captured
+        ? '2/2 blinks verified — selfie captured & approved locally (raw video discarded).'
+        : '2/2 blinks verified — human selfie approved.';
+    }
 
     state.voterFlow.livenessVerified = true;
     updateSimCheckTile(
@@ -731,45 +824,245 @@
       'statusLiveness',
       true,
       'detailLiveness',
-      'Simulated blink & head-pose biometric check passed (0.98 score).'
+      source === 'sim'
+        ? '2/2 eye blinks verified (simulation) — liveness & selfie passed (0.98 score).'
+        : 'Live 2/2 eye-blink liveness verified — human selfie captured & approved.'
     );
   }
 
-  async function tryLiveCameraLiveness() {
+  function runSimulatedLiveness() {
+    clearLivenessTimers();
+    stopCameraStream();
     const stage = document.getElementById('livenessStage');
+    const cameraWrap = document.getElementById('livenessCameraWrap');
+    const simFrame = document.getElementById('livenessSimFrame');
+    const labelEl = document.getElementById('livenessProgressLabel');
+    const leftEye = document.getElementById('simEyeLeft');
+    const rightEye = document.getElementById('simEyeRight');
+
+    cameraWrap?.classList.add('hidden');
+    cameraWrap?.classList.remove('approved');
+    simFrame?.classList.remove('hidden');
+    stage.classList.remove('hidden');
+
+    state.voterFlow.livenessVerified = false;
+    state.voterFlow.livenessBlinkCount = 0;
+    state.voterFlow.selfieCaptured = false;
+    updateBlinkDotsUi(0);
+
+    if (labelEl) labelEl.textContent = 'Starting 2-blink liveness check (0/2)...';
+    updateSimCheckTile(
+      'tileLiveness',
+      'statusLiveness',
+      false,
+      'detailLiveness',
+      'Waiting for 2 eye blinks (0/2) before approving selfie...'
+    );
+
+    const pulseSimEyes = (close) => {
+      leftEye?.classList.toggle('closed', close);
+      rightEye?.classList.toggle('closed', close);
+    };
+    pulseSimEyes(false);
+
+    return new Promise((resolve) => {
+      const t1 = setTimeout(() => {
+        pulseSimEyes(true);
+      }, 300);
+      const t2 = setTimeout(() => {
+        pulseSimEyes(false);
+        recordLivenessBlink('sim');
+        if (labelEl) labelEl.textContent = 'Blink 1/2 detected — waiting for 2nd blink...';
+      }, 450);
+      const t3 = setTimeout(() => {
+        pulseSimEyes(true);
+      }, 840);
+      const t4 = setTimeout(() => {
+        pulseSimEyes(false);
+        recordLivenessBlink('sim');
+        if (labelEl) labelEl.textContent = 'Liveness verified: 2/2 eye blinks approved (0.98 confidence)';
+        resolve();
+      }, 990);
+      state.voterFlow.livenessTimers.push(t1, t2, t3, t4);
+    });
+  }
+
+  function startCameraBlinkDetector(video) {
+    const analysisCanvas = document.createElement('canvas');
+    analysisCanvas.width = 64;
+    analysisCanvas.height = 48;
+    const ctx = analysisCanvas.getContext('2d', { willReadFrequently: true });
+    if (!ctx) return;
+
+    let baselineStd = null;
+    let baselineForehead = null;
+    let dipStartedAt = 0;
+    let lastBlinkAt = 0;
+
+    state.voterFlow.blinkMonitorTimer = setInterval(() => {
+      if (!state.voterFlow.cameraStream || state.voterFlow.livenessVerified) {
+        clearLivenessTimers();
+        return;
+      }
+      if (!video || video.readyState < 2 || !video.videoWidth) return;
+
+      ctx.drawImage(video, 0, 0, analysisCanvas.width, analysisCanvas.height);
+      const frame = ctx.getImageData(0, 0, analysisCanvas.width, analysisCanvas.height).data;
+
+      // Sample eye-band rectangle (x: 16..48, y: 14..23) & forehead stabilizer band (x: 20..44, y: 6..12)
+      let eyeSum = 0;
+      let eyeSq = 0;
+      let eyeCount = 0;
+      for (let y = 14; y <= 23; y += 1) {
+        for (let x = 16; x <= 48; x += 1) {
+          const i = (y * analysisCanvas.width + x) * 4;
+          const lum = 0.299 * frame[i] + 0.587 * frame[i + 1] + 0.114 * frame[i + 2];
+          eyeSum += lum;
+          eyeSq += lum * lum;
+          eyeCount += 1;
+        }
+      }
+
+      let foreheadSum = 0;
+      let foreheadCount = 0;
+      for (let y = 6; y <= 11; y += 1) {
+        for (let x = 20; x <= 44; x += 1) {
+          const i = (y * analysisCanvas.width + x) * 4;
+          const lum = 0.299 * frame[i] + 0.587 * frame[i + 1] + 0.114 * frame[i + 2];
+          foreheadSum += lum;
+          foreheadCount += 1;
+        }
+      }
+
+      const eyeMean = eyeSum / Math.max(eyeCount, 1);
+      const eyeVar = Math.max(0, eyeSq / Math.max(eyeCount, 1) - eyeMean * eyeMean);
+      const eyeStd = Math.sqrt(eyeVar);
+      const foreheadMean = foreheadSum / Math.max(foreheadCount, 1);
+
+      if (baselineStd === null) {
+        baselineStd = eyeStd;
+        baselineForehead = foreheadMean;
+        return;
+      }
+
+      const lightingShift = Math.abs(foreheadMean - baselineForehead);
+      baselineForehead = baselineForehead * 0.9 + foreheadMean * 0.1;
+
+      // Ignore sudden room brightness changes or large camera shakes
+      if (lightingShift > 16) {
+        dipStartedAt = 0;
+        baselineStd = eyeStd;
+        return;
+      }
+
+      const now = Date.now();
+      const dipThreshold = baselineStd * 0.88;
+      const recoverThreshold = baselineStd * 0.94;
+
+      if (!dipStartedAt) {
+        if (eyeStd < dipThreshold && baselineStd > 6 && now - lastBlinkAt > 420) {
+          dipStartedAt = now;
+        } else {
+          baselineStd = baselineStd * 0.88 + eyeStd * 0.12;
+        }
+      } else {
+        const dipDuration = now - dipStartedAt;
+        if (eyeStd >= recoverThreshold && dipDuration >= 70 && dipDuration <= 650) {
+          dipStartedAt = 0;
+          lastBlinkAt = now;
+          recordLivenessBlink('camera');
+        } else if (dipDuration > 700) {
+          dipStartedAt = 0;
+          baselineStd = baselineStd * 0.7 + eyeStd * 0.3;
+        }
+      }
+    }, 75);
+  }
+
+  async function tryLiveCameraLiveness() {
+    clearLivenessTimers();
+    stopCameraStream();
+    const stage = document.getElementById('livenessStage');
+    const cameraWrap = document.getElementById('livenessCameraWrap');
     const simFrame = document.getElementById('livenessSimFrame');
     const video = document.getElementById('livenessVideo');
+    const selfieCanvas = document.getElementById('livenessSelfieCanvas');
+    const hintEl = document.getElementById('livenessCameraHint');
+
+    stage.classList.remove('hidden');
+    simFrame?.classList.add('hidden');
+    cameraWrap?.classList.remove('hidden', 'approved');
+    selfieCanvas?.classList.add('hidden');
+    video.classList.remove('hidden');
+    document.getElementById('retakeCameraBtn')?.classList.add('hidden');
+    document.getElementById('manualBlinkBtn')?.classList.remove('hidden');
+    document.getElementById('stopCameraBtn')?.classList.remove('hidden');
+
+    state.voterFlow.livenessVerified = false;
+    state.voterFlow.livenessBlinkCount = 0;
+    state.voterFlow.selfieCaptured = false;
+    updateBlinkDotsUi(0);
 
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      showToast('Camera API unavailable here — using simulated biometric liveness instead.');
-      runSimulatedLiveness();
-      return;
-    }
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ video: { width: 320, height: 240 } });
-      state.voterFlow.cameraStream = stream;
-      video.srcObject = stream;
-      video.classList.remove('hidden');
-      simFrame.classList.add('hidden');
-      stage.classList.remove('hidden');
-      state.voterFlow.livenessVerified = true;
+      if (hintEl) {
+        hintEl.textContent = 'Camera API unavailable in this browser context. Allow webcam on localhost/HTTPS or run 2-blink simulation.';
+      }
       updateSimCheckTile(
         'tileLiveness',
         'statusLiveness',
-        true,
+        false,
         'detailLiveness',
-        'Live camera feed active — simulated liveness frame captured.'
+        'Camera API unavailable — selfie NOT approved until 2 eye blinks are completed.'
       );
-    } catch {
-      showToast('Camera permission denied or unavailable — running simulated liveness.');
-      runSimulatedLiveness();
+      showToast('Camera API unavailable here — allow camera in a modern browser or click Simulate Liveness.');
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: 'user', width: { ideal: 320 }, height: { ideal: 240 } },
+        audio: false,
+      });
+      state.voterFlow.cameraStream = stream;
+      video.srcObject = stream;
+      await video.play().catch(() => {});
+
+      if (hintEl) {
+        hintEl.textContent = 'Camera live! Align eyes inside the dashed line and blink 2 times to approve selfie.';
+      }
+      updateSimCheckTile(
+        'tileLiveness',
+        'statusLiveness',
+        false,
+        'detailLiveness',
+        'Camera access granted — Waiting for 2 eye blinks (0/2) to capture & approve selfie.'
+      );
+      startCameraBlinkDetector(video);
+    } catch (err) {
+      const deniedMsg =
+        err && err.name === 'NotAllowedError'
+          ? 'Camera permission denied. Allow camera access in your browser bar and click Use Camera again.'
+          : 'No webcam accessible here. Connect/allow camera or use 2-blink Simulate Liveness.';
+      if (hintEl) hintEl.textContent = deniedMsg;
+      updateSimCheckTile(
+        'tileLiveness',
+        'statusLiveness',
+        false,
+        'detailLiveness',
+        `${deniedMsg} Selfie remains Pending until 2 blinks pass.`
+      );
+      showToast(deniedMsg, 'error');
     }
   }
 
-  function stopCameraStream() {
+  function stopCameraStream(opts = {}) {
+    clearLivenessTimers();
     if (state.voterFlow.cameraStream) {
       state.voterFlow.cameraStream.getTracks().forEach((tr) => tr.stop());
       state.voterFlow.cameraStream = null;
+    }
+    const video = document.getElementById('livenessVideo');
+    if (video && !opts.keepStage) {
+      video.srcObject = null;
     }
   }
 
@@ -818,6 +1111,7 @@
       dob: document.getElementById('inputDob').value.trim(),
       ocr_verified: state.voterFlow.ocrVerified,
       liveness_verified: state.voterFlow.livenessVerified,
+      liveness_blink_count: state.voterFlow.livenessBlinkCount || 0,
       gps_verified: state.voterFlow.gpsVerified,
       geo_coords: state.voterFlow.geoCoords,
     };
@@ -1759,6 +2053,24 @@
     document.getElementById('runOcrBtn').addEventListener('click', runSimulatedOcr);
     document.getElementById('runLivenessBtn').addEventListener('click', runSimulatedLiveness);
     document.getElementById('tryCameraBtn').addEventListener('click', tryLiveCameraLiveness);
+    document.getElementById('manualBlinkBtn')?.addEventListener('click', () => {
+      if (!state.voterFlow.cameraStream) {
+        showToast('Click Use Camera first to activate webcam for blink verification.', 'error');
+        return;
+      }
+      recordLivenessBlink('camera');
+    });
+    document.getElementById('retakeCameraBtn')?.addEventListener('click', tryLiveCameraLiveness);
+    document.getElementById('stopCameraBtn')?.addEventListener('click', () => {
+      stopCameraStream();
+      if (!state.voterFlow.livenessVerified) {
+        state.voterFlow.livenessBlinkCount = 0;
+        updateBlinkDotsUi(0);
+        document.getElementById('livenessCameraWrap')?.classList.add('hidden');
+        document.getElementById('livenessStage')?.classList.add('hidden');
+        updateSimCheckTile('tileLiveness', 'statusLiveness', false, 'detailLiveness', t('voter.livenessDesc'));
+      }
+    });
     document.getElementById('runGpsBtn').addEventListener('click', runSimulatedGps);
     document.getElementById('testGpsSpoofBtn').addEventListener('click', runOutOfZoneGpsTest);
     document.getElementById('toggleGpsDashboardBtn').addEventListener('click', () => {
@@ -1942,13 +2254,13 @@
         return {
           ok: true,
           params: { voter_id: matched.voter_id },
-          message: `Formatted Voter ID to ${matched.voter_id}.`,
+          message: `Formatted UniqueID Number to ${matched.voter_id}.`,
         };
       }
       case 'sync_profile_fields': {
         const matched = findMatchedVoterFromInputs();
         if (!matched) {
-          return { ok: false, message: 'Enter or select a registered Voter ID first so MongoDB fields can sync.' };
+          return { ok: false, message: 'Enter or select a registered UniqueID Number first so MongoDB fields can sync.' };
         }
         document.getElementById('inputVoterId').value = matched.voter_id;
         document.getElementById('inputFullName').value = matched.full_name;
@@ -1968,20 +2280,23 @@
         switchModule('voter');
         setVoterStep(1);
         document.getElementById('step1Feedback')?.classList.add('hidden');
-        if (!state.voterFlow.livenessVerified) runSimulatedLiveness();
         if (!state.voterFlow.gpsVerified) runSimulatedGps();
         if (!state.voterFlow.ocrVerified) {
           runSimulatedOcr();
+        }
+        if (!state.voterFlow.livenessVerified) {
+          await runSimulatedLiveness();
+        } else if (!state.voterFlow.ocrVerified) {
           await new Promise((r) => setTimeout(r, 700));
         }
-        return { ok: true, message: 'Completed all pending Step 1 checks (OCR, Liveness, GPS).' };
+        return { ok: true, message: 'Completed all pending Step 1 checks (OCR, 2-blink Liveness, GPS).' };
       }
       case 'use_sandbox_liveness': {
         switchModule('voter');
         setVoterStep(1);
-        runSimulatedLiveness();
+        await runSimulatedLiveness();
         document.getElementById('step1Feedback')?.classList.add('hidden');
-        return { ok: true, message: 'Completed simulated biometric liveness check without requiring webcam permissions.' };
+        return { ok: true, message: 'Completed simulated 2-blink biometric liveness check without requiring webcam permissions.' };
       }
       case 'recalibrate_gps': {
         switchModule('voter');

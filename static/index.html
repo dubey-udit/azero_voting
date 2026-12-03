@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AZERO VoteChain – Integrity Demo 2026</title>
+  <title>AZERO VoteChain – Vote for One</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -35,7 +35,7 @@
         <div>
           <div class="brand-title-row">
             <span class="brand-name" id="brandNameText" data-i18n="header.brandName">AZERO VoteChain</span>
-            <span class="badge badge-demo" data-i18n="header.demoBadge">Integrity Demo 2026</span>
+            <span class="badge badge-demo" data-i18n="header.demoBadge">Vote for One</span>
           </div>
           <p class="brand-subtitle" data-i18n="header.tagline">One person, one anonymous credential, one secure vote, one verifiable proof.</p>
         </div>
@@ -216,7 +216,6 @@
               <p class="lead" data-i18n="voter.subtitle">Complete simulated eligibility checks verified against MongoDB records, receive an unlinkable anonymous credential, and cast a masked ballot with a verifiable receipt.</p>
             </div>
             <div class="header-actions">
-              <button type="button" class="btn btn-secondary btn-sm" id="voterOpenHelpDeskBtn" data-i18n="helpDesk.triggerBtn">AI Voting Help Desk</button>
               <button type="button" class="btn btn-ghost btn-sm" id="resetVoterJourneyBtn" data-i18n="voter.newSession">New Voter Session</button>
             </div>
           </div>
@@ -273,7 +272,7 @@
 
                 <form id="voterDocForm" class="form-stack">
                   <div class="form-row">
-                    <label for="inputVoterId" data-i18n="voter.voterIdLabel">Voter ID Number</label>
+                    <label for="inputVoterId" data-i18n="voter.voterIdLabel">UniqueID Number</label>
                     <input id="inputVoterId" type="text" value="IND-2026-8841" required placeholder="e.g. IND-2026-8841" />
                   </div>
                   <div class="form-row">
@@ -337,7 +336,7 @@
                         <span data-i18n="voter.ocrTitle">Simulated OCR Document Extraction</span>
                         <span class="status-pill pending" id="statusOcr" data-i18n="status.pending">Pending</span>
                       </div>
-                      <p id="detailOcr" data-i18n="voter.ocrDesc">Extracts Voter ID, Name, and DOB fields for MongoDB cross-verification.</p>
+                      <p id="detailOcr" data-i18n="voter.ocrDesc">Extracts UniqueID Number, Name, and DOB fields for MongoDB cross-verification.</p>
                     </div>
                     <button type="button" class="btn btn-secondary btn-sm" id="runOcrBtn" data-i18n="voter.runOcrBtn">Run OCR Scan</button>
                   </div>
@@ -349,17 +348,47 @@
                         <span data-i18n="voter.livenessTitle">Camera-Based Liveness Check</span>
                         <span class="status-pill pending" id="statusLiveness" data-i18n="status.pending">Pending</span>
                       </div>
-                      <p id="detailLiveness" data-i18n="voter.livenessDesc">Simulated facial-liveness detection (supports live browser camera or sandbox simulation).</p>
+                      <p id="detailLiveness" data-i18n="voter.livenessDesc">Requires 2 eye blinks via live camera (or 2-blink simulation) before approving selfie.</p>
                       <div class="liveness-stage hidden" id="livenessStage">
-                        <video id="livenessVideo" autoplay playsinline muted class="liveness-video hidden"></video>
-                        <div class="liveness-sim-frame" id="livenessSimFrame">
+                        <div class="liveness-camera-wrap hidden" id="livenessCameraWrap">
+                          <div class="liveness-video-box" id="livenessVideoBox">
+                            <video id="livenessVideo" autoplay playsinline muted class="liveness-video"></video>
+                            <svg viewBox="0 0 220 165" class="liveness-guide-svg" aria-hidden="true">
+                              <ellipse cx="110" cy="82" rx="48" ry="62" stroke="#00E5A3" stroke-width="1.6" stroke-dasharray="5 4" fill="none" />
+                              <line x1="80" y1="68" x2="140" y2="68" stroke="#38BDF8" stroke-width="1" stroke-dasharray="3 3" opacity="0.7" />
+                            </svg>
+                            <canvas id="livenessSelfieCanvas" width="220" height="165" class="liveness-selfie-canvas hidden"></canvas>
+                          </div>
+                          <div class="liveness-hud">
+                            <div class="blink-progress-row">
+                              <div class="blink-dots" aria-label="Blink progress">
+                                <span class="blink-dot" id="blinkDot1" title="Blink 1"></span>
+                                <span class="blink-dot" id="blinkDot2" title="Blink 2"></span>
+                              </div>
+                              <span class="blink-counter-badge" id="livenessCameraCounter">Blinks: 0 / 2</span>
+                            </div>
+                            <p class="liveness-hud-hint" id="livenessCameraHint">Look at camera &amp; blink naturally 2 times to approve selfie.</p>
+                            <div class="liveness-hud-actions">
+                              <button type="button" class="btn btn-secondary btn-xs" id="manualBlinkBtn" title="Tap if lighting prevents automatic blink detection">Register Blink</button>
+                              <button type="button" class="btn btn-ghost btn-xs hidden" id="retakeCameraBtn">Retake</button>
+                              <button type="button" class="btn btn-ghost btn-xs" id="stopCameraBtn">Stop Camera</button>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="liveness-sim-frame hidden" id="livenessSimFrame">
                           <svg viewBox="0 0 120 80" class="face-mesh-svg">
-                            <ellipse cx="60" cy="40" rx="22" ry="28" stroke="#00E5A3" stroke-width="1.6" stroke-dasharray="4 3"/>
-                            <circle cx="51" cy="34" r="2.2" fill="#38BDF8"/>
-                            <circle cx="69" cy="34" r="2.2" fill="#38BDF8"/>
-                            <path d="M52 49c4 3 12 3 16 0" stroke="#00E5A3" stroke-width="1.8" stroke-linecap="round"/>
+                            <ellipse cx="60" cy="40" rx="22" ry="28" stroke="#00E5A3" stroke-width="1.6" stroke-dasharray="4 3" fill="none"/>
+                            <ellipse id="simEyeLeft" class="sim-eye" cx="51" cy="34" rx="2.6" ry="2.6" fill="#38BDF8"/>
+                            <ellipse id="simEyeRight" class="sim-eye" cx="69" cy="34" rx="2.6" ry="2.6" fill="#38BDF8"/>
+                            <path d="M52 49c4 3 12 3 16 0" stroke="#00E5A3" stroke-width="1.8" stroke-linecap="round" fill="none"/>
                           </svg>
-                          <span id="livenessProgressLabel">Liveness verified (0.98 confidence)</span>
+                          <div class="liveness-sim-copy">
+                            <div class="blink-dots">
+                              <span class="blink-dot" id="simBlinkDot1"></span>
+                              <span class="blink-dot" id="simBlinkDot2"></span>
+                            </div>
+                            <span id="livenessProgressLabel">Waiting for 2 eye blinks (0/2)...</span>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -507,7 +536,7 @@
 
                 <div class="privacy-callout">
                   <strong data-i18n="voter.privacyGuaranteeTitle">Zero-Linkage Commitment</strong>
-                  <p data-i18n="voter.privacyGuaranteeDesc">Even a database administrator inspecting the ballots collection sees only the commitment hash and nullifier—never your name or Voter ID.</p>
+                  <p data-i18n="voter.privacyGuaranteeDesc">Even a database administrator inspecting the ballots collection sees only the commitment hash and nullifier—never your name or UniqueID Number.</p>
                 </div>
               </div>
             </div>
@@ -812,7 +841,7 @@
                 <table class="data-table">
                   <thead>
                     <tr>
-                      <th data-i18n="admin.colVoterId">Voter ID</th>
+                      <th data-i18n="admin.colVoterId">UniqueID Number</th>
                       <th data-i18n="admin.colName">Name</th>
                       <th data-i18n="admin.colStatus">Verification</th>
                       <th data-i18n="admin.colBallotLink">Ballot Link</th>
@@ -1078,7 +1107,7 @@
             <div class="glass-card scope-card-demo">
               <div class="card-head">
                 <div>
-                  <h2 data-i18n="arch.demoScopeTitle">Current Integrity Demo 2026 (Simulated &amp; Local)</h2>
+                  <h2 data-i18n="arch.demoScopeTitle">Current Vote for One (Simulated &amp; Local)</h2>
                   <p class="card-sub" data-i18n="arch.demoScopeSub">Active functional prototype built for transparent verification walkthroughs.</p>
                 </div>
                 <span class="badge badge-amber" data-i18n="arch.demoModeBadge">DEMO MODE</span>
@@ -1321,7 +1350,7 @@
           <span class="cust-group-title">Brand &amp; Election Title</span>
           <div class="cust-field">
             <label for="custPageTitleInput">Browser Tab Title</label>
-            <input type="text" id="custPageTitleInput" class="cust-input" placeholder="AZERO VoteChain – Integrity Demo 2026" />
+            <input type="text" id="custPageTitleInput" class="cust-input" placeholder="AZERO VoteChain – Vote for One" />
           </div>
           <div class="cust-field">
             <label for="custElectionTitleInput">Sidebar Election Title Override</label>

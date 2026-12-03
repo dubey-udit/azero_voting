@@ -55,7 +55,7 @@
       ],
       actionsDone: {
         run_diagnostics: 'Live voting session diagnostics refreshed.',
-        fix_voter_id_format: 'Formatted Voter ID to {voter_id}.',
+        fix_voter_id_format: 'Formatted UniqueID Number to {voter_id}.',
         sync_profile_fields: 'Synced {name} ({voter_id}) from MongoDB & completed OCR.',
         run_missing_checks: 'Completed all pending Step 1 checks (OCR, Liveness, GPS).',
         use_sandbox_liveness: 'Completed simulated biometric liveness check without webcam permissions.',
@@ -710,10 +710,6 @@
       } else {
         closePanel();
       }
-    });
-
-    document.getElementById('voterOpenHelpDeskBtn')?.addEventListener('click', () => {
-      openPanel('');
     });
 
     document.getElementById('closeHelpDeskBtn')?.addEventListener('click', closePanel);

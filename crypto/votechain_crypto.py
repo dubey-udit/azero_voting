@@ -1,4 +1,4 @@
-"""Cryptographic primitives for AZERO VoteChain – Integrity Demo 2026.
+"""Cryptographic primitives for AZERO VoteChain – Vote for One.
 
 Implements deterministic SHA-256 hashing, anonymous credential separation,
 masked ballot commitments, append-only hash chaining, and server-side

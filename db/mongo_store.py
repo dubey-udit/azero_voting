@@ -1,4 +1,4 @@
-"""MongoDB-compatible persistence layer for AZERO VoteChain – Integrity Demo 2026.
+"""MongoDB-compatible persistence layer for AZERO VoteChain – Vote for One.
 
 Uses PyMongo when MONGODB_URI is set and pymongo is installed; otherwise
 operates seamlessly on a structured local MongoDB-style JSON document store
@@ -13,6 +13,7 @@ import math
 import os
 import re
 import secrets
+import tempfile
 import threading
 import urllib.parse
 import urllib.request
@@ -483,10 +484,23 @@ class VoteChainStore:
 
     def __init__(self, data_file: Path | None = None) -> None:
         self._lock = threading.RLock()
-        self.data_file = data_file or (
-            Path(__file__).resolve().parent.parent / "data" / "votechain_mongodb.json"
-        )
-        self.data_file.parent.mkdir(parents=True, exist_ok=True)
+        if data_file is not None:
+            self.data_file = data_file
+        elif os.environ.get("VOTECHAIN_DATA_FILE", "").strip():
+            self.data_file = Path(os.environ["VOTECHAIN_DATA_FILE"].strip())
+        elif os.environ.get("VERCEL") or os.environ.get("AWS_LAMBDA_FUNCTION_NAME"):
+            self.data_file = Path(tempfile.gettempdir()) / "votechain_mongodb.json"
+        else:
+            self.data_file = (
+                Path(__file__).resolve().parent.parent / "data" / "votechain_mongodb.json"
+            )
+        try:
+            self.data_file.parent.mkdir(parents=True, exist_ok=True)
+            if data_file is None and not os.access(self.data_file.parent, os.W_OK):
+                raise PermissionError("Target data directory is read-only")
+        except OSError:
+            self.data_file = Path(tempfile.gettempdir()) / "votechain_mongodb.json"
+            self.data_file.parent.mkdir(parents=True, exist_ok=True)
         self.mongo_uri = os.environ.get("MONGODB_URI", "").strip()
         self.mongo_db_name = os.environ.get("MONGODB_DB", "azero_votechain_2026").strip()
         self._mongo_client = None
@@ -1026,6 +1040,13 @@ class VoteChainStore:
             liveness_passed = bool(payload.get("liveness_verified", False))
             gps_passed = bool(payload.get("gps_verified", False))
             geo_coords = payload.get("geo_coords") or {}
+            raw_blinks = payload.get("liveness_blink_count")
+            blink_count: int | None = None
+            if raw_blinks is not None:
+                try:
+                    blink_count = int(raw_blinks)
+                except (TypeError, ValueError):
+                    blink_count = 0
 
             state = self._read_state()
             cfg = state["election_config"]
@@ -1036,7 +1057,7 @@ class VoteChainStore:
             if not voter:
                 return 404, {
                     "verified": False,
-                    "error": "Voter ID not found in MongoDB voter registry.",
+                    "error": "UniqueID Number not found in MongoDB voter registry.",
                     "checks": {"mongodb_match": False},
                 }
 
@@ -1064,11 +1085,31 @@ class VoteChainStore:
             if not (ocr_passed and liveness_passed and gps_passed):
                 return 400, {
                     "verified": False,
-                    "error": "Complete all simulated verification stages (OCR, Liveness, GPS) before proceeding.",
+                    "error": (
+                        f"Liveness selfie requires 2 eye blinks ({blink_count}/2 recorded)."
+                        if (ocr_passed and gps_passed and not liveness_passed and blink_count is not None and blink_count < 2)
+                        else "Complete all simulated verification stages (OCR, Liveness, GPS) before proceeding."
+                    ),
                     "checks": {
                         "mongodb_match": True,
                         "ocr_verified": ocr_passed,
                         "liveness_verified": liveness_passed,
+                        "liveness_blink_count": blink_count,
+                        "required_blinks": 2,
+                        "gps_verified": gps_passed,
+                    },
+                }
+
+            if blink_count is not None and blink_count < 2:
+                return 400, {
+                    "verified": False,
+                    "error": f"Liveness selfie rejected: please blink 2 times ({blink_count}/2 recorded) before approval.",
+                    "checks": {
+                        "mongodb_match": True,
+                        "ocr_verified": ocr_passed,
+                        "liveness_verified": False,
+                        "liveness_blink_count": blink_count,
+                        "required_blinks": 2,
                         "gps_verified": gps_passed,
                     },
                 }
@@ -1156,9 +1197,10 @@ class VoteChainStore:
                     "mongodb_match": True,
                     "ocr_verified": True,
                     "liveness_verified": True,
+                    "liveness_blink_count": blink_count if blink_count is not None else 2,
                     "gps_verified": True,
                     "geo_coords": geo_coords or voter["allowed_geo"],
-                    "simulation_notice": "OCR, liveness, and GPS checks are simulated for Integrity Demo 2026.",
+                    "simulation_notice": "OCR, liveness, and GPS checks are simulated for Vote for One.",
                 },
             }
 
@@ -1393,7 +1435,7 @@ class VoteChainStore:
                 "block_index": ballot_block["index"],
                 "block_hash": ballot_block["block_hash"],
                 "committed_at": now,
-                "privacy_guarantee": "No voter name, Voter ID, or personal identity stored with this ballot (seat-level aggregate code only).",
+                "privacy_guarantee": "No voter name, UniqueID Number, or personal identity stored with this ballot (seat-level aggregate code only).",
             }
             return 201, {"receipt": receipt, "audit_block": ballot_block}
 

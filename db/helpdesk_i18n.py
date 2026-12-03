@@ -243,6 +243,10 @@ INTENT_KEYWORDS: dict[str, tuple[str, ...]] = {
         "unregistered",
         "missing id",
         "wrong id",
+        "missing uniqueid",
+        "wrong uniqueid",
+        "uniqueid not found",
+        "unique id not found",
         "नहीं मिला",
         "पंजीकृत नहीं",
         "পাওয়া যায়নি",
@@ -461,9 +465,9 @@ HELPDESK_MESSAGES: dict[str, dict[str, dict[str, Any]]] = {
         },
         "CREDENTIAL_ALREADY_ISSUED": {
             "title": "Anonymous Credential Already Issued for This Voter",
-            "diagnosis": "MongoDB shows Voter ID {voter_id} already claimed its one-time anonymous credential.",
+            "diagnosis": "MongoDB shows UniqueID Number {voter_id} already claimed its one-time anonymous credential.",
             "steps": [
-                "For election security, a second anonymous credential cannot be issued to the same Voter ID.",
+                "For election security, a second anonymous credential cannot be issued to the same UniqueID Number.",
                 "Click 'Load Eligible Unvoted Profile' below to demonstrate a fresh voter journey, or inspect blocked attempts in Module 02/03.",
             ],
             "note": "MongoDB records credential_issued: true strictly to block duplicate claims—without storing the credential or nullifier.",
@@ -475,7 +479,7 @@ HELPDESK_MESSAGES: dict[str, dict[str, dict[str, Any]]] = {
                 "Click 'Use Sandbox Liveness Check' below to complete simulated blink/head-pose verification without webcam hardware.",
                 "Or grant browser camera permission in your address bar and retry 'Use Camera'.",
             ],
-            "note": "Camera liveness in Integrity Demo 2026 is simulated locally and never stores biometric video frames.",
+            "note": "Camera liveness in Vote for One is simulated locally and never stores biometric video frames.",
         },
         "ACCESSIBILITY_LANGUAGE": {
             "title": "Language, Readability & Accessibility Support",
@@ -502,13 +506,13 @@ HELPDESK_MESSAGES: dict[str, dict[str, dict[str, Any]]] = {
                 "Copy your Ballot Commitment Hash from Step 4 (or print the receipt).",
                 "Open Module 03 (Auditor Explorer) to confirm your commitment is included in the immutable hash trail.",
             ],
-            "note": "Neither administrators nor auditors can trace a ballot commitment hash back to your name or Voter ID.",
+            "note": "Neither administrators nor auditors can trace a ballot commitment hash back to your name or UniqueID Number.",
         },
         "OCR_SCAN_ISSUE": {
             "title": "Document Scan & OCR Extraction Fix",
-            "diagnosis": "Simulated OCR extracts Voter ID, Full Legal Name, and Date of Birth directly from the submitted documentation preview.",
+            "diagnosis": "Simulated OCR extracts UniqueID Number, Full Legal Name, and Date of Birth directly from the submitted documentation preview.",
             "steps": [
-                "Confirm your Voter ID, Full Legal Name, and DOB match MongoDB before scanning.",
+                "Confirm your UniqueID Number, Full Legal Name, and DOB match MongoDB before scanning.",
                 "Click 'Auto-Run Missing Checks' or 'Sync MongoDB Name & DOB + OCR' below to complete extraction.",
             ],
             "note": "In production, certified government e-KYC OCR validates physical credentials.",
@@ -541,19 +545,19 @@ HELPDESK_MESSAGES: dict[str, dict[str, dict[str, Any]]] = {
             "note": "Out-of-zone attempts are audited as integrity alerts; this demo lets you recalibrate back into your registered zone.",
         },
         "VOTER_ID_FORMAT": {
-            "title": "Voter ID Formatting Corrected",
-            "diagnosis": "Entered ID '{voter_id}' matches registered Voter ID '{hint}' once standard hyphens/casing are applied.",
+            "title": "UniqueID Number Formatting Corrected",
+            "diagnosis": "Entered ID '{voter_id}' matches registered UniqueID Number '{hint}' once standard hyphens/casing are applied.",
             "steps": [
-                "Apply the canonical formatted Voter ID ({hint}) and sync fields.",
+                "Apply the canonical formatted UniqueID Number ({hint}) and sync fields.",
                 "Run any remaining checks and verify eligibility against MongoDB.",
             ],
             "note": "Canonical uppercase hyphenated IDs (e.g. IND-2026-8841) ensure deterministic registry lookup.",
         },
         "VOTER_NOT_FOUND": {
-            "title": "Voter ID Not Found in MongoDB Registry",
+            "title": "UniqueID Number Not Found in MongoDB Registry",
             "diagnosis": "No voter record matching '{voter_id}' was found in the MongoDB voter registry.",
             "steps": [
-                "Double-check your Voter ID format (example: IND-2026-8841) for missing hyphens or typos.",
+                "Double-check your UniqueID Number format (example: IND-2026-8841) for missing hyphens or typos.",
                 "If you are a new voter, an Admin must add you via Module 02 -> '+ Register Voter', or click below to load an eligible voter profile.",
             ],
             "note": "Unregistered identities cannot obtain anonymous credentials until added to the verified registry.",
@@ -569,7 +573,7 @@ HELPDESK_MESSAGES: dict[str, dict[str, dict[str, Any]]] = {
         },
         "DOCUMENT_MISMATCH": {
             "title": "Submitted Name / Date of Birth Mismatch",
-            "diagnosis": "Your {fields} did not match the authoritative MongoDB record for Voter ID {voter_id}.",
+            "diagnosis": "Your {fields} did not match the authoritative MongoDB record for UniqueID Number {voter_id}.",
             "steps": [
                 "Verify exact spelling and YYYY-MM-DD Date of Birth format.",
                 "Click 'Sync MongoDB Name & DOB + OCR' below to align form fields automatically.",

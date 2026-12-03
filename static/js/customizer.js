@@ -37,7 +37,7 @@
         layout: 'sidebar-left',
         ambientEffects: true,
       },
-      brand: { pageTitle: 'AZERO VoteChain – Integrity Demo 2026', electionTitleOverride: '' },
+      brand: { pageTitle: 'AZERO VoteChain – Vote for One', electionTitleOverride: '' },
       visibility: { showScopePill: true, showSidebarCards: true, showNavBadges: true },
       textOverrides: { en: {}, hi: {}, bn: {}, te: {} },
     };
@@ -677,7 +677,7 @@ window.VOTECHAIN_CUSTOM_DEFAULTS = ${serialized};
 
     document.getElementById('custPageTitleInput')?.addEventListener('input', (e) => {
       config.brand.pageTitle = e.target.value;
-      document.title = e.target.value.trim() || 'AZERO VoteChain – Integrity Demo 2026';
+      document.title = e.target.value.trim() || 'AZERO VoteChain – Vote for One';
       saveConfig();
     });
 

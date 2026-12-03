@@ -1,8 +1,9 @@
-"""Automated tests for AZERO VoteChain – Integrity Demo 2026."""
+"""Automated tests for AZERO VoteChain – Vote for One."""
 
 from __future__ import annotations
 
 import json
+import os
 import tempfile
 import threading
 import unittest
@@ -718,6 +719,64 @@ class TestVoteChainHTTPAPI(unittest.TestCase):
             self.assertEqual(code, 200)
             self.assertEqual(res["lang"], lang)
             self.assertEqual(res["issue_code"], expected_code)
+
+    def test_vercel_serverless_store_fallback_and_handler(self) -> None:
+        from http.server import BaseHTTPRequestHandler
+        from api.index import handler as vercel_handler
+
+        self.assertTrue(issubclass(vercel_handler, BaseHTTPRequestHandler))
+
+        old_vercel = os.environ.get("VERCEL")
+        os.environ["VERCEL"] = "1"
+        try:
+            serverless_store = VoteChainStore()
+            self.assertEqual(serverless_store.data_file.name, "votechain_mongodb.json")
+            self.assertTrue(serverless_store.data_file.exists())
+            ov = serverless_store.get_overview()
+            self.assertEqual(ov["election"]["state"], "active")
+        finally:
+            if old_vercel is None:
+                os.environ.pop("VERCEL", None)
+            else:
+                os.environ["VERCEL"] = old_vercel
+
+    def test_liveness_requires_two_eye_blinks_before_approval(self) -> None:
+        base_payload = {
+            "voter_id": "IND-2026-7732",
+            "full_name": "Karthik Reddy",
+            "dob": "1989-08-03",
+            "ocr_verified": True,
+            "liveness_verified": True,
+            "gps_verified": True,
+        }
+
+        status_zero, data_zero = self._request(
+            "/api/voter/verify",
+            method="POST",
+            payload={**base_payload, "liveness_verified": False, "liveness_blink_count": 0},
+        )
+        self.assertEqual(status_zero, 400)
+        self.assertFalse(data_zero["verified"])
+        self.assertIn("2 eye blinks", data_zero["error"])
+
+        status_one, data_one = self._request(
+            "/api/voter/verify",
+            method="POST",
+            payload={**base_payload, "liveness_blink_count": 1},
+        )
+        self.assertEqual(status_one, 400)
+        self.assertFalse(data_one["verified"])
+        self.assertEqual(data_one["checks"]["liveness_blink_count"], 1)
+        self.assertIn("2 times", data_one["error"])
+
+        status_two, data_two = self._request(
+            "/api/voter/verify",
+            method="POST",
+            payload={**base_payload, "liveness_blink_count": 2},
+        )
+        self.assertEqual(status_two, 200)
+        self.assertTrue(data_two["verified"])
+        self.assertEqual(data_two["checks"]["liveness_blink_count"], 2)
 
 
 if __name__ == "__main__":

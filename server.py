@@ -1,4 +1,4 @@
-"""HTTP server and REST API for AZERO VoteChain – Integrity Demo 2026."""
+"""HTTP server and REST API for AZERO VoteChain – Vote for One."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ import json
 import mimetypes
 import os
 import sys
+import threading
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -21,6 +22,18 @@ from db.mongo_store import VoteChainStore  # noqa: E402
 
 STATIC_DIR = BASE_DIR / "static"
 CONTRACT_FILE = BASE_DIR / "contracts" / "azero_votechain" / "lib.rs"
+
+_SHARED_STORE_LOCK = threading.Lock()
+_SHARED_STORE: VoteChainStore | None = None
+
+
+def get_shared_store() -> VoteChainStore:
+    """Return a lazily initialized shared store instance for serverless handlers."""
+    global _SHARED_STORE
+    with _SHARED_STORE_LOCK:
+        if _SHARED_STORE is None:
+            _SHARED_STORE = VoteChainStore()
+        return _SHARED_STORE
 
 
 class VoteChainHTTPServer(ThreadingHTTPServer):
@@ -41,6 +54,12 @@ class VoteChainRequestHandler(BaseHTTPRequestHandler):
     def log_message(self, format: str, *args: Any) -> None:
         # Keep console output clean and informative
         sys.stdout.write(f"[VoteChain] {self.address_string()} - {format % args}\n")
+
+    def _get_store(self) -> VoteChainStore:
+        store = getattr(self.server, "store", None) if getattr(self, "server", None) else None
+        if store is None:
+            store = get_shared_store()
+        return store
 
     def _send_json(self, status: int, data: Any) -> None:
         body = json.dumps(data, ensure_ascii=False).encode("utf-8")
@@ -184,7 +203,7 @@ class VoteChainRequestHandler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:
         parsed = urlparse(self.path)
         path = parsed.path
-        store: VoteChainStore = self.server.store  # type: ignore[attr-defined]
+        store = self._get_store()
 
         if path == "/api/overview":
             self._send_json(HTTPStatus.OK, store.get_overview())
@@ -255,7 +274,7 @@ class VoteChainRequestHandler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:
         path = urlparse(self.path).path
-        store: VoteChainStore = self.server.store  # type: ignore[attr-defined]
+        store = self._get_store()
         body = self._read_json_body()
         if body is None:
             return
@@ -326,13 +345,13 @@ def create_server(host: str = "127.0.0.1", port: int = 8086) -> VoteChainHTTPSer
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run AZERO VoteChain – Integrity Demo 2026")
+    parser = argparse.ArgumentParser(description="Run AZERO VoteChain – Vote for One")
     parser.add_argument("--host", default=os.environ.get("VOTECHAIN_HOST", "127.0.0.1"))
     parser.add_argument("--port", type=int, default=int(os.environ.get("PORT", "8086")))
     args = parser.parse_args()
 
     server = create_server(host=args.host, port=args.port)
-    print(f"AZERO VoteChain – Integrity Demo 2026 running at http://{args.host}:{args.port}")
+    print(f"AZERO VoteChain – Vote for One running at http://{args.host}:{args.port}")
     print(f"Storage mode: {server.store.storage_mode}")
     try:
         server.serve_forever()
