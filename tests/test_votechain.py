@@ -722,9 +722,23 @@ class TestVoteChainHTTPAPI(unittest.TestCase):
 
     def test_vercel_serverless_store_fallback_and_handler(self) -> None:
         from http.server import BaseHTTPRequestHandler
-        from api.index import handler as vercel_handler
+        from api.index import handler as vercel_handler, resolve_vercel_request_path
 
         self.assertTrue(issubclass(vercel_handler, BaseHTTPRequestHandler))
+        self.assertEqual(resolve_vercel_request_path("/api/index.py?__vpath=/"), "/")
+        self.assertEqual(
+            resolve_vercel_request_path("/api/index.py?__vpath=/api/overview"),
+            "/api/overview",
+        )
+        self.assertEqual(
+            resolve_vercel_request_path("/api/index.py?__vpath=/api/explorer/verify&commitment=abc123"),
+            "/api/explorer/verify?commitment=abc123",
+        )
+        self.assertEqual(
+            resolve_vercel_request_path("/api/index.py", {"x-vercel-original-url": "/js/app.js"}),
+            "/js/app.js",
+        )
+        self.assertEqual(resolve_vercel_request_path("/api/overview"), "/api/overview")
 
         old_vercel = os.environ.get("VERCEL")
         os.environ["VERCEL"] = "1"
