@@ -1425,13 +1425,13 @@
 
   <section id="helpDeskPanel" class="helpdesk-panel hidden" role="dialog" aria-label="AI Voting Help Desk">
     <div class="helpdesk-header">
-      <div>
-        <div class="eyebrow" data-i18n="helpDesk.eyebrow">LOCAL AI SUPPORT AGENT</div>
+      <div class="hd-title-row">
+        <span class="pulse-dot emerald"></span>
         <h2 data-i18n="helpDesk.title">Voter AI Help Desk</h2>
-        <p class="helpdesk-sub" data-i18n="helpDesk.subtitle">Diagnoses and resolves verification, camera, GPS, credential, ballot, and receipt problems live.</p>
+        <span class="badge badge-cyan hd-scope-tag">Voting Only</span>
       </div>
       <div class="helpdesk-header-actions">
-        <button type="button" class="btn btn-secondary btn-xs" id="helpDeskScanBtn" data-i18n="helpDesk.scanBtn">Auto-Diagnose</button>
+        <button type="button" class="btn btn-secondary btn-xs" id="helpDeskScanBtn" data-i18n="helpDesk.scanBtn">Scan</button>
         <button type="button" class="btn btn-ghost btn-xs" id="closeHelpDeskBtn" aria-label="Close Help Desk">✕</button>
       </div>
     </div>
@@ -1454,7 +1454,7 @@
         type="text"
         id="helpDeskInput"
         class="cust-input"
-        placeholder="Ask anything about this voting system or enter your issue..."
+        placeholder="Ask a voting question or describe an issue..."
         autocomplete="off"
       />
       <button type="submit" class="btn btn-primary btn-sm" id="helpDeskSendBtn" data-i18n="helpDesk.askBtn">Ask AI</button>

@@ -242,6 +242,7 @@ def build_voting_system_instruction(lang: str, context_snapshot: dict[str, Any])
         "DL-NDL-01 New Delhi Metro, MH-PUN-03 Pune West).\n\n"
         f"LIVE SESSION & ELECTION SNAPSHOT (JSON):\n{ctx_json}\n\n"
         f"RESPONSE LANGUAGE: Always respond in {lang_name} ({lang}).\n"
+        "Keep 'diagnosis' concise (1-2 short sentences max) and 'resolution_steps' brief and scannable (max 3 short bullets).\n"
         "RETURN VALID JSON ONLY with this exact schema:\n"
         "{\n"
         '  "in_scope": true or false,\n'
