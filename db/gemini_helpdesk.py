@@ -14,6 +14,8 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
+from db.helpdesk_i18n import INTENT_KEYWORDS
+
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_GEMINI_MODEL = "gemini-2.5-flash"
 
@@ -191,7 +193,9 @@ def is_voting_system_query(query: str, last_error: str = "") -> bool:
     if not q:
         return True
     combined = f"{q} {(last_error or '').strip().lower()}"
-    return any(term in combined for term in VOTING_SCOPE_TERMS)
+    if any(term in combined for term in VOTING_SCOPE_TERMS):
+        return True
+    return any(w in combined for words in INTENT_KEYWORDS.values() for w in words)
 
 
 def build_voting_system_instruction(lang: str, context_snapshot: dict[str, Any]) -> str:
