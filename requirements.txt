@@ -1,0 +1,4 @@
+# Optional driver for connecting to a live MongoDB cluster or local mongod.
+# The Integrity Demo runs out-of-the-box using Python 3.12 stdlib with a
+# MongoDB-compatible local JSON document store when pymongo / MONGODB_URI is absent.
+pymongo>=4.6.0

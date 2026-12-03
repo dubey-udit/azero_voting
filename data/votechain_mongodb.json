@@ -1,0 +1,2472 @@
+{
+  "election_config": {
+    "election_id": "AZERO-VOTE-2026-GENESIS",
+    "title": "Civic Digital Governance Council Election 2026",
+    "state": "active",
+    "domain_salt": "bc22bb2d17f249cff6bd65e9e195b163",
+    "created_at": "2026-12-02T09:00:00.000Z",
+    "updated_at": "2026-12-02T11:31:02.000Z",
+    "candidates": [
+      {
+        "id": "cand_civic_open",
+        "name": "Meera Deshmukh",
+        "party": "Open Civic Digital Alliance",
+        "symbol": "shield",
+        "color": "#00E5A3",
+        "platform": "Open-source public infrastructure, verifiable digital identity, and citizen data sovereignty."
+      },
+      {
+        "id": "cand_green_grid",
+        "name": "Rohan Kulkarni",
+        "party": "Sustainable Urban Grid Front",
+        "symbol": "leaf",
+        "color": "#38BDF8",
+        "platform": "Decentralized clean microgrids, smart public transit, and zero-emission municipal services."
+      },
+      {
+        "id": "cand_edu_commons",
+        "name": "Dr. Kavita Iyer",
+        "party": "Knowledge & Health Commons",
+        "symbol": "book",
+        "color": "#A78BFA",
+        "platform": "Universal multilingual digital classrooms, rural telehealth clinics, and open research grants."
+      },
+      {
+        "id": "cand_nota",
+        "name": "None of the Above (NOTA)",
+        "party": "Statutory Ballot Option",
+        "symbol": "check",
+        "color": "#94A3B8",
+        "platform": "Record an anonymous vote of non-preference while maintaining full turnout auditability."
+      }
+    ],
+    "seats": [
+      {
+        "seat_code": "KA-BLR-01",
+        "seat_name": "Bengaluru Central",
+        "region": "Karnataka",
+        "allowed_geo": {
+          "lat": 12.9716,
+          "lng": 77.5946,
+          "radius_km": 25.0
+        },
+        "candidates": [
+          {
+            "id": "cand_civic_open",
+            "name": "Meera Deshmukh",
+            "party": "Open Civic Digital Alliance",
+            "color": "#00E5A3"
+          },
+          {
+            "id": "cand_green_grid",
+            "name": "Rohan Kulkarni",
+            "party": "Sustainable Urban Grid Front",
+            "color": "#38BDF8"
+          },
+          {
+            "id": "cand_edu_commons",
+            "name": "Dr. Kavita Iyer",
+            "party": "Knowledge & Health Commons",
+            "color": "#A78BFA"
+          },
+          {
+            "id": "cand_nota",
+            "name": "None of the Above (NOTA)",
+            "party": "Statutory Ballot Option",
+            "color": "#94A3B8"
+          }
+        ]
+      },
+      {
+        "seat_code": "WB-KOL-04",
+        "seat_name": "Kolkata South",
+        "region": "West Bengal",
+        "allowed_geo": {
+          "lat": 22.5179,
+          "lng": 88.3639,
+          "radius_km": 25.0
+        },
+        "candidates": [
+          {
+            "id": "cand_civic_open",
+            "name": "Subhashish Roy",
+            "party": "Open Civic Digital Alliance",
+            "color": "#00E5A3"
+          },
+          {
+            "id": "cand_green_grid",
+            "name": "Rituparna Sen",
+            "party": "Sustainable Urban Grid Front",
+            "color": "#38BDF8"
+          },
+          {
+            "id": "cand_edu_commons",
+            "name": "Arjun Mukherjee",
+            "party": "Knowledge & Health Commons",
+            "color": "#A78BFA"
+          },
+          {
+            "id": "cand_nota",
+            "name": "None of the Above (NOTA)",
+            "party": "Statutory Ballot Option",
+            "color": "#94A3B8"
+          }
+        ]
+      },
+      {
+        "seat_code": "TS-HYD-02",
+        "seat_name": "Hyderabad Jubilee",
+        "region": "Telangana",
+        "allowed_geo": {
+          "lat": 17.4326,
+          "lng": 78.4071,
+          "radius_km": 25.0
+        },
+        "candidates": [
+          {
+            "id": "cand_civic_open",
+            "name": "Srinivas Rao",
+            "party": "Open Civic Digital Alliance",
+            "color": "#00E5A3"
+          },
+          {
+            "id": "cand_green_grid",
+            "name": "Divya Reddy",
+            "party": "Sustainable Urban Grid Front",
+            "color": "#38BDF8"
+          },
+          {
+            "id": "cand_edu_commons",
+            "name": "Pranav Varma",
+            "party": "Knowledge & Health Commons",
+            "color": "#A78BFA"
+          },
+          {
+            "id": "cand_nota",
+            "name": "None of the Above (NOTA)",
+            "party": "Statutory Ballot Option",
+            "color": "#94A3B8"
+          }
+        ]
+      },
+      {
+        "seat_code": "DL-NDL-01",
+        "seat_name": "New Delhi Metro",
+        "region": "Delhi NCR",
+        "allowed_geo": {
+          "lat": 28.6139,
+          "lng": 77.209,
+          "radius_km": 25.0
+        },
+        "candidates": [
+          {
+            "id": "cand_civic_open",
+            "name": "Vikramaditya Kapoor",
+            "party": "Open Civic Digital Alliance",
+            "color": "#00E5A3"
+          },
+          {
+            "id": "cand_green_grid",
+            "name": "Anjali Mehta",
+            "party": "Sustainable Urban Grid Front",
+            "color": "#38BDF8"
+          },
+          {
+            "id": "cand_edu_commons",
+            "name": "Harshvardhan Joshi",
+            "party": "Knowledge & Health Commons",
+            "color": "#A78BFA"
+          },
+          {
+            "id": "cand_nota",
+            "name": "None of the Above (NOTA)",
+            "party": "Statutory Ballot Option",
+            "color": "#94A3B8"
+          }
+        ]
+      },
+      {
+        "seat_code": "MH-PUN-03",
+        "seat_name": "Pune West",
+        "region": "Maharashtra",
+        "allowed_geo": {
+          "lat": 18.5204,
+          "lng": 73.8567,
+          "radius_km": 25.0
+        },
+        "candidates": [
+          {
+            "id": "cand_civic_open",
+            "name": "Nikhil Joshi",
+            "party": "Open Civic Digital Alliance",
+            "color": "#00E5A3"
+          },
+          {
+            "id": "cand_green_grid",
+            "name": "Sneha Patwardhan",
+            "party": "Sustainable Urban Grid Front",
+            "color": "#38BDF8"
+          },
+          {
+            "id": "cand_edu_commons",
+            "name": "Omkar Kulkarni",
+            "party": "Knowledge & Health Commons",
+            "color": "#A78BFA"
+          },
+          {
+            "id": "cand_nota",
+            "name": "None of the Above (NOTA)",
+            "party": "Statutory Ballot Option",
+            "color": "#94A3B8"
+          }
+        ]
+      }
+    ],
+    "prior_round_tallies": {
+      "KA-BLR-01": {
+        "cand_civic_open": 2,
+        "cand_green_grid": 2,
+        "cand_edu_commons": 1,
+        "cand_nota": 0
+      },
+      "WB-KOL-04": {
+        "cand_civic_open": 1,
+        "cand_green_grid": 2,
+        "cand_edu_commons": 1,
+        "cand_nota": 0
+      },
+      "TS-HYD-02": {
+        "cand_civic_open": 2,
+        "cand_green_grid": 1,
+        "cand_edu_commons": 1,
+        "cand_nota": 0
+      },
+      "DL-NDL-01": {
+        "cand_civic_open": 2,
+        "cand_green_grid": 1,
+        "cand_edu_commons": 1,
+        "cand_nota": 0
+      },
+      "MH-PUN-03": {
+        "cand_civic_open": 1,
+        "cand_green_grid": 1,
+        "cand_edu_commons": 1,
+        "cand_nota": 0
+      }
+    }
+  },
+  "voters": [
+    {
+      "voter_id": "IND-2026-8841",
+      "full_name": "Aarav Sharma",
+      "dob": "1994-05-14",
+      "document_type": "National Digital Voter ID",
+      "constituency": "Bengaluru Central",
+      "constituency_code": "KA-BLR-01",
+      "allowed_geo": {
+        "lat": 12.9716,
+        "lng": 77.5946,
+        "radius_km": 25.0
+      },
+      "eligible": true,
+      "preferred_lang": "en",
+      "verified": true,
+      "credential_issued": true,
+      "verified_at": "2026-12-03T00:20:00.226Z",
+      "credential_issued_at": "2026-12-03T00:20:00.961Z",
+      "showcase_preset": true,
+      "last_verified_geo": {
+        "lat": 12.9716,
+        "lng": 77.5946,
+        "distance_km": 0.0
+      }
+    },
+    {
+      "voter_id": "IND-2026-4419",
+      "full_name": "Ananya Chatterjee",
+      "dob": "1991-11-22",
+      "document_type": "National Digital Voter ID",
+      "constituency": "Kolkata South",
+      "constituency_code": "WB-KOL-04",
+      "allowed_geo": {
+        "lat": 22.5179,
+        "lng": 88.3639,
+        "radius_km": 25.0
+      },
+      "eligible": true,
+      "preferred_lang": "bn",
+      "verified": false,
+      "credential_issued": false,
+      "verified_at": null,
+      "credential_issued_at": null,
+      "showcase_preset": true
+    },
+    {
+      "voter_id": "IND-2026-7732",
+      "full_name": "Karthik Reddy",
+      "dob": "1989-08-03",
+      "document_type": "National Digital Voter ID",
+      "constituency": "Hyderabad Jubilee",
+      "constituency_code": "TS-HYD-02",
+      "allowed_geo": {
+        "lat": 17.4326,
+        "lng": 78.4071,
+        "radius_km": 25.0
+      },
+      "eligible": true,
+      "preferred_lang": "te",
+      "verified": false,
+      "credential_issued": false,
+      "verified_at": null,
+      "credential_issued_at": null,
+      "showcase_preset": true
+    },
+    {
+      "voter_id": "IND-2026-1095",
+      "full_name": "Priya Verma",
+      "dob": "1996-02-19",
+      "document_type": "National Digital Voter ID",
+      "constituency": "New Delhi Metro",
+      "constituency_code": "DL-NDL-01",
+      "allowed_geo": {
+        "lat": 28.6139,
+        "lng": 77.209,
+        "radius_km": 25.0
+      },
+      "eligible": true,
+      "preferred_lang": "hi",
+      "verified": false,
+      "credential_issued": false,
+      "verified_at": null,
+      "credential_issued_at": null,
+      "showcase_preset": true
+    },
+    {
+      "voter_id": "IND-2026-5520",
+      "full_name": "Siddharth Rao",
+      "dob": "1987-09-10",
+      "document_type": "National Digital Voter ID",
+      "constituency": "Bengaluru Central",
+      "constituency_code": "KA-BLR-01",
+      "allowed_geo": {
+        "lat": 12.9716,
+        "lng": 77.5946,
+        "radius_km": 25.0
+      },
+      "eligible": true,
+      "preferred_lang": "en",
+      "verified": true,
+      "credential_issued": true,
+      "verified_at": "2026-12-02T10:14:12.000Z",
+      "credential_issued_at": "2026-12-02T10:14:12.000Z",
+      "showcase_preset": true
+    },
+    {
+      "voter_id": "IND-2026-3308",
+      "full_name": "Neha Deshpande",
+      "dob": "1993-07-28",
+      "document_type": "National Digital Voter ID",
+      "constituency": "Pune West",
+      "constituency_code": "MH-PUN-03",
+      "allowed_geo": {
+        "lat": 18.5204,
+        "lng": 73.8567,
+        "radius_km": 25.0
+      },
+      "eligible": true,
+      "preferred_lang": "en",
+      "verified": true,
+      "credential_issued": true,
+      "verified_at": "2026-12-02T11:08:45.000Z",
+      "credential_issued_at": "2026-12-02T11:08:45.000Z",
+      "showcase_preset": true
+    },
+    {
+      "voter_id": "IND-2026-2001",
+      "full_name": "Verified Elector #02",
+      "dob": "1990-01-15",
+      "document_type": "National Digital Voter ID",
+      "constituency": "Bengaluru Central",
+      "constituency_code": "KA-BLR-01",
+      "allowed_geo": {
+        "lat": 12.9716,
+        "lng": 77.5946,
+        "radius_km": 25.0
+      },
+      "eligible": true,
+      "preferred_lang": "en",
+      "verified": true,
+      "credential_issued": true,
+      "verified_at": "2026-12-02T10:18:20.000Z",
+      "credential_issued_at": "2026-12-02T10:18:20.000Z",
+      "showcase_preset": false
+    },
+    {
+      "voter_id": "IND-2026-2002",
+      "full_name": "Verified Elector #03",
+      "dob": "1990-01-15",
+      "document_type": "National Digital Voter ID",
+      "constituency": "Bengaluru Central",
+      "constituency_code": "KA-BLR-01",
+      "allowed_geo": {
+        "lat": 12.9716,
+        "lng": 77.5946,
+        "radius_km": 25.0
+      },
+      "eligible": true,
+      "preferred_lang": "en",
+      "verified": true,
+      "credential_issued": true,
+      "verified_at": "2026-12-02T10:24:05.000Z",
+      "credential_issued_at": "2026-12-02T10:24:05.000Z",
+      "showcase_preset": false
+    },
+    {
+      "voter_id": "IND-2026-2003",
+      "full_name": "Verified Elector #04",
+      "dob": "1990-01-15",
+      "document_type": "National Digital Voter ID",
+      "constituency": "Bengaluru Central",
+      "constituency_code": "KA-BLR-01",
+      "allowed_geo": {
+        "lat": 12.9716,
+        "lng": 77.5946,
+        "radius_km": 25.0
+      },
+      "eligible": true,
+      "preferred_lang": "en",
+      "verified": true,
+      "credential_issued": true,
+      "verified_at": "2026-12-02T10:29:41.000Z",
+      "credential_issued_at": "2026-12-02T10:29:41.000Z",
+      "showcase_preset": false
+    },
+    {
+      "voter_id": "IND-2026-2004",
+      "full_name": "Verified Elector #05",
+      "dob": "1990-01-15",
+      "document_type": "National Digital Voter ID",
+      "constituency": "Bengaluru Central",
+      "constituency_code": "KA-BLR-01",
+      "allowed_geo": {
+        "lat": 12.9716,
+        "lng": 77.5946,
+        "radius_km": 25.0
+      },
+      "eligible": true,
+      "preferred_lang": "en",
+      "verified": true,
+      "credential_issued": true,
+      "verified_at": "2026-12-02T10:33:11.000Z",
+      "credential_issued_at": "2026-12-02T10:33:11.000Z",
+      "showcase_preset": false
+    },
+    {
+      "voter_id": "IND-2026-2005",
+      "full_name": "Verified Elector #06",
+      "dob": "1990-01-15",
+      "document_type": "National Digital Voter ID",
+      "constituency": "Bengaluru Central",
+      "constituency_code": "KA-BLR-01",
+      "allowed_geo": {
+        "lat": 12.9716,
+        "lng": 77.5946,
+        "radius_km": 25.0
+      },
+      "eligible": true,
+      "preferred_lang": "en",
+      "verified": true,
+      "credential_issued": true,
+      "verified_at": "2026-12-02T10:37:52.000Z",
+      "credential_issued_at": "2026-12-02T10:37:52.000Z",
+      "showcase_preset": false
+    },
+    {
+      "voter_id": "IND-2026-2006",
+      "full_name": "Verified Elector #07",
+      "dob": "1990-01-15",
+      "document_type": "National Digital Voter ID",
+      "constituency": "Kolkata South",
+      "constituency_code": "WB-KOL-04",
+      "allowed_geo": {
+        "lat": 22.5179,
+        "lng": 88.3639,
+        "radius_km": 25.0
+      },
+      "eligible": true,
+      "preferred_lang": "en",
+      "verified": true,
+      "credential_issued": true,
+      "verified_at": "2026-12-02T10:42:10.000Z",
+      "credential_issued_at": "2026-12-02T10:42:10.000Z",
+      "showcase_preset": false
+    },
+    {
+      "voter_id": "IND-2026-2007",
+      "full_name": "Verified Elector #08",
+      "dob": "1990-01-15",
+      "document_type": "National Digital Voter ID",
+      "constituency": "Kolkata South",
+      "constituency_code": "WB-KOL-04",
+      "allowed_geo": {
+        "lat": 22.5179,
+        "lng": 88.3639,
+        "radius_km": 25.0
+      },
+      "eligible": true,
+      "preferred_lang": "en",
+      "verified": true,
+      "credential_issued": true,
+      "verified_at": "2026-12-02T10:45:19.000Z",
+      "credential_issued_at": "2026-12-02T10:45:19.000Z",
+      "showcase_preset": false
+    },
+    {
+      "voter_id": "IND-2026-2008",
+      "full_name": "Verified Elector #09",
+      "dob": "1990-01-15",
+      "document_type": "National Digital Voter ID",
+      "constituency": "Kolkata South",
+      "constituency_code": "WB-KOL-04",
+      "allowed_geo": {
+        "lat": 22.5179,
+        "lng": 88.3639,
+        "radius_km": 25.0
+      },
+      "eligible": true,
+      "preferred_lang": "en",
+      "verified": true,
+      "credential_issued": true,
+      "verified_at": "2026-12-02T10:49:33.000Z",
+      "credential_issued_at": "2026-12-02T10:49:33.000Z",
+      "showcase_preset": false
+    },
+    {
+      "voter_id": "IND-2026-2009",
+      "full_name": "Verified Elector #10",
+      "dob": "1990-01-15",
+      "document_type": "National Digital Voter ID",
+      "constituency": "Kolkata South",
+      "constituency_code": "WB-KOL-04",
+      "allowed_geo": {
+        "lat": 22.5179,
+        "lng": 88.3639,
+        "radius_km": 25.0
+      },
+      "eligible": true,
+      "preferred_lang": "en",
+      "verified": true,
+      "credential_issued": true,
+      "verified_at": "2026-12-02T10:52:07.000Z",
+      "credential_issued_at": "2026-12-02T10:52:07.000Z",
+      "showcase_preset": false
+    },
+    {
+      "voter_id": "IND-2026-2010",
+      "full_name": "Verified Elector #11",
+      "dob": "1990-01-15",
+      "document_type": "National Digital Voter ID",
+      "constituency": "Kolkata South",
+      "constituency_code": "WB-KOL-04",
+      "allowed_geo": {
+        "lat": 22.5179,
+        "lng": 88.3639,
+        "radius_km": 25.0
+      },
+      "eligible": true,
+      "preferred_lang": "en",
+      "verified": true,
+      "credential_issued": true,
+      "verified_at": "2026-12-02T10:56:44.000Z",
+      "credential_issued_at": "2026-12-02T10:56:44.000Z",
+      "showcase_preset": false
+    },
+    {
+      "voter_id": "IND-2026-2011",
+      "full_name": "Verified Elector #12",
+      "dob": "1990-01-15",
+      "document_type": "National Digital Voter ID",
+      "constituency": "Kolkata South",
+      "constituency_code": "WB-KOL-04",
+      "allowed_geo": {
+        "lat": 22.5179,
+        "lng": 88.3639,
+        "radius_km": 25.0
+      },
+      "eligible": true,
+      "preferred_lang": "en",
+      "verified": true,
+      "credential_issued": true,
+      "verified_at": "2026-12-02T10:59:12.000Z",
+      "credential_issued_at": "2026-12-02T10:59:12.000Z",
+      "showcase_preset": false
+    },
+    {
+      "voter_id": "IND-2026-2012",
+      "full_name": "Verified Elector #13",
+      "dob": "1990-01-15",
+      "document_type": "National Digital Voter ID",
+      "constituency": "Hyderabad Jubilee",
+      "constituency_code": "TS-HYD-02",
+      "allowed_geo": {
+        "lat": 17.4326,
+        "lng": 78.4071,
+        "radius_km": 25.0
+      },
+      "eligible": true,
+      "preferred_lang": "en",
+      "verified": true,
+      "credential_issued": true,
+      "verified_at": "2026-12-02T11:01:15.000Z",
+      "credential_issued_at": "2026-12-02T11:01:15.000Z",
+      "showcase_preset": false
+    },
+    {
+      "voter_id": "IND-2026-2013",
+      "full_name": "Verified Elector #14",
+      "dob": "1990-01-15",
+      "document_type": "National Digital Voter ID",
+      "constituency": "Hyderabad Jubilee",
+      "constituency_code": "TS-HYD-02",
+      "allowed_geo": {
+        "lat": 17.4326,
+        "lng": 78.4071,
+        "radius_km": 25.0
+      },
+      "eligible": true,
+      "preferred_lang": "en",
+      "verified": true,
+      "credential_issued": true,
+      "verified_at": "2026-12-02T11:02:40.000Z",
+      "credential_issued_at": "2026-12-02T11:02:40.000Z",
+      "showcase_preset": false
+    },
+    {
+      "voter_id": "IND-2026-2014",
+      "full_name": "Verified Elector #15",
+      "dob": "1990-01-15",
+      "document_type": "National Digital Voter ID",
+      "constituency": "Hyderabad Jubilee",
+      "constituency_code": "TS-HYD-02",
+      "allowed_geo": {
+        "lat": 17.4326,
+        "lng": 78.4071,
+        "radius_km": 25.0
+      },
+      "eligible": true,
+      "preferred_lang": "en",
+      "verified": true,
+      "credential_issued": true,
+      "verified_at": "2026-12-02T11:03:58.000Z",
+      "credential_issued_at": "2026-12-02T11:03:58.000Z",
+      "showcase_preset": false
+    },
+    {
+      "voter_id": "IND-2026-2015",
+      "full_name": "Verified Elector #16",
+      "dob": "1990-01-15",
+      "document_type": "National Digital Voter ID",
+      "constituency": "Hyderabad Jubilee",
+      "constituency_code": "TS-HYD-02",
+      "allowed_geo": {
+        "lat": 17.4326,
+        "lng": 78.4071,
+        "radius_km": 25.0
+      },
+      "eligible": true,
+      "preferred_lang": "en",
+      "verified": true,
+      "credential_issued": true,
+      "verified_at": "2026-12-02T11:05:11.000Z",
+      "credential_issued_at": "2026-12-02T11:05:11.000Z",
+      "showcase_preset": false
+    },
+    {
+      "voter_id": "IND-2026-2016",
+      "full_name": "Verified Elector #17",
+      "dob": "1990-01-15",
+      "document_type": "National Digital Voter ID",
+      "constituency": "Hyderabad Jubilee",
+      "constituency_code": "TS-HYD-02",
+      "allowed_geo": {
+        "lat": 17.4326,
+        "lng": 78.4071,
+        "radius_km": 25.0
+      },
+      "eligible": true,
+      "preferred_lang": "en",
+      "verified": true,
+      "credential_issued": true,
+      "verified_at": "2026-12-02T11:06:29.000Z",
+      "credential_issued_at": "2026-12-02T11:06:29.000Z",
+      "showcase_preset": false
+    },
+    {
+      "voter_id": "IND-2026-2017",
+      "full_name": "Verified Elector #18",
+      "dob": "1990-01-15",
+      "document_type": "National Digital Voter ID",
+      "constituency": "New Delhi Metro",
+      "constituency_code": "DL-NDL-01",
+      "allowed_geo": {
+        "lat": 28.6139,
+        "lng": 77.209,
+        "radius_km": 25.0
+      },
+      "eligible": true,
+      "preferred_lang": "en",
+      "verified": true,
+      "credential_issued": true,
+      "verified_at": "2026-12-02T11:07:10.000Z",
+      "credential_issued_at": "2026-12-02T11:07:10.000Z",
+      "showcase_preset": false
+    },
+    {
+      "voter_id": "IND-2026-2018",
+      "full_name": "Verified Elector #19",
+      "dob": "1990-01-15",
+      "document_type": "National Digital Voter ID",
+      "constituency": "New Delhi Metro",
+      "constituency_code": "DL-NDL-01",
+      "allowed_geo": {
+        "lat": 28.6139,
+        "lng": 77.209,
+        "radius_km": 25.0
+      },
+      "eligible": true,
+      "preferred_lang": "en",
+      "verified": true,
+      "credential_issued": true,
+      "verified_at": "2026-12-02T11:07:50.000Z",
+      "credential_issued_at": "2026-12-02T11:07:50.000Z",
+      "showcase_preset": false
+    },
+    {
+      "voter_id": "IND-2026-2019",
+      "full_name": "Verified Elector #20",
+      "dob": "1990-01-15",
+      "document_type": "National Digital Voter ID",
+      "constituency": "New Delhi Metro",
+      "constituency_code": "DL-NDL-01",
+      "allowed_geo": {
+        "lat": 28.6139,
+        "lng": 77.209,
+        "radius_km": 25.0
+      },
+      "eligible": true,
+      "preferred_lang": "en",
+      "verified": true,
+      "credential_issued": true,
+      "verified_at": "2026-12-02T11:08:12.000Z",
+      "credential_issued_at": "2026-12-02T11:08:12.000Z",
+      "showcase_preset": false
+    },
+    {
+      "voter_id": "IND-2026-2020",
+      "full_name": "Verified Elector #21",
+      "dob": "1990-01-15",
+      "document_type": "National Digital Voter ID",
+      "constituency": "New Delhi Metro",
+      "constituency_code": "DL-NDL-01",
+      "allowed_geo": {
+        "lat": 28.6139,
+        "lng": 77.209,
+        "radius_km": 25.0
+      },
+      "eligible": true,
+      "preferred_lang": "en",
+      "verified": true,
+      "credential_issued": true,
+      "verified_at": "2026-12-02T11:08:25.000Z",
+      "credential_issued_at": "2026-12-02T11:08:25.000Z",
+      "showcase_preset": false
+    },
+    {
+      "voter_id": "IND-2026-2021",
+      "full_name": "Verified Elector #22",
+      "dob": "1990-01-15",
+      "document_type": "National Digital Voter ID",
+      "constituency": "New Delhi Metro",
+      "constituency_code": "DL-NDL-01",
+      "allowed_geo": {
+        "lat": 28.6139,
+        "lng": 77.209,
+        "radius_km": 25.0
+      },
+      "eligible": true,
+      "preferred_lang": "en",
+      "verified": true,
+      "credential_issued": true,
+      "verified_at": "2026-12-02T11:08:36.000Z",
+      "credential_issued_at": "2026-12-02T11:08:36.000Z",
+      "showcase_preset": false
+    },
+    {
+      "voter_id": "IND-2026-2022",
+      "full_name": "Verified Elector #24",
+      "dob": "1990-01-15",
+      "document_type": "National Digital Voter ID",
+      "constituency": "Pune West",
+      "constituency_code": "MH-PUN-03",
+      "allowed_geo": {
+        "lat": 18.5204,
+        "lng": 73.8567,
+        "radius_km": 25.0
+      },
+      "eligible": true,
+      "preferred_lang": "en",
+      "verified": true,
+      "credential_issued": true,
+      "verified_at": "2026-12-02T11:10:02.000Z",
+      "credential_issued_at": "2026-12-02T11:10:02.000Z",
+      "showcase_preset": false
+    },
+    {
+      "voter_id": "IND-2026-2023",
+      "full_name": "Verified Elector #25",
+      "dob": "1990-01-15",
+      "document_type": "National Digital Voter ID",
+      "constituency": "Pune West",
+      "constituency_code": "MH-PUN-03",
+      "allowed_geo": {
+        "lat": 18.5204,
+        "lng": 73.8567,
+        "radius_km": 25.0
+      },
+      "eligible": true,
+      "preferred_lang": "en",
+      "verified": true,
+      "credential_issued": true,
+      "verified_at": "2026-12-02T11:12:18.000Z",
+      "credential_issued_at": "2026-12-02T11:12:18.000Z",
+      "showcase_preset": false
+    },
+    {
+      "voter_id": "IND-2026-2024",
+      "full_name": "Verified Elector #26",
+      "dob": "1990-01-15",
+      "document_type": "National Digital Voter ID",
+      "constituency": "Pune West",
+      "constituency_code": "MH-PUN-03",
+      "allowed_geo": {
+        "lat": 18.5204,
+        "lng": 73.8567,
+        "radius_km": 25.0
+      },
+      "eligible": true,
+      "preferred_lang": "en",
+      "verified": true,
+      "credential_issued": true,
+      "verified_at": "2026-12-02T11:15:30.000Z",
+      "credential_issued_at": "2026-12-02T11:15:30.000Z",
+      "showcase_preset": false
+    }
+  ],
+  "issued_nullifiers": [
+    {
+      "nullifier_hash": "64559db1bb2156c06b95ce492e73270397cb7adc25d68369df05efa481e46106",
+      "credential_commitment": "2b0f228ed1a88fe7ab85f88be149d7e377d3f86503e16e53fbf58e268787609c",
+      "seat_code": "KA-BLR-01",
+      "constituency": "Bengaluru Central",
+      "spent": true,
+      "issued_at": "2026-12-02T10:14:12.000Z",
+      "spent_at": "2026-12-02T10:14:12.000Z"
+    },
+    {
+      "nullifier_hash": "3bec138f6bfebe0646ee51b6ed7b6b4b06dd8fc2986779da975ae38ce9e41ee7",
+      "credential_commitment": "c017776374785240783d495675355840cf42f4115f93a98ef317dcc4e21b2db7",
+      "seat_code": "KA-BLR-01",
+      "constituency": "Bengaluru Central",
+      "spent": true,
+      "issued_at": "2026-12-02T10:18:20.000Z",
+      "spent_at": "2026-12-02T10:18:20.000Z"
+    },
+    {
+      "nullifier_hash": "cd225b2c2419b3cb2c8639e60d41fba7ded80df9c7edf37846959ece975b4a73",
+      "credential_commitment": "5fad0f2957cad547785645b4d7043d4aff5294b8832f770493fcc65f78ba22ae",
+      "seat_code": "KA-BLR-01",
+      "constituency": "Bengaluru Central",
+      "spent": true,
+      "issued_at": "2026-12-02T10:24:05.000Z",
+      "spent_at": "2026-12-02T10:24:05.000Z"
+    },
+    {
+      "nullifier_hash": "7fab15c3e14aee9b760bc946f18ca9e4ff38e178012727fc364b021e8891b429",
+      "credential_commitment": "6293dc629649ca75ebcbba304203bfbaf2ea728ec1fda35a1abed207399f56ed",
+      "seat_code": "KA-BLR-01",
+      "constituency": "Bengaluru Central",
+      "spent": true,
+      "issued_at": "2026-12-02T10:29:41.000Z",
+      "spent_at": "2026-12-02T10:29:41.000Z"
+    },
+    {
+      "nullifier_hash": "5493c352fee33aaf0437555e5aad31d56fa9c20f8a0ac9baddd408bded8175a3",
+      "credential_commitment": "e6e58b3c1633197b5b316c80ccfef5f1fde3e06af960b6df8bcb7688522a9937",
+      "seat_code": "KA-BLR-01",
+      "constituency": "Bengaluru Central",
+      "spent": true,
+      "issued_at": "2026-12-02T10:33:11.000Z",
+      "spent_at": "2026-12-02T10:33:11.000Z"
+    },
+    {
+      "nullifier_hash": "112e8517d49e735bbe7f82ff93d066e684bea653df15f83a9be582c007067384",
+      "credential_commitment": "e71267c29bffdfda223ade2841f73d456aa95de7d8a5c1798f374d97d931af5c",
+      "seat_code": "KA-BLR-01",
+      "constituency": "Bengaluru Central",
+      "spent": true,
+      "issued_at": "2026-12-02T10:37:52.000Z",
+      "spent_at": "2026-12-02T10:37:52.000Z"
+    },
+    {
+      "nullifier_hash": "63c9b91e636a57d4f7cc92ebc64b72120214e422e9fccf630e696374d7a8bb4b",
+      "credential_commitment": "1ae0d9008f25cf113c713c0a59fc69a2150731a4a96bebf6926bf34af98b5256",
+      "seat_code": "WB-KOL-04",
+      "constituency": "Kolkata South",
+      "spent": true,
+      "issued_at": "2026-12-02T10:42:10.000Z",
+      "spent_at": "2026-12-02T10:42:10.000Z"
+    },
+    {
+      "nullifier_hash": "3231fd80dafb9cf91f1f691d2ae1e2a3dc1f481cd07f985f220d3442f202edf0",
+      "credential_commitment": "9a0acc753f0b84340f2d337f3a696f6c728a32d37ddc08366bc2b144e00a41ab",
+      "seat_code": "WB-KOL-04",
+      "constituency": "Kolkata South",
+      "spent": true,
+      "issued_at": "2026-12-02T10:45:19.000Z",
+      "spent_at": "2026-12-02T10:45:19.000Z"
+    },
+    {
+      "nullifier_hash": "c6049d773e46e8fdbc7c7d9cb994a693820acf967863602b8b4360487d62265c",
+      "credential_commitment": "b8c3e907b1ab4ef9290c03c7a52f37f9322b1a7408c70e4770188ff313aab6ef",
+      "seat_code": "WB-KOL-04",
+      "constituency": "Kolkata South",
+      "spent": true,
+      "issued_at": "2026-12-02T10:49:33.000Z",
+      "spent_at": "2026-12-02T10:49:33.000Z"
+    },
+    {
+      "nullifier_hash": "fc673fb7fe41272a9612ecc83b07ccd1c6ce9336fed686681980c5495cc9f7f7",
+      "credential_commitment": "7150e0c6dcaf208c3d2c19b84c06d0bb87c3145672a6989ddc99612a77830e41",
+      "seat_code": "WB-KOL-04",
+      "constituency": "Kolkata South",
+      "spent": true,
+      "issued_at": "2026-12-02T10:52:07.000Z",
+      "spent_at": "2026-12-02T10:52:07.000Z"
+    },
+    {
+      "nullifier_hash": "5281f7d7959261ee76181947e97611b139398ade35b8bb63dd426c1aba5b0b14",
+      "credential_commitment": "5d1fafca5fff21799869b9a73c341fa47452af8b1529c7f43c4b9d7f17419238",
+      "seat_code": "WB-KOL-04",
+      "constituency": "Kolkata South",
+      "spent": true,
+      "issued_at": "2026-12-02T10:56:44.000Z",
+      "spent_at": "2026-12-02T10:56:44.000Z"
+    },
+    {
+      "nullifier_hash": "ffbb5eed0fbf6cd949c5858e0bdaf51ce97b272cf58e0b2586020c8a7b6b31e8",
+      "credential_commitment": "517a326e11eefc086b02e8205a23759cabf21d52a0864bd0aa412db37054a0b2",
+      "seat_code": "WB-KOL-04",
+      "constituency": "Kolkata South",
+      "spent": true,
+      "issued_at": "2026-12-02T10:59:12.000Z",
+      "spent_at": "2026-12-02T10:59:12.000Z"
+    },
+    {
+      "nullifier_hash": "925ff705eb8df310216cc23a2c6de18aa2c3a7d1e015eefa65cde191ba6cf52e",
+      "credential_commitment": "1f706052312befd31de5a7e6081f78e17224ed35ab4e1a4c39867d660cf1ee02",
+      "seat_code": "TS-HYD-02",
+      "constituency": "Hyderabad Jubilee",
+      "spent": true,
+      "issued_at": "2026-12-02T11:01:15.000Z",
+      "spent_at": "2026-12-02T11:01:15.000Z"
+    },
+    {
+      "nullifier_hash": "b5876539951134b4fa6fafdc3371b38143e959dd6845d62ce5f23b1bbc642707",
+      "credential_commitment": "5ff6bae4cebc68ad62f5e19a32b8ff8a3fb245bd4c4df7fd13058a9fb5d8e5b4",
+      "seat_code": "TS-HYD-02",
+      "constituency": "Hyderabad Jubilee",
+      "spent": true,
+      "issued_at": "2026-12-02T11:02:40.000Z",
+      "spent_at": "2026-12-02T11:02:40.000Z"
+    },
+    {
+      "nullifier_hash": "027ca89292dff0b2fd2ac782310720db8a85039405dead8285ee38131bede394",
+      "credential_commitment": "60a6bbf8f7ebcec37a44773ac079c0199ef5e41babd2d3ac6097313f2212c1a2",
+      "seat_code": "TS-HYD-02",
+      "constituency": "Hyderabad Jubilee",
+      "spent": true,
+      "issued_at": "2026-12-02T11:03:58.000Z",
+      "spent_at": "2026-12-02T11:03:58.000Z"
+    },
+    {
+      "nullifier_hash": "7903c80d15ecd44055cb5d50167e6ef72568f34d75e88497bdfce53e1e3e794e",
+      "credential_commitment": "8723c37ea029f3c8aafd5dc622522d7075e04ea384fef04ae7ab74e5770d0cf3",
+      "seat_code": "TS-HYD-02",
+      "constituency": "Hyderabad Jubilee",
+      "spent": true,
+      "issued_at": "2026-12-02T11:05:11.000Z",
+      "spent_at": "2026-12-02T11:05:11.000Z"
+    },
+    {
+      "nullifier_hash": "fe3748afdc5dc757c63ab7515cfae1a6cb42ea07c75d871b544f4d742aed3cf4",
+      "credential_commitment": "5e9b65f3e0ef193877f86517730f71cfe5bdfc52d7617a5c7bffe041106b55ff",
+      "seat_code": "TS-HYD-02",
+      "constituency": "Hyderabad Jubilee",
+      "spent": true,
+      "issued_at": "2026-12-02T11:06:29.000Z",
+      "spent_at": "2026-12-02T11:06:29.000Z"
+    },
+    {
+      "nullifier_hash": "71c3606fec77d3e8659691eefeb2dd3517e066d96a62127a0a18fec50cdb8b96",
+      "credential_commitment": "e3b4ff444ca905020390d24350e88c5f6556040537bb8ce719a3323a2d9d08e5",
+      "seat_code": "DL-NDL-01",
+      "constituency": "New Delhi Metro",
+      "spent": true,
+      "issued_at": "2026-12-02T11:07:10.000Z",
+      "spent_at": "2026-12-02T11:07:10.000Z"
+    },
+    {
+      "nullifier_hash": "d388bd844cfea556f0ac58455867dd70505fbe83a78380c7f9c8b101a664b343",
+      "credential_commitment": "700c6eb5271083c8a5b76624635c704b6403e2b702431c1e6e3d8945d3d68601",
+      "seat_code": "DL-NDL-01",
+      "constituency": "New Delhi Metro",
+      "spent": true,
+      "issued_at": "2026-12-02T11:07:50.000Z",
+      "spent_at": "2026-12-02T11:07:50.000Z"
+    },
+    {
+      "nullifier_hash": "db5a6ea168ed065d6a08dd1c7b2a6be67b4a430b7f323586907f7cbb55c92a66",
+      "credential_commitment": "b7b73dffb32bc88a5e8f806f1d90c0b9b25b260c8a4ed2dc606ef3c8537504e6",
+      "seat_code": "DL-NDL-01",
+      "constituency": "New Delhi Metro",
+      "spent": true,
+      "issued_at": "2026-12-02T11:08:12.000Z",
+      "spent_at": "2026-12-02T11:08:12.000Z"
+    },
+    {
+      "nullifier_hash": "a71df967760f0d44132242d80a7684b244b54a59cce2e5782954b948025e7dae",
+      "credential_commitment": "f0c5a91acf86862d35e39bab5e15b151f55b37d4742f4a8627d7905c4382ca0a",
+      "seat_code": "DL-NDL-01",
+      "constituency": "New Delhi Metro",
+      "spent": true,
+      "issued_at": "2026-12-02T11:08:25.000Z",
+      "spent_at": "2026-12-02T11:08:25.000Z"
+    },
+    {
+      "nullifier_hash": "0078ce16f3201b8655f1d1ced002b04cafbe1d06b12d35078b4502a29eb4ae3b",
+      "credential_commitment": "dd62be6993fc23c6ed6e38d4ef1f842e5f00894398d45085e331621e79d3b05f",
+      "seat_code": "DL-NDL-01",
+      "constituency": "New Delhi Metro",
+      "spent": true,
+      "issued_at": "2026-12-02T11:08:36.000Z",
+      "spent_at": "2026-12-02T11:08:36.000Z"
+    },
+    {
+      "nullifier_hash": "826e55de276b8eaf79ec75059b6d3b2ec823a23910408f46025e902a760b017a",
+      "credential_commitment": "0fe117988b671334d37fbb33a41cb9720998129e809043607e3d7660c6a55baa",
+      "seat_code": "MH-PUN-03",
+      "constituency": "Pune West",
+      "spent": true,
+      "issued_at": "2026-12-02T11:08:45.000Z",
+      "spent_at": "2026-12-02T11:08:45.000Z"
+    },
+    {
+      "nullifier_hash": "32a0ba68bfd10e3fa6b283c6bfe195867d4d9356e13e8fdeb887b9bc5d166098",
+      "credential_commitment": "0b2f0b1ace4e890f194dd9311d3d2ab8752a29dc0dc6c9e7d43cc796ce72a997",
+      "seat_code": "MH-PUN-03",
+      "constituency": "Pune West",
+      "spent": true,
+      "issued_at": "2026-12-02T11:10:02.000Z",
+      "spent_at": "2026-12-02T11:10:02.000Z"
+    },
+    {
+      "nullifier_hash": "331092695321ad36c2742a5aedd019ed686c57ce022032222ec99ac3c8fe27a1",
+      "credential_commitment": "baab64739d697e1ae701a88f9553d960abe33e637e9973b3aca4dac38c00640f",
+      "seat_code": "MH-PUN-03",
+      "constituency": "Pune West",
+      "spent": true,
+      "issued_at": "2026-12-02T11:12:18.000Z",
+      "spent_at": "2026-12-02T11:12:18.000Z"
+    },
+    {
+      "nullifier_hash": "c2c82883695deb8a1613907df37ac5da2ebe57e75bed60ae040ac123f77c9629",
+      "credential_commitment": "974b497e6e0560bdc2dfbf6adb361fbc34712d53182d530ff59dcb9e71b3f9da",
+      "seat_code": "MH-PUN-03",
+      "constituency": "Pune West",
+      "spent": true,
+      "issued_at": "2026-12-02T11:15:30.000Z",
+      "spent_at": "2026-12-02T11:15:30.000Z"
+    },
+    {
+      "nullifier_hash": "c0160ca22fe511c74704f25dc0684278168efa5a802d9c36f90c5116f317711d",
+      "credential_commitment": "34079318ac5a45c191b5c9f89d65b5ecc262e98c7d8b34aa1eff7ad4eb7ac51d",
+      "seat_code": "KA-BLR-01",
+      "constituency": "Bengaluru Central",
+      "spent": true,
+      "issued_at": "2026-12-03T00:20:00.961Z",
+      "spent_at": "2026-12-03T00:20:02.202Z"
+    }
+  ],
+  "ballots": [
+    {
+      "election_id": "AZERO-VOTE-2026-GENESIS",
+      "seat_code": "KA-BLR-01",
+      "constituency": "Bengaluru Central",
+      "nullifier_hash": "64559db1bb2156c06b95ce492e73270397cb7adc25d68369df05efa481e46106",
+      "choice_id": "cand_civic_open",
+      "blinding_salt": "1c1489217e9b24ec6f12e077a10fb801",
+      "masked_ballot_hash": "9187dddde96d6b826178544932933638b6da1ba527c27096f5d8cc66ac8b9106",
+      "commitment_hash": "a3b467941fc3bd06874f367c913f3d86427e524b08a4415c0af590423fc01c40",
+      "block_index": 2,
+      "block_hash": "4eeea3a042e1b10b3bcc14cbf5d7cd94523904192bd867a5548f62b69ef9d5d2",
+      "committed_at": "2026-12-02T10:14:12.000Z"
+    },
+    {
+      "election_id": "AZERO-VOTE-2026-GENESIS",
+      "seat_code": "KA-BLR-01",
+      "constituency": "Bengaluru Central",
+      "nullifier_hash": "3bec138f6bfebe0646ee51b6ed7b6b4b06dd8fc2986779da975ae38ce9e41ee7",
+      "choice_id": "cand_civic_open",
+      "blinding_salt": "111cf3c0f1649351e4581b573c2a54a7",
+      "masked_ballot_hash": "7ee102d3c21392668e6ab8261dc315d68415703073989062db2cc2b51dc535fd",
+      "commitment_hash": "fad68bcf2bde828af74733ab3a4ffa1ba828ee0b1c3d73544716dd30d0ed91a9",
+      "block_index": 4,
+      "block_hash": "c406006605c50c4160de16a420f631cc0e44207a0721910fd5e742eafdd5e071",
+      "committed_at": "2026-12-02T10:18:20.000Z"
+    },
+    {
+      "election_id": "AZERO-VOTE-2026-GENESIS",
+      "seat_code": "KA-BLR-01",
+      "constituency": "Bengaluru Central",
+      "nullifier_hash": "cd225b2c2419b3cb2c8639e60d41fba7ded80df9c7edf37846959ece975b4a73",
+      "choice_id": "cand_civic_open",
+      "blinding_salt": "77d8f1c9dddc75c240365c24305faeda",
+      "masked_ballot_hash": "e18960b7289399a7d2d04cf77f514282b3942379ef890277d7ba1c1902388058",
+      "commitment_hash": "4e6fda81dddf0246df00a2177765180047a27c427b16fe5ad34ceebc0e760a02",
+      "block_index": 6,
+      "block_hash": "edccc96248af4b674196ddc64ebc3931e851ded2b1879fa2af23143972f48b64",
+      "committed_at": "2026-12-02T10:24:05.000Z"
+    },
+    {
+      "election_id": "AZERO-VOTE-2026-GENESIS",
+      "seat_code": "KA-BLR-01",
+      "constituency": "Bengaluru Central",
+      "nullifier_hash": "7fab15c3e14aee9b760bc946f18ca9e4ff38e178012727fc364b021e8891b429",
+      "choice_id": "cand_green_grid",
+      "blinding_salt": "1ccd204956aa7d980fc9f60a8c56b466",
+      "masked_ballot_hash": "4b6faf498b429fbdc93a492a23f498c47ce84299f6bd9161f36e145bdd5b0b1d",
+      "commitment_hash": "e89066336ccad2865aa962694e01666e061d6f6c6bbc57c32a87b8497d546ef2",
+      "block_index": 8,
+      "block_hash": "873f80a92993d84b82d1eff5377574f3acfa44018a44d088becc1219e148ec1a",
+      "committed_at": "2026-12-02T10:29:41.000Z"
+    },
+    {
+      "election_id": "AZERO-VOTE-2026-GENESIS",
+      "seat_code": "KA-BLR-01",
+      "constituency": "Bengaluru Central",
+      "nullifier_hash": "5493c352fee33aaf0437555e5aad31d56fa9c20f8a0ac9baddd408bded8175a3",
+      "choice_id": "cand_green_grid",
+      "blinding_salt": "f7a2fcacf94f3b5172c003fbbacced8e",
+      "masked_ballot_hash": "06fc64b837836a07308008d5584894adfa5ec552a511c11e54dd530bcd58aa45",
+      "commitment_hash": "d32272db2e142a01b1c0a088830ab3b91ee8ff19c39478ea5b553dc53ef0ec84",
+      "block_index": 10,
+      "block_hash": "ca1ff7d37f00cfbbcee258ade2d1746384f3065212fe712771684229f096dadd",
+      "committed_at": "2026-12-02T10:33:11.000Z"
+    },
+    {
+      "election_id": "AZERO-VOTE-2026-GENESIS",
+      "seat_code": "KA-BLR-01",
+      "constituency": "Bengaluru Central",
+      "nullifier_hash": "112e8517d49e735bbe7f82ff93d066e684bea653df15f83a9be582c007067384",
+      "choice_id": "cand_edu_commons",
+      "blinding_salt": "4f3dd4e79464298ca10d259f6776d7e1",
+      "masked_ballot_hash": "fe6c2740061f2046bf0d655cf812ab008ff03c19518112017df063b6d19dd628",
+      "commitment_hash": "8ad6e13fdd9647016bc78137b3b4e956d4f0228e820c1d909cc46adfe9217106",
+      "block_index": 12,
+      "block_hash": "98bad2372ff667c9470b8289fdb7ad92612fe95cb9f12c3e51043364034361a9",
+      "committed_at": "2026-12-02T10:37:52.000Z"
+    },
+    {
+      "election_id": "AZERO-VOTE-2026-GENESIS",
+      "seat_code": "WB-KOL-04",
+      "constituency": "Kolkata South",
+      "nullifier_hash": "63c9b91e636a57d4f7cc92ebc64b72120214e422e9fccf630e696374d7a8bb4b",
+      "choice_id": "cand_green_grid",
+      "blinding_salt": "39f41a2dc595910e537df9a0fc91a159",
+      "masked_ballot_hash": "8697bf57ae80efc3bc7ebf75e57f9423f391e92f8c478898e16228add7765459",
+      "commitment_hash": "d0afa91ed0cd9182748cb9fb7e41a04c3b294288164dee6b96d50ebb198f6c97",
+      "block_index": 14,
+      "block_hash": "7424b12a42c9db62e50577880ffa6a0fcf7874ca3c3a129e48afa59693ef92cf",
+      "committed_at": "2026-12-02T10:42:10.000Z"
+    },
+    {
+      "election_id": "AZERO-VOTE-2026-GENESIS",
+      "seat_code": "WB-KOL-04",
+      "constituency": "Kolkata South",
+      "nullifier_hash": "3231fd80dafb9cf91f1f691d2ae1e2a3dc1f481cd07f985f220d3442f202edf0",
+      "choice_id": "cand_green_grid",
+      "blinding_salt": "4d4ffc57fa75a8fd7df5cc630a60f63c",
+      "masked_ballot_hash": "4b5eba0213bb5e7ff4da6456e9137f8a69b2113fa1ecf04f8e84657318a758e2",
+      "commitment_hash": "ac1c1fd7ac8c5faa48e07427ed9f72013e903ce952eaff2c9e01f64e45c6a34b",
+      "block_index": 16,
+      "block_hash": "4cfcdb801b4fe33996951e8d3ee5f04b4d99d5950cb48554831a9a64bc52a935",
+      "committed_at": "2026-12-02T10:45:19.000Z"
+    },
+    {
+      "election_id": "AZERO-VOTE-2026-GENESIS",
+      "seat_code": "WB-KOL-04",
+      "constituency": "Kolkata South",
+      "nullifier_hash": "c6049d773e46e8fdbc7c7d9cb994a693820acf967863602b8b4360487d62265c",
+      "choice_id": "cand_green_grid",
+      "blinding_salt": "b7625c64b45df94b562be196e0a2a928",
+      "masked_ballot_hash": "996c004099c2bae2961e656bfd29932b33ba7456ea74a06f7e6a4cfc1964aaa4",
+      "commitment_hash": "063bec138efe3911f203f04f4668a2f9c6d38087b5faa060fc7218e69a8009d8",
+      "block_index": 18,
+      "block_hash": "bbb6c55c1911d835d0aec944efed82822d24c5a6878ff6f4b2eeeaaab1be9978",
+      "committed_at": "2026-12-02T10:49:33.000Z"
+    },
+    {
+      "election_id": "AZERO-VOTE-2026-GENESIS",
+      "seat_code": "WB-KOL-04",
+      "constituency": "Kolkata South",
+      "nullifier_hash": "fc673fb7fe41272a9612ecc83b07ccd1c6ce9336fed686681980c5495cc9f7f7",
+      "choice_id": "cand_green_grid",
+      "blinding_salt": "e1eb1327780488e0b54eea7ac38d8f5a",
+      "masked_ballot_hash": "24cc5e15053c3b336339e6a6366d3be3a68ecc1d55e48fe2688d6813f1d6ee68",
+      "commitment_hash": "1f3dfc18ab0ecca44aef1bc1aeef2bc7e884114ca83a6b833950183d4babc068",
+      "block_index": 20,
+      "block_hash": "ea708780ddfe4814e86400a757721a74b68864b13699c39dcdb5d964c5aec314",
+      "committed_at": "2026-12-02T10:52:07.000Z"
+    },
+    {
+      "election_id": "AZERO-VOTE-2026-GENESIS",
+      "seat_code": "WB-KOL-04",
+      "constituency": "Kolkata South",
+      "nullifier_hash": "5281f7d7959261ee76181947e97611b139398ade35b8bb63dd426c1aba5b0b14",
+      "choice_id": "cand_civic_open",
+      "blinding_salt": "8968b2b3a94c1d1200a54062f6dd6470",
+      "masked_ballot_hash": "e7913e3e86b13793cbd5feccc8af0244c406d300fc6ed73b76bb02e99bcddd13",
+      "commitment_hash": "5ebe985c3f636221fb617f4d8fdc05ba0e40ed5d32b543b5be3c12943dd7e023",
+      "block_index": 22,
+      "block_hash": "60e460c99ff9b5ed75dbd154ad3efe06d41bd7d552eee4874d1d2d0dcc29998c",
+      "committed_at": "2026-12-02T10:56:44.000Z"
+    },
+    {
+      "election_id": "AZERO-VOTE-2026-GENESIS",
+      "seat_code": "WB-KOL-04",
+      "constituency": "Kolkata South",
+      "nullifier_hash": "ffbb5eed0fbf6cd949c5858e0bdaf51ce97b272cf58e0b2586020c8a7b6b31e8",
+      "choice_id": "cand_edu_commons",
+      "blinding_salt": "3945a1385d058f387ea0dce45dcf6ee4",
+      "masked_ballot_hash": "fce479347cb3c4951a91c3c0709b997a23a66cfb39421195ac1a81d64ea96ca3",
+      "commitment_hash": "cf7432a63d4f8f72ab279634fac370cf62a3bb418c4fcc03bf588c5b5741ac1d",
+      "block_index": 24,
+      "block_hash": "44ae59a653c64bebc53a28949ff075901f1e6bea2df8aa46e4c42f33c6e9dbf5",
+      "committed_at": "2026-12-02T10:59:12.000Z"
+    },
+    {
+      "election_id": "AZERO-VOTE-2026-GENESIS",
+      "seat_code": "TS-HYD-02",
+      "constituency": "Hyderabad Jubilee",
+      "nullifier_hash": "925ff705eb8df310216cc23a2c6de18aa2c3a7d1e015eefa65cde191ba6cf52e",
+      "choice_id": "cand_edu_commons",
+      "blinding_salt": "0ca3223824f7dcd46aac775aa7e3fed7",
+      "masked_ballot_hash": "a1400d813597bc57db1daa69cb9f81bf8cfec148119e3857be4dd2147453e74a",
+      "commitment_hash": "a5a12fdc0b808763281b2e12b6df57c6f0752caeb86a610204f0559b00caed68",
+      "block_index": 26,
+      "block_hash": "29e2fe20fe2cb0e4c6de903960b402d39f8b842a1643aaee8150ea7b3766cd76",
+      "committed_at": "2026-12-02T11:01:15.000Z"
+    },
+    {
+      "election_id": "AZERO-VOTE-2026-GENESIS",
+      "seat_code": "TS-HYD-02",
+      "constituency": "Hyderabad Jubilee",
+      "nullifier_hash": "b5876539951134b4fa6fafdc3371b38143e959dd6845d62ce5f23b1bbc642707",
+      "choice_id": "cand_edu_commons",
+      "blinding_salt": "0d5cfb6f4914979538be47aa2f552150",
+      "masked_ballot_hash": "1ca03452ed4b275d1456d636dd5a5764589109d3fe9796cfd318285faca80ffe",
+      "commitment_hash": "33cc3ecec48d651e0958611f0fb5e38e64cf35e6fb9287218570cb6efbb6ad31",
+      "block_index": 28,
+      "block_hash": "2b2c955d25b0d0366251e78672c8028c66e020d10d9ae8116f24c5c236416b30",
+      "committed_at": "2026-12-02T11:02:40.000Z"
+    },
+    {
+      "election_id": "AZERO-VOTE-2026-GENESIS",
+      "seat_code": "TS-HYD-02",
+      "constituency": "Hyderabad Jubilee",
+      "nullifier_hash": "027ca89292dff0b2fd2ac782310720db8a85039405dead8285ee38131bede394",
+      "choice_id": "cand_civic_open",
+      "blinding_salt": "dd063be7cd86f48b665265132ff681a5",
+      "masked_ballot_hash": "8b77f1b682293381ce21fbc549b5f251f92b22d9d9b52461d2249d7841e11201",
+      "commitment_hash": "9a190771c5f7c029d10e750fa329e76638ad8585f7140b646b51afd6892c06e2",
+      "block_index": 30,
+      "block_hash": "64b6682e08c19956eb75caf22aff3d108d05adf527efaf6d6cd6a037d088f13f",
+      "committed_at": "2026-12-02T11:03:58.000Z"
+    },
+    {
+      "election_id": "AZERO-VOTE-2026-GENESIS",
+      "seat_code": "TS-HYD-02",
+      "constituency": "Hyderabad Jubilee",
+      "nullifier_hash": "7903c80d15ecd44055cb5d50167e6ef72568f34d75e88497bdfce53e1e3e794e",
+      "choice_id": "cand_civic_open",
+      "blinding_salt": "80c2338e512f66edd397dc565afd3b02",
+      "masked_ballot_hash": "c553e8dc29cf4d15fc172cbd66cc2d353afcd9158f5420042716eb6a3fa907c2",
+      "commitment_hash": "2224d7fdacf43bfc8db76e44ac078dc509c3bce48a9d593cde84a2a12d003765",
+      "block_index": 32,
+      "block_hash": "d4f1e2e7f51358108d0740e3ce4ff6114eb60adbaf92dc31d7ec9fb1062dfc81",
+      "committed_at": "2026-12-02T11:05:11.000Z"
+    },
+    {
+      "election_id": "AZERO-VOTE-2026-GENESIS",
+      "seat_code": "TS-HYD-02",
+      "constituency": "Hyderabad Jubilee",
+      "nullifier_hash": "fe3748afdc5dc757c63ab7515cfae1a6cb42ea07c75d871b544f4d742aed3cf4",
+      "choice_id": "cand_green_grid",
+      "blinding_salt": "b2638052c4ac2dfd3f42464c6a8dabd7",
+      "masked_ballot_hash": "118a38b4a4a68d6da014817a5f9ed9c35c0fc1e77b78acc2a99f018afb4d370a",
+      "commitment_hash": "094445bde819bf699ab8c566a3e5bd808fb801b788dbbd81449a4b940ea199d2",
+      "block_index": 34,
+      "block_hash": "d60bd0695fbd09313606e5d543bcae273b591286f456022e84b0ee281427f9ba",
+      "committed_at": "2026-12-02T11:06:29.000Z"
+    },
+    {
+      "election_id": "AZERO-VOTE-2026-GENESIS",
+      "seat_code": "DL-NDL-01",
+      "constituency": "New Delhi Metro",
+      "nullifier_hash": "71c3606fec77d3e8659691eefeb2dd3517e066d96a62127a0a18fec50cdb8b96",
+      "choice_id": "cand_civic_open",
+      "blinding_salt": "4bbb17b0dd4e82e5eb025324f59af765",
+      "masked_ballot_hash": "1af671aaf65bbe016449cbee5fb5ae8db2ac4d25554fa6b5ece6b723892ec80b",
+      "commitment_hash": "628f24bbcf9f30b82e4c5a6b804f528f866d34a398ccccd539411477209e1552",
+      "block_index": 36,
+      "block_hash": "63c950d03c61c5f9257d9253cc100f21a873429d6457fa43e643a8f3055008fc",
+      "committed_at": "2026-12-02T11:07:10.000Z"
+    },
+    {
+      "election_id": "AZERO-VOTE-2026-GENESIS",
+      "seat_code": "DL-NDL-01",
+      "constituency": "New Delhi Metro",
+      "nullifier_hash": "d388bd844cfea556f0ac58455867dd70505fbe83a78380c7f9c8b101a664b343",
+      "choice_id": "cand_civic_open",
+      "blinding_salt": "d9c6ae0493ab06a82ed27eddc6933e84",
+      "masked_ballot_hash": "a30de10c2f6efafe021602d02330b27da683d546f5eebd1fd378f8ef2aa40e63",
+      "commitment_hash": "20e323fa8139beb1588c81b5f4743d1065db831b597c7d8b0186c414cafa447c",
+      "block_index": 38,
+      "block_hash": "d2a4702edae68a3916c441c83c15eee5d50ed42c8b9afaa0add0f2fbe31a4b54",
+      "committed_at": "2026-12-02T11:07:50.000Z"
+    },
+    {
+      "election_id": "AZERO-VOTE-2026-GENESIS",
+      "seat_code": "DL-NDL-01",
+      "constituency": "New Delhi Metro",
+      "nullifier_hash": "db5a6ea168ed065d6a08dd1c7b2a6be67b4a430b7f323586907f7cbb55c92a66",
+      "choice_id": "cand_civic_open",
+      "blinding_salt": "ccebe8e89da10f14a428e44e79264c55",
+      "masked_ballot_hash": "7a352f6074f07e06288e7b72eb400eef5b110c200375938b7a85d26c54cd672a",
+      "commitment_hash": "952c09856bf9fc6483614de327597b9fb187ba0c06966b1197ff5bc3fa5cf851",
+      "block_index": 40,
+      "block_hash": "8d8b7c1341285279967a322d40311c5e7a0533a371e356c3b83e46ca3485e944",
+      "committed_at": "2026-12-02T11:08:12.000Z"
+    },
+    {
+      "election_id": "AZERO-VOTE-2026-GENESIS",
+      "seat_code": "DL-NDL-01",
+      "constituency": "New Delhi Metro",
+      "nullifier_hash": "a71df967760f0d44132242d80a7684b244b54a59cce2e5782954b948025e7dae",
+      "choice_id": "cand_green_grid",
+      "blinding_salt": "b0a8530ab86ca0af63cbe596d88b2395",
+      "masked_ballot_hash": "6d7e3404e1ac96cdb79f556e18a3ce17e22f7eb6f06c3e0ea2c8d8c49da14744",
+      "commitment_hash": "dcf2e4a668bb127074767268483ea6df2d11cc2494cfe223bead3b07255406a9",
+      "block_index": 42,
+      "block_hash": "9ca7ae560c4db0650b5dcbf5375d45eefaa2900ceb9890decc1276d51d8f481f",
+      "committed_at": "2026-12-02T11:08:25.000Z"
+    },
+    {
+      "election_id": "AZERO-VOTE-2026-GENESIS",
+      "seat_code": "DL-NDL-01",
+      "constituency": "New Delhi Metro",
+      "nullifier_hash": "0078ce16f3201b8655f1d1ced002b04cafbe1d06b12d35078b4502a29eb4ae3b",
+      "choice_id": "cand_edu_commons",
+      "blinding_salt": "abcad9b1f6390129a117139dbcb57e3e",
+      "masked_ballot_hash": "25abf74ec41266454419d41cd2c50d773813853a6188a04b8ed27883c7d9e1a4",
+      "commitment_hash": "0f3836c8e09347bdd22c0dcc0b0cb5b1cfe5624d0394a6cd6eb435c79917171d",
+      "block_index": 44,
+      "block_hash": "fa6d9e6549119f433e34c507774dba9894cb2b91fd24be0f5a3127fcdd28d9b7",
+      "committed_at": "2026-12-02T11:08:36.000Z"
+    },
+    {
+      "election_id": "AZERO-VOTE-2026-GENESIS",
+      "seat_code": "MH-PUN-03",
+      "constituency": "Pune West",
+      "nullifier_hash": "826e55de276b8eaf79ec75059b6d3b2ec823a23910408f46025e902a760b017a",
+      "choice_id": "cand_green_grid",
+      "blinding_salt": "5e588f7db419a66a596564aaf4967d10",
+      "masked_ballot_hash": "9dc3651dbb0519e333ab12011c9a556790a43fa20dbcf7fca1a2e773789a3b69",
+      "commitment_hash": "61053a5f1eb2e46de4388a6984a84400e6d2548919171e7fd881ee9ab7fa9479",
+      "block_index": 46,
+      "block_hash": "a2f56bf31e88546e522d5447ab8910ec823eaf6ca059ce6892e9bcbd6de43557",
+      "committed_at": "2026-12-02T11:08:45.000Z"
+    },
+    {
+      "election_id": "AZERO-VOTE-2026-GENESIS",
+      "seat_code": "MH-PUN-03",
+      "constituency": "Pune West",
+      "nullifier_hash": "32a0ba68bfd10e3fa6b283c6bfe195867d4d9356e13e8fdeb887b9bc5d166098",
+      "choice_id": "cand_green_grid",
+      "blinding_salt": "22fb94ff2d60d746381f44f3fbdcd77a",
+      "masked_ballot_hash": "cfb6c55990e7823c4364d05368c32a69e0db798d9b130ae2f3adf75d44501623",
+      "commitment_hash": "3a3b9a82f9e9701e7c9976a7d58199b2bcf9fc40b4ecb4f7894fd9eeab86d3aa",
+      "block_index": 48,
+      "block_hash": "c8e6b41cceb7b6904b6609a1e940ee702f2cde3d8d5dd245075d509ef6bbfe13",
+      "committed_at": "2026-12-02T11:10:02.000Z"
+    },
+    {
+      "election_id": "AZERO-VOTE-2026-GENESIS",
+      "seat_code": "MH-PUN-03",
+      "constituency": "Pune West",
+      "nullifier_hash": "331092695321ad36c2742a5aedd019ed686c57ce022032222ec99ac3c8fe27a1",
+      "choice_id": "cand_civic_open",
+      "blinding_salt": "d9aad0a1fa0a8acc80999292104840e3",
+      "masked_ballot_hash": "8c28858ecbd83b0136755479e8c71b16007766d876f8d1749fd0a20bb67c0691",
+      "commitment_hash": "9ce6b206d1774ca6bac0cdfd0f236328fc7bd550ad7f839bc87a9c40bb05612c",
+      "block_index": 50,
+      "block_hash": "9f9ddaccb78b198fa6843909ec7d41d33bca6bd7ea29dc28cd708bdd8c1e9bb5",
+      "committed_at": "2026-12-02T11:12:18.000Z"
+    },
+    {
+      "election_id": "AZERO-VOTE-2026-GENESIS",
+      "seat_code": "MH-PUN-03",
+      "constituency": "Pune West",
+      "nullifier_hash": "c2c82883695deb8a1613907df37ac5da2ebe57e75bed60ae040ac123f77c9629",
+      "choice_id": "cand_edu_commons",
+      "blinding_salt": "e9b39afb243ee01498fe035923cd2e7d",
+      "masked_ballot_hash": "ea647f24a2cf7a3420a56ebcfba530b9a833ead1d28faed8cbcb296dde6a3f36",
+      "commitment_hash": "04c36ea99678aa954dee69dd208e380465cad94dd71053b70f7a23e567c09dde",
+      "block_index": 52,
+      "block_hash": "c1f562d4ed7e937b600d8dec6e192b32d88a1f41502b10782b416061eb326961",
+      "committed_at": "2026-12-02T11:15:30.000Z"
+    },
+    {
+      "election_id": "AZERO-VOTE-2026-GENESIS",
+      "seat_code": "KA-BLR-01",
+      "constituency": "Bengaluru Central",
+      "nullifier_hash": "c0160ca22fe511c74704f25dc0684278168efa5a802d9c36f90c5116f317711d",
+      "choice_id": "cand_civic_open",
+      "blinding_salt": "7e4425f90401bc7fbcbd28f53bed2df1",
+      "masked_ballot_hash": "8c0d01d04e7a2c5e1a6a2c3d9a1316fb35604c3a74d4331a24db23c7ac72bad1",
+      "commitment_hash": "69f048f66aec7660d750dd99743365dcd92a5bda845f31d5723d03001402b61c",
+      "block_index": 58,
+      "block_hash": "114d837aef1d648b81dc192fc565e5fe8890702d91d98c14e865e3cb1b63b9a2",
+      "committed_at": "2026-12-03T00:20:02.202Z"
+    }
+  ],
+  "audit_chain": [
+    {
+      "index": 0,
+      "timestamp": "2026-12-02T09:00:00.000Z",
+      "event_type": "ELECTION_GENESIS",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "title": "Civic Digital Governance Council Election 2026",
+        "mode": "INTEGRITY_DEMO_SIMULATION",
+        "contract_target": "aleph_zero_ink_stub_v1",
+        "candidate_count": 4
+      },
+      "payload_hash": "6249139bed188d2f0ae992de09054f77b799facd26a18d1ca3d63177796928c3",
+      "block_hash": "1fcde9d5651e0b97ab02cac7098c596dc49f7eb311b39acc1d26374d17d704d4"
+    },
+    {
+      "index": 1,
+      "timestamp": "2026-12-02T10:14:12.000Z",
+      "event_type": "CREDENTIAL_ISSUED",
+      "prev_hash": "1fcde9d5651e0b97ab02cac7098c596dc49f7eb311b39acc1d26374d17d704d4",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "KA-BLR-01",
+        "credential_commitment": "2b0f228ed1a88fe7ab85f88be149d7e377d3f86503e16e53fbf58e268787609c",
+        "identity_linked": false
+      },
+      "payload_hash": "89aff15491a584affb2f2bee25a719d82f8c40d8e9833459f12875c9fb9b0934",
+      "block_hash": "00fedec6a2b4ac6515f15608b86ecafe1a77ecbb7a4e91574ab4619ac858209a"
+    },
+    {
+      "index": 2,
+      "timestamp": "2026-12-02T10:14:12.000Z",
+      "event_type": "BALLOT_COMMITTED",
+      "prev_hash": "00fedec6a2b4ac6515f15608b86ecafe1a77ecbb7a4e91574ab4619ac858209a",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "KA-BLR-01",
+        "nullifier_prefix": "64559db1bb2156c0",
+        "masked_ballot_hash": "9187dddde96d6b826178544932933638b6da1ba527c27096f5d8cc66ac8b9106",
+        "commitment_hash": "a3b467941fc3bd06874f367c913f3d86427e524b08a4415c0af590423fc01c40"
+      },
+      "payload_hash": "cf237c5d6829ce41210bc5abbdf10dce9ae1676ccfeaed78ea63c6e0de45421b",
+      "block_hash": "4eeea3a042e1b10b3bcc14cbf5d7cd94523904192bd867a5548f62b69ef9d5d2"
+    },
+    {
+      "index": 3,
+      "timestamp": "2026-12-02T10:18:20.000Z",
+      "event_type": "CREDENTIAL_ISSUED",
+      "prev_hash": "4eeea3a042e1b10b3bcc14cbf5d7cd94523904192bd867a5548f62b69ef9d5d2",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "KA-BLR-01",
+        "credential_commitment": "c017776374785240783d495675355840cf42f4115f93a98ef317dcc4e21b2db7",
+        "identity_linked": false
+      },
+      "payload_hash": "3926609e0a7e1fb2b00305fc2f77a967bafd10f61212a438d54b9c9623da8ce8",
+      "block_hash": "70e6d68a3f60e7e34a95fdba3c722eaea58f2152d7237ab322f748e36db28af0"
+    },
+    {
+      "index": 4,
+      "timestamp": "2026-12-02T10:18:20.000Z",
+      "event_type": "BALLOT_COMMITTED",
+      "prev_hash": "70e6d68a3f60e7e34a95fdba3c722eaea58f2152d7237ab322f748e36db28af0",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "KA-BLR-01",
+        "nullifier_prefix": "3bec138f6bfebe06",
+        "masked_ballot_hash": "7ee102d3c21392668e6ab8261dc315d68415703073989062db2cc2b51dc535fd",
+        "commitment_hash": "fad68bcf2bde828af74733ab3a4ffa1ba828ee0b1c3d73544716dd30d0ed91a9"
+      },
+      "payload_hash": "c00aee44a3c44b1228d9cd90e4d59332439dc0edcec77102c174ac0f727fa16d",
+      "block_hash": "c406006605c50c4160de16a420f631cc0e44207a0721910fd5e742eafdd5e071"
+    },
+    {
+      "index": 5,
+      "timestamp": "2026-12-02T10:24:05.000Z",
+      "event_type": "CREDENTIAL_ISSUED",
+      "prev_hash": "c406006605c50c4160de16a420f631cc0e44207a0721910fd5e742eafdd5e071",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "KA-BLR-01",
+        "credential_commitment": "5fad0f2957cad547785645b4d7043d4aff5294b8832f770493fcc65f78ba22ae",
+        "identity_linked": false
+      },
+      "payload_hash": "45c799adc70d6bda89eb83d3b40387c4ceca85189110c98ee7aa286105e872f4",
+      "block_hash": "008565cb40af16c73e88ac9a0025deefac8087e01b7246e24040c67f669d3bc4"
+    },
+    {
+      "index": 6,
+      "timestamp": "2026-12-02T10:24:05.000Z",
+      "event_type": "BALLOT_COMMITTED",
+      "prev_hash": "008565cb40af16c73e88ac9a0025deefac8087e01b7246e24040c67f669d3bc4",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "KA-BLR-01",
+        "nullifier_prefix": "cd225b2c2419b3cb",
+        "masked_ballot_hash": "e18960b7289399a7d2d04cf77f514282b3942379ef890277d7ba1c1902388058",
+        "commitment_hash": "4e6fda81dddf0246df00a2177765180047a27c427b16fe5ad34ceebc0e760a02"
+      },
+      "payload_hash": "a63233e899920f59901d49a6cc0342a25f7e61e119ec4283f3f3c6c5560d5d57",
+      "block_hash": "edccc96248af4b674196ddc64ebc3931e851ded2b1879fa2af23143972f48b64"
+    },
+    {
+      "index": 7,
+      "timestamp": "2026-12-02T10:29:41.000Z",
+      "event_type": "CREDENTIAL_ISSUED",
+      "prev_hash": "edccc96248af4b674196ddc64ebc3931e851ded2b1879fa2af23143972f48b64",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "KA-BLR-01",
+        "credential_commitment": "6293dc629649ca75ebcbba304203bfbaf2ea728ec1fda35a1abed207399f56ed",
+        "identity_linked": false
+      },
+      "payload_hash": "a3e26f3b4bbdc4158347bad1a9ab38fa5aadc2d75a85352745d8c853035bcd67",
+      "block_hash": "a0df9a53fa472209fd246d448e5610ebd608077ae0fc1549267258a9a6a74309"
+    },
+    {
+      "index": 8,
+      "timestamp": "2026-12-02T10:29:41.000Z",
+      "event_type": "BALLOT_COMMITTED",
+      "prev_hash": "a0df9a53fa472209fd246d448e5610ebd608077ae0fc1549267258a9a6a74309",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "KA-BLR-01",
+        "nullifier_prefix": "7fab15c3e14aee9b",
+        "masked_ballot_hash": "4b6faf498b429fbdc93a492a23f498c47ce84299f6bd9161f36e145bdd5b0b1d",
+        "commitment_hash": "e89066336ccad2865aa962694e01666e061d6f6c6bbc57c32a87b8497d546ef2"
+      },
+      "payload_hash": "4cc4c2b5902312f085b25303797667a0a58741f6f59013c7a9a78e18d4210932",
+      "block_hash": "873f80a92993d84b82d1eff5377574f3acfa44018a44d088becc1219e148ec1a"
+    },
+    {
+      "index": 9,
+      "timestamp": "2026-12-02T10:33:11.000Z",
+      "event_type": "CREDENTIAL_ISSUED",
+      "prev_hash": "873f80a92993d84b82d1eff5377574f3acfa44018a44d088becc1219e148ec1a",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "KA-BLR-01",
+        "credential_commitment": "e6e58b3c1633197b5b316c80ccfef5f1fde3e06af960b6df8bcb7688522a9937",
+        "identity_linked": false
+      },
+      "payload_hash": "0477408dcbd157a32ba7fb96915d72c14ea97b83ea551d97ad36f815d3f73e76",
+      "block_hash": "9c05af9fac81d29c76b2ac66952d239aac5b439c50d53acb07367f15aeb22c3e"
+    },
+    {
+      "index": 10,
+      "timestamp": "2026-12-02T10:33:11.000Z",
+      "event_type": "BALLOT_COMMITTED",
+      "prev_hash": "9c05af9fac81d29c76b2ac66952d239aac5b439c50d53acb07367f15aeb22c3e",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "KA-BLR-01",
+        "nullifier_prefix": "5493c352fee33aaf",
+        "masked_ballot_hash": "06fc64b837836a07308008d5584894adfa5ec552a511c11e54dd530bcd58aa45",
+        "commitment_hash": "d32272db2e142a01b1c0a088830ab3b91ee8ff19c39478ea5b553dc53ef0ec84"
+      },
+      "payload_hash": "3f545ff87a64c2512e258595c628d6f46ac4a2f0bf2eb0da7078ecf5879c80b9",
+      "block_hash": "ca1ff7d37f00cfbbcee258ade2d1746384f3065212fe712771684229f096dadd"
+    },
+    {
+      "index": 11,
+      "timestamp": "2026-12-02T10:37:52.000Z",
+      "event_type": "CREDENTIAL_ISSUED",
+      "prev_hash": "ca1ff7d37f00cfbbcee258ade2d1746384f3065212fe712771684229f096dadd",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "KA-BLR-01",
+        "credential_commitment": "e71267c29bffdfda223ade2841f73d456aa95de7d8a5c1798f374d97d931af5c",
+        "identity_linked": false
+      },
+      "payload_hash": "b041e192a194cc2cb63b6dba5b4c457c40e3add3531fcc9206f702ab8dfe330b",
+      "block_hash": "774dbb10c5e016a30b85831796e63a7d922a79216a57879d4d07bc76328e1300"
+    },
+    {
+      "index": 12,
+      "timestamp": "2026-12-02T10:37:52.000Z",
+      "event_type": "BALLOT_COMMITTED",
+      "prev_hash": "774dbb10c5e016a30b85831796e63a7d922a79216a57879d4d07bc76328e1300",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "KA-BLR-01",
+        "nullifier_prefix": "112e8517d49e735b",
+        "masked_ballot_hash": "fe6c2740061f2046bf0d655cf812ab008ff03c19518112017df063b6d19dd628",
+        "commitment_hash": "8ad6e13fdd9647016bc78137b3b4e956d4f0228e820c1d909cc46adfe9217106"
+      },
+      "payload_hash": "82e3c08a5963462d3c040baf51daf9a76bb5cc947a55970459d758476a669bec",
+      "block_hash": "98bad2372ff667c9470b8289fdb7ad92612fe95cb9f12c3e51043364034361a9"
+    },
+    {
+      "index": 13,
+      "timestamp": "2026-12-02T10:42:10.000Z",
+      "event_type": "CREDENTIAL_ISSUED",
+      "prev_hash": "98bad2372ff667c9470b8289fdb7ad92612fe95cb9f12c3e51043364034361a9",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "WB-KOL-04",
+        "credential_commitment": "1ae0d9008f25cf113c713c0a59fc69a2150731a4a96bebf6926bf34af98b5256",
+        "identity_linked": false
+      },
+      "payload_hash": "fa05138b1d1cb8b2ccce480615b35f2b8ae6bf38cd17edd80ed57a22cc2dd6d1",
+      "block_hash": "f04f3a0eaff7b23f4365c5d7f892603d4d10dccc68b1685dbc70d40acd2a6f52"
+    },
+    {
+      "index": 14,
+      "timestamp": "2026-12-02T10:42:10.000Z",
+      "event_type": "BALLOT_COMMITTED",
+      "prev_hash": "f04f3a0eaff7b23f4365c5d7f892603d4d10dccc68b1685dbc70d40acd2a6f52",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "WB-KOL-04",
+        "nullifier_prefix": "63c9b91e636a57d4",
+        "masked_ballot_hash": "8697bf57ae80efc3bc7ebf75e57f9423f391e92f8c478898e16228add7765459",
+        "commitment_hash": "d0afa91ed0cd9182748cb9fb7e41a04c3b294288164dee6b96d50ebb198f6c97"
+      },
+      "payload_hash": "28e76737a5b0fd6342bbf6ea0905c00d65fea9fa5d444affbf40215c6f139cf8",
+      "block_hash": "7424b12a42c9db62e50577880ffa6a0fcf7874ca3c3a129e48afa59693ef92cf"
+    },
+    {
+      "index": 15,
+      "timestamp": "2026-12-02T10:45:19.000Z",
+      "event_type": "CREDENTIAL_ISSUED",
+      "prev_hash": "7424b12a42c9db62e50577880ffa6a0fcf7874ca3c3a129e48afa59693ef92cf",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "WB-KOL-04",
+        "credential_commitment": "9a0acc753f0b84340f2d337f3a696f6c728a32d37ddc08366bc2b144e00a41ab",
+        "identity_linked": false
+      },
+      "payload_hash": "b16ef07f9bfbf452cb8dc5f8028f3e8d401bc2bef9c8c7449d84d5d7e95cca81",
+      "block_hash": "4545a15c70876ce909ded622b04b686bdeefc5731f1b0bb69d9e25d067503663"
+    },
+    {
+      "index": 16,
+      "timestamp": "2026-12-02T10:45:19.000Z",
+      "event_type": "BALLOT_COMMITTED",
+      "prev_hash": "4545a15c70876ce909ded622b04b686bdeefc5731f1b0bb69d9e25d067503663",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "WB-KOL-04",
+        "nullifier_prefix": "3231fd80dafb9cf9",
+        "masked_ballot_hash": "4b5eba0213bb5e7ff4da6456e9137f8a69b2113fa1ecf04f8e84657318a758e2",
+        "commitment_hash": "ac1c1fd7ac8c5faa48e07427ed9f72013e903ce952eaff2c9e01f64e45c6a34b"
+      },
+      "payload_hash": "a008db334dda22f2a0a4a5815df8b0f530bece6b86f6f55c068f0c132e00237e",
+      "block_hash": "4cfcdb801b4fe33996951e8d3ee5f04b4d99d5950cb48554831a9a64bc52a935"
+    },
+    {
+      "index": 17,
+      "timestamp": "2026-12-02T10:49:33.000Z",
+      "event_type": "CREDENTIAL_ISSUED",
+      "prev_hash": "4cfcdb801b4fe33996951e8d3ee5f04b4d99d5950cb48554831a9a64bc52a935",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "WB-KOL-04",
+        "credential_commitment": "b8c3e907b1ab4ef9290c03c7a52f37f9322b1a7408c70e4770188ff313aab6ef",
+        "identity_linked": false
+      },
+      "payload_hash": "d91f8c1c5b1a5256aea3525abfde9710108ccdcb3d660efd9df6d01924b2abc0",
+      "block_hash": "ae6f8df5f1b4c390c5d0dfcd9a470ae967879c78950cf7069e305fbff2b6d97e"
+    },
+    {
+      "index": 18,
+      "timestamp": "2026-12-02T10:49:33.000Z",
+      "event_type": "BALLOT_COMMITTED",
+      "prev_hash": "ae6f8df5f1b4c390c5d0dfcd9a470ae967879c78950cf7069e305fbff2b6d97e",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "WB-KOL-04",
+        "nullifier_prefix": "c6049d773e46e8fd",
+        "masked_ballot_hash": "996c004099c2bae2961e656bfd29932b33ba7456ea74a06f7e6a4cfc1964aaa4",
+        "commitment_hash": "063bec138efe3911f203f04f4668a2f9c6d38087b5faa060fc7218e69a8009d8"
+      },
+      "payload_hash": "b832c15428a81dc5fb0a3d4100bd0f87a97a6adc230050c35043caedb21fcb01",
+      "block_hash": "bbb6c55c1911d835d0aec944efed82822d24c5a6878ff6f4b2eeeaaab1be9978"
+    },
+    {
+      "index": 19,
+      "timestamp": "2026-12-02T10:52:07.000Z",
+      "event_type": "CREDENTIAL_ISSUED",
+      "prev_hash": "bbb6c55c1911d835d0aec944efed82822d24c5a6878ff6f4b2eeeaaab1be9978",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "WB-KOL-04",
+        "credential_commitment": "7150e0c6dcaf208c3d2c19b84c06d0bb87c3145672a6989ddc99612a77830e41",
+        "identity_linked": false
+      },
+      "payload_hash": "f38227bed13f2e61e28985537b71529825637b26b4d2fa3b506140cf1e3483e1",
+      "block_hash": "10eaafce56b72208b65c7617257a3bac84b3ce0d46e749d57bfd4ddaf046618e"
+    },
+    {
+      "index": 20,
+      "timestamp": "2026-12-02T10:52:07.000Z",
+      "event_type": "BALLOT_COMMITTED",
+      "prev_hash": "10eaafce56b72208b65c7617257a3bac84b3ce0d46e749d57bfd4ddaf046618e",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "WB-KOL-04",
+        "nullifier_prefix": "fc673fb7fe41272a",
+        "masked_ballot_hash": "24cc5e15053c3b336339e6a6366d3be3a68ecc1d55e48fe2688d6813f1d6ee68",
+        "commitment_hash": "1f3dfc18ab0ecca44aef1bc1aeef2bc7e884114ca83a6b833950183d4babc068"
+      },
+      "payload_hash": "425f8ff22d532939549e9c07143054530624578deff35e84a0543366afaabbfc",
+      "block_hash": "ea708780ddfe4814e86400a757721a74b68864b13699c39dcdb5d964c5aec314"
+    },
+    {
+      "index": 21,
+      "timestamp": "2026-12-02T10:56:44.000Z",
+      "event_type": "CREDENTIAL_ISSUED",
+      "prev_hash": "ea708780ddfe4814e86400a757721a74b68864b13699c39dcdb5d964c5aec314",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "WB-KOL-04",
+        "credential_commitment": "5d1fafca5fff21799869b9a73c341fa47452af8b1529c7f43c4b9d7f17419238",
+        "identity_linked": false
+      },
+      "payload_hash": "da5a29075bd8ba0aad4b37178efb67b08cefa969e664a8749140b1a4a1becd0d",
+      "block_hash": "2fa2324b00b298681f214925112a51b02de2b38ea3840f108c1c3bde848e4d95"
+    },
+    {
+      "index": 22,
+      "timestamp": "2026-12-02T10:56:44.000Z",
+      "event_type": "BALLOT_COMMITTED",
+      "prev_hash": "2fa2324b00b298681f214925112a51b02de2b38ea3840f108c1c3bde848e4d95",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "WB-KOL-04",
+        "nullifier_prefix": "5281f7d7959261ee",
+        "masked_ballot_hash": "e7913e3e86b13793cbd5feccc8af0244c406d300fc6ed73b76bb02e99bcddd13",
+        "commitment_hash": "5ebe985c3f636221fb617f4d8fdc05ba0e40ed5d32b543b5be3c12943dd7e023"
+      },
+      "payload_hash": "68db4a5f6106b4e1e2d93f33d75e2e9b8825cf97b9832ad9d75d9cb682a3e9b7",
+      "block_hash": "60e460c99ff9b5ed75dbd154ad3efe06d41bd7d552eee4874d1d2d0dcc29998c"
+    },
+    {
+      "index": 23,
+      "timestamp": "2026-12-02T10:59:12.000Z",
+      "event_type": "CREDENTIAL_ISSUED",
+      "prev_hash": "60e460c99ff9b5ed75dbd154ad3efe06d41bd7d552eee4874d1d2d0dcc29998c",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "WB-KOL-04",
+        "credential_commitment": "517a326e11eefc086b02e8205a23759cabf21d52a0864bd0aa412db37054a0b2",
+        "identity_linked": false
+      },
+      "payload_hash": "4ecf4e9c6ea2d14f85dfecda0f5617a61b6d90f9eab4ecbaa3eff08431838340",
+      "block_hash": "761d6921e64f9aa95cb82262a1387bd86cc912b2bc44c1dd8f63c8fb133614fd"
+    },
+    {
+      "index": 24,
+      "timestamp": "2026-12-02T10:59:12.000Z",
+      "event_type": "BALLOT_COMMITTED",
+      "prev_hash": "761d6921e64f9aa95cb82262a1387bd86cc912b2bc44c1dd8f63c8fb133614fd",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "WB-KOL-04",
+        "nullifier_prefix": "ffbb5eed0fbf6cd9",
+        "masked_ballot_hash": "fce479347cb3c4951a91c3c0709b997a23a66cfb39421195ac1a81d64ea96ca3",
+        "commitment_hash": "cf7432a63d4f8f72ab279634fac370cf62a3bb418c4fcc03bf588c5b5741ac1d"
+      },
+      "payload_hash": "fe080e3afc934dea6ce2ced5d0ab7e1a7e879d1f51552379ec4acb84e103b852",
+      "block_hash": "44ae59a653c64bebc53a28949ff075901f1e6bea2df8aa46e4c42f33c6e9dbf5"
+    },
+    {
+      "index": 25,
+      "timestamp": "2026-12-02T11:01:15.000Z",
+      "event_type": "CREDENTIAL_ISSUED",
+      "prev_hash": "44ae59a653c64bebc53a28949ff075901f1e6bea2df8aa46e4c42f33c6e9dbf5",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "TS-HYD-02",
+        "credential_commitment": "1f706052312befd31de5a7e6081f78e17224ed35ab4e1a4c39867d660cf1ee02",
+        "identity_linked": false
+      },
+      "payload_hash": "35c400e0e0109ad91fea102500eaf24302f3c99530e468617e1d4cf86923408b",
+      "block_hash": "79338794ee92e270973b5d525a89789c1c66a2941522cc5c0a74beee8b46ccc4"
+    },
+    {
+      "index": 26,
+      "timestamp": "2026-12-02T11:01:15.000Z",
+      "event_type": "BALLOT_COMMITTED",
+      "prev_hash": "79338794ee92e270973b5d525a89789c1c66a2941522cc5c0a74beee8b46ccc4",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "TS-HYD-02",
+        "nullifier_prefix": "925ff705eb8df310",
+        "masked_ballot_hash": "a1400d813597bc57db1daa69cb9f81bf8cfec148119e3857be4dd2147453e74a",
+        "commitment_hash": "a5a12fdc0b808763281b2e12b6df57c6f0752caeb86a610204f0559b00caed68"
+      },
+      "payload_hash": "8fcaa1f1e31eaf54e7a72363ef3cc83fc788d4fa22ecea66ebe5c04be9e93c4e",
+      "block_hash": "29e2fe20fe2cb0e4c6de903960b402d39f8b842a1643aaee8150ea7b3766cd76"
+    },
+    {
+      "index": 27,
+      "timestamp": "2026-12-02T11:02:40.000Z",
+      "event_type": "CREDENTIAL_ISSUED",
+      "prev_hash": "29e2fe20fe2cb0e4c6de903960b402d39f8b842a1643aaee8150ea7b3766cd76",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "TS-HYD-02",
+        "credential_commitment": "5ff6bae4cebc68ad62f5e19a32b8ff8a3fb245bd4c4df7fd13058a9fb5d8e5b4",
+        "identity_linked": false
+      },
+      "payload_hash": "1d352cc5b1ad8b1effbbd39bc672c276b9b93c20fc7d087630b6bed6a1283dff",
+      "block_hash": "d0b3b03ffd2779b082cbecd9e9726fcc285584b3778fb7a73f7ebb20c67ace06"
+    },
+    {
+      "index": 28,
+      "timestamp": "2026-12-02T11:02:40.000Z",
+      "event_type": "BALLOT_COMMITTED",
+      "prev_hash": "d0b3b03ffd2779b082cbecd9e9726fcc285584b3778fb7a73f7ebb20c67ace06",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "TS-HYD-02",
+        "nullifier_prefix": "b5876539951134b4",
+        "masked_ballot_hash": "1ca03452ed4b275d1456d636dd5a5764589109d3fe9796cfd318285faca80ffe",
+        "commitment_hash": "33cc3ecec48d651e0958611f0fb5e38e64cf35e6fb9287218570cb6efbb6ad31"
+      },
+      "payload_hash": "8e883756bc6c03065aba45c949386b0e6016c882d11b2c51f75b0aaf688d33a9",
+      "block_hash": "2b2c955d25b0d0366251e78672c8028c66e020d10d9ae8116f24c5c236416b30"
+    },
+    {
+      "index": 29,
+      "timestamp": "2026-12-02T11:03:58.000Z",
+      "event_type": "CREDENTIAL_ISSUED",
+      "prev_hash": "2b2c955d25b0d0366251e78672c8028c66e020d10d9ae8116f24c5c236416b30",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "TS-HYD-02",
+        "credential_commitment": "60a6bbf8f7ebcec37a44773ac079c0199ef5e41babd2d3ac6097313f2212c1a2",
+        "identity_linked": false
+      },
+      "payload_hash": "138af3eabf5d11348380ca85c19ca38048550a2a7b32e1ce2f45c04e67fba3ce",
+      "block_hash": "66135b6cf01fa682a1fc0fa467099ba8bd5e579be1965fe9b3d8952dcfe06ea5"
+    },
+    {
+      "index": 30,
+      "timestamp": "2026-12-02T11:03:58.000Z",
+      "event_type": "BALLOT_COMMITTED",
+      "prev_hash": "66135b6cf01fa682a1fc0fa467099ba8bd5e579be1965fe9b3d8952dcfe06ea5",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "TS-HYD-02",
+        "nullifier_prefix": "027ca89292dff0b2",
+        "masked_ballot_hash": "8b77f1b682293381ce21fbc549b5f251f92b22d9d9b52461d2249d7841e11201",
+        "commitment_hash": "9a190771c5f7c029d10e750fa329e76638ad8585f7140b646b51afd6892c06e2"
+      },
+      "payload_hash": "ee01b93cf4e56e85d106effea9e43559c4229ef78fcd58126c5e4b71bc5805bd",
+      "block_hash": "64b6682e08c19956eb75caf22aff3d108d05adf527efaf6d6cd6a037d088f13f"
+    },
+    {
+      "index": 31,
+      "timestamp": "2026-12-02T11:05:11.000Z",
+      "event_type": "CREDENTIAL_ISSUED",
+      "prev_hash": "64b6682e08c19956eb75caf22aff3d108d05adf527efaf6d6cd6a037d088f13f",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "TS-HYD-02",
+        "credential_commitment": "8723c37ea029f3c8aafd5dc622522d7075e04ea384fef04ae7ab74e5770d0cf3",
+        "identity_linked": false
+      },
+      "payload_hash": "3b82908f7e9f08caaa95a0edd2670aca0e9bf1d19c716c884ca7fb9b994862c7",
+      "block_hash": "d97ac87eda07bd465269ee4e213d8d9939701bb527ff6eafe95afc595c0cf058"
+    },
+    {
+      "index": 32,
+      "timestamp": "2026-12-02T11:05:11.000Z",
+      "event_type": "BALLOT_COMMITTED",
+      "prev_hash": "d97ac87eda07bd465269ee4e213d8d9939701bb527ff6eafe95afc595c0cf058",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "TS-HYD-02",
+        "nullifier_prefix": "7903c80d15ecd440",
+        "masked_ballot_hash": "c553e8dc29cf4d15fc172cbd66cc2d353afcd9158f5420042716eb6a3fa907c2",
+        "commitment_hash": "2224d7fdacf43bfc8db76e44ac078dc509c3bce48a9d593cde84a2a12d003765"
+      },
+      "payload_hash": "9592a0ffb0162e4afc636f42481aeb15328c4f00675238b97d4b3303aa413d4f",
+      "block_hash": "d4f1e2e7f51358108d0740e3ce4ff6114eb60adbaf92dc31d7ec9fb1062dfc81"
+    },
+    {
+      "index": 33,
+      "timestamp": "2026-12-02T11:06:29.000Z",
+      "event_type": "CREDENTIAL_ISSUED",
+      "prev_hash": "d4f1e2e7f51358108d0740e3ce4ff6114eb60adbaf92dc31d7ec9fb1062dfc81",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "TS-HYD-02",
+        "credential_commitment": "5e9b65f3e0ef193877f86517730f71cfe5bdfc52d7617a5c7bffe041106b55ff",
+        "identity_linked": false
+      },
+      "payload_hash": "a53f24e6225f8a39f429803cbca76d55eca4f8a78028b15a573f222ae31ea95b",
+      "block_hash": "b1d54049a4fc26678aec40ad3e800351a7f361019df9d0191f64ecfb9b92ac57"
+    },
+    {
+      "index": 34,
+      "timestamp": "2026-12-02T11:06:29.000Z",
+      "event_type": "BALLOT_COMMITTED",
+      "prev_hash": "b1d54049a4fc26678aec40ad3e800351a7f361019df9d0191f64ecfb9b92ac57",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "TS-HYD-02",
+        "nullifier_prefix": "fe3748afdc5dc757",
+        "masked_ballot_hash": "118a38b4a4a68d6da014817a5f9ed9c35c0fc1e77b78acc2a99f018afb4d370a",
+        "commitment_hash": "094445bde819bf699ab8c566a3e5bd808fb801b788dbbd81449a4b940ea199d2"
+      },
+      "payload_hash": "8dc5219a4369d0c6d0a58fef664f3cf8eca18a5307b4159d06130dc2442d22d2",
+      "block_hash": "d60bd0695fbd09313606e5d543bcae273b591286f456022e84b0ee281427f9ba"
+    },
+    {
+      "index": 35,
+      "timestamp": "2026-12-02T11:07:10.000Z",
+      "event_type": "CREDENTIAL_ISSUED",
+      "prev_hash": "d60bd0695fbd09313606e5d543bcae273b591286f456022e84b0ee281427f9ba",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "DL-NDL-01",
+        "credential_commitment": "e3b4ff444ca905020390d24350e88c5f6556040537bb8ce719a3323a2d9d08e5",
+        "identity_linked": false
+      },
+      "payload_hash": "55bdf964c2b74ce1c799d1c37f512fb2cc71023dcfe5c76f7617814d6b85c63f",
+      "block_hash": "8a0963c2e75705e0cc579333ce05712249b87c459da6cc045571851273febb07"
+    },
+    {
+      "index": 36,
+      "timestamp": "2026-12-02T11:07:10.000Z",
+      "event_type": "BALLOT_COMMITTED",
+      "prev_hash": "8a0963c2e75705e0cc579333ce05712249b87c459da6cc045571851273febb07",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "DL-NDL-01",
+        "nullifier_prefix": "71c3606fec77d3e8",
+        "masked_ballot_hash": "1af671aaf65bbe016449cbee5fb5ae8db2ac4d25554fa6b5ece6b723892ec80b",
+        "commitment_hash": "628f24bbcf9f30b82e4c5a6b804f528f866d34a398ccccd539411477209e1552"
+      },
+      "payload_hash": "ff6b6e81096794a44c0da426a6acec1cf63d6d67c3fe75c9d9d87a81efb0042a",
+      "block_hash": "63c950d03c61c5f9257d9253cc100f21a873429d6457fa43e643a8f3055008fc"
+    },
+    {
+      "index": 37,
+      "timestamp": "2026-12-02T11:07:50.000Z",
+      "event_type": "CREDENTIAL_ISSUED",
+      "prev_hash": "63c950d03c61c5f9257d9253cc100f21a873429d6457fa43e643a8f3055008fc",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "DL-NDL-01",
+        "credential_commitment": "700c6eb5271083c8a5b76624635c704b6403e2b702431c1e6e3d8945d3d68601",
+        "identity_linked": false
+      },
+      "payload_hash": "03c8b2a00d8f8290ec0addcd8a434b734c9df93fcacae371a01f6764526024ee",
+      "block_hash": "87c5345e7a0b5d1d12ce7686a5c8bdc3bbe1d2ad9a634e8d5fb6a52f8c7e37ae"
+    },
+    {
+      "index": 38,
+      "timestamp": "2026-12-02T11:07:50.000Z",
+      "event_type": "BALLOT_COMMITTED",
+      "prev_hash": "87c5345e7a0b5d1d12ce7686a5c8bdc3bbe1d2ad9a634e8d5fb6a52f8c7e37ae",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "DL-NDL-01",
+        "nullifier_prefix": "d388bd844cfea556",
+        "masked_ballot_hash": "a30de10c2f6efafe021602d02330b27da683d546f5eebd1fd378f8ef2aa40e63",
+        "commitment_hash": "20e323fa8139beb1588c81b5f4743d1065db831b597c7d8b0186c414cafa447c"
+      },
+      "payload_hash": "182b9529ed14765f72de2fe23494f95eb60dc2e4a90af88390125c61a3904b18",
+      "block_hash": "d2a4702edae68a3916c441c83c15eee5d50ed42c8b9afaa0add0f2fbe31a4b54"
+    },
+    {
+      "index": 39,
+      "timestamp": "2026-12-02T11:08:12.000Z",
+      "event_type": "CREDENTIAL_ISSUED",
+      "prev_hash": "d2a4702edae68a3916c441c83c15eee5d50ed42c8b9afaa0add0f2fbe31a4b54",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "DL-NDL-01",
+        "credential_commitment": "b7b73dffb32bc88a5e8f806f1d90c0b9b25b260c8a4ed2dc606ef3c8537504e6",
+        "identity_linked": false
+      },
+      "payload_hash": "1c47e9f93bbf6bf495aded86622b6018841d8e00a011401a14ff8dd655d56112",
+      "block_hash": "a4929c4d2baf6690f98cedd7da8a9fa04529fd1c88cf819ba1e26f982c568a63"
+    },
+    {
+      "index": 40,
+      "timestamp": "2026-12-02T11:08:12.000Z",
+      "event_type": "BALLOT_COMMITTED",
+      "prev_hash": "a4929c4d2baf6690f98cedd7da8a9fa04529fd1c88cf819ba1e26f982c568a63",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "DL-NDL-01",
+        "nullifier_prefix": "db5a6ea168ed065d",
+        "masked_ballot_hash": "7a352f6074f07e06288e7b72eb400eef5b110c200375938b7a85d26c54cd672a",
+        "commitment_hash": "952c09856bf9fc6483614de327597b9fb187ba0c06966b1197ff5bc3fa5cf851"
+      },
+      "payload_hash": "1add738285aebb32aa4c5a94ba4c8b2e27904179d16028d7144bdddc972aa397",
+      "block_hash": "8d8b7c1341285279967a322d40311c5e7a0533a371e356c3b83e46ca3485e944"
+    },
+    {
+      "index": 41,
+      "timestamp": "2026-12-02T11:08:25.000Z",
+      "event_type": "CREDENTIAL_ISSUED",
+      "prev_hash": "8d8b7c1341285279967a322d40311c5e7a0533a371e356c3b83e46ca3485e944",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "DL-NDL-01",
+        "credential_commitment": "f0c5a91acf86862d35e39bab5e15b151f55b37d4742f4a8627d7905c4382ca0a",
+        "identity_linked": false
+      },
+      "payload_hash": "399e4925ce36f90e7357f0c474c4f373c7e6539d008925b938a4826d68b641fe",
+      "block_hash": "36fa60537ab6b3f2afb7040c96200683b2fa8cbb7ffef07094208dda6d62cb2d"
+    },
+    {
+      "index": 42,
+      "timestamp": "2026-12-02T11:08:25.000Z",
+      "event_type": "BALLOT_COMMITTED",
+      "prev_hash": "36fa60537ab6b3f2afb7040c96200683b2fa8cbb7ffef07094208dda6d62cb2d",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "DL-NDL-01",
+        "nullifier_prefix": "a71df967760f0d44",
+        "masked_ballot_hash": "6d7e3404e1ac96cdb79f556e18a3ce17e22f7eb6f06c3e0ea2c8d8c49da14744",
+        "commitment_hash": "dcf2e4a668bb127074767268483ea6df2d11cc2494cfe223bead3b07255406a9"
+      },
+      "payload_hash": "1d24f9622fde54b42a1534398c3fb81e6e7fcd66abde1b957a927863e443659c",
+      "block_hash": "9ca7ae560c4db0650b5dcbf5375d45eefaa2900ceb9890decc1276d51d8f481f"
+    },
+    {
+      "index": 43,
+      "timestamp": "2026-12-02T11:08:36.000Z",
+      "event_type": "CREDENTIAL_ISSUED",
+      "prev_hash": "9ca7ae560c4db0650b5dcbf5375d45eefaa2900ceb9890decc1276d51d8f481f",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "DL-NDL-01",
+        "credential_commitment": "dd62be6993fc23c6ed6e38d4ef1f842e5f00894398d45085e331621e79d3b05f",
+        "identity_linked": false
+      },
+      "payload_hash": "9a20f443d7e1fd20ca0789534ac034ba4b9689b7f7081fbdfc7c00640f62e0a3",
+      "block_hash": "08bba19e7ba7828c0ec49b7d4c6b9f955f996cebb97b8bc6ed9c47109dceae88"
+    },
+    {
+      "index": 44,
+      "timestamp": "2026-12-02T11:08:36.000Z",
+      "event_type": "BALLOT_COMMITTED",
+      "prev_hash": "08bba19e7ba7828c0ec49b7d4c6b9f955f996cebb97b8bc6ed9c47109dceae88",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "DL-NDL-01",
+        "nullifier_prefix": "0078ce16f3201b86",
+        "masked_ballot_hash": "25abf74ec41266454419d41cd2c50d773813853a6188a04b8ed27883c7d9e1a4",
+        "commitment_hash": "0f3836c8e09347bdd22c0dcc0b0cb5b1cfe5624d0394a6cd6eb435c79917171d"
+      },
+      "payload_hash": "838165d38a0eeb6d987e0170158cea40562089817fccddd8f339b0186b277de6",
+      "block_hash": "fa6d9e6549119f433e34c507774dba9894cb2b91fd24be0f5a3127fcdd28d9b7"
+    },
+    {
+      "index": 45,
+      "timestamp": "2026-12-02T11:08:45.000Z",
+      "event_type": "CREDENTIAL_ISSUED",
+      "prev_hash": "fa6d9e6549119f433e34c507774dba9894cb2b91fd24be0f5a3127fcdd28d9b7",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "MH-PUN-03",
+        "credential_commitment": "0fe117988b671334d37fbb33a41cb9720998129e809043607e3d7660c6a55baa",
+        "identity_linked": false
+      },
+      "payload_hash": "a789c4653f5226724b4e3f8d56e7f8a030cdbac540bb59bfb08b4ee6fb48b36f",
+      "block_hash": "ccef188841202bd451c3e5c5eb651749b0c7511717e9a0ec9994b88921ffa1cb"
+    },
+    {
+      "index": 46,
+      "timestamp": "2026-12-02T11:08:45.000Z",
+      "event_type": "BALLOT_COMMITTED",
+      "prev_hash": "ccef188841202bd451c3e5c5eb651749b0c7511717e9a0ec9994b88921ffa1cb",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "MH-PUN-03",
+        "nullifier_prefix": "826e55de276b8eaf",
+        "masked_ballot_hash": "9dc3651dbb0519e333ab12011c9a556790a43fa20dbcf7fca1a2e773789a3b69",
+        "commitment_hash": "61053a5f1eb2e46de4388a6984a84400e6d2548919171e7fd881ee9ab7fa9479"
+      },
+      "payload_hash": "934cc7962edc20553b7c5ed879f77ab8482a6824e30d0c19c067812ca7cc7aae",
+      "block_hash": "a2f56bf31e88546e522d5447ab8910ec823eaf6ca059ce6892e9bcbd6de43557"
+    },
+    {
+      "index": 47,
+      "timestamp": "2026-12-02T11:10:02.000Z",
+      "event_type": "CREDENTIAL_ISSUED",
+      "prev_hash": "a2f56bf31e88546e522d5447ab8910ec823eaf6ca059ce6892e9bcbd6de43557",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "MH-PUN-03",
+        "credential_commitment": "0b2f0b1ace4e890f194dd9311d3d2ab8752a29dc0dc6c9e7d43cc796ce72a997",
+        "identity_linked": false
+      },
+      "payload_hash": "1a4b3c4aed18192ddfca62cd4390389a9c9fc6d53026f9a59c4c64269046ddd9",
+      "block_hash": "8e181cd5a52c4b2bd030c21e52c54d04aef8c8b83b304bc32c77b04497f24843"
+    },
+    {
+      "index": 48,
+      "timestamp": "2026-12-02T11:10:02.000Z",
+      "event_type": "BALLOT_COMMITTED",
+      "prev_hash": "8e181cd5a52c4b2bd030c21e52c54d04aef8c8b83b304bc32c77b04497f24843",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "MH-PUN-03",
+        "nullifier_prefix": "32a0ba68bfd10e3f",
+        "masked_ballot_hash": "cfb6c55990e7823c4364d05368c32a69e0db798d9b130ae2f3adf75d44501623",
+        "commitment_hash": "3a3b9a82f9e9701e7c9976a7d58199b2bcf9fc40b4ecb4f7894fd9eeab86d3aa"
+      },
+      "payload_hash": "79cbd6a7a70202f7dfd17473178b3dd2e041e9086d9fb07be691ae3560ca80f8",
+      "block_hash": "c8e6b41cceb7b6904b6609a1e940ee702f2cde3d8d5dd245075d509ef6bbfe13"
+    },
+    {
+      "index": 49,
+      "timestamp": "2026-12-02T11:12:18.000Z",
+      "event_type": "CREDENTIAL_ISSUED",
+      "prev_hash": "c8e6b41cceb7b6904b6609a1e940ee702f2cde3d8d5dd245075d509ef6bbfe13",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "MH-PUN-03",
+        "credential_commitment": "baab64739d697e1ae701a88f9553d960abe33e637e9973b3aca4dac38c00640f",
+        "identity_linked": false
+      },
+      "payload_hash": "716f12d7fa7874bd5ce4d924d83b583e0dd2e25c5b2a14d8e27ea48046aa8773",
+      "block_hash": "3571d2a581c3a261b15c932766bc4e1d0bc3aae37ae42dd125215de0f5b51025"
+    },
+    {
+      "index": 50,
+      "timestamp": "2026-12-02T11:12:18.000Z",
+      "event_type": "BALLOT_COMMITTED",
+      "prev_hash": "3571d2a581c3a261b15c932766bc4e1d0bc3aae37ae42dd125215de0f5b51025",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "MH-PUN-03",
+        "nullifier_prefix": "331092695321ad36",
+        "masked_ballot_hash": "8c28858ecbd83b0136755479e8c71b16007766d876f8d1749fd0a20bb67c0691",
+        "commitment_hash": "9ce6b206d1774ca6bac0cdfd0f236328fc7bd550ad7f839bc87a9c40bb05612c"
+      },
+      "payload_hash": "7365f087758aa4abd60fa4fe47e8a6fe100f4b2eaf52b57cd7f3d0572e621f12",
+      "block_hash": "9f9ddaccb78b198fa6843909ec7d41d33bca6bd7ea29dc28cd708bdd8c1e9bb5"
+    },
+    {
+      "index": 51,
+      "timestamp": "2026-12-02T11:15:30.000Z",
+      "event_type": "CREDENTIAL_ISSUED",
+      "prev_hash": "9f9ddaccb78b198fa6843909ec7d41d33bca6bd7ea29dc28cd708bdd8c1e9bb5",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "MH-PUN-03",
+        "credential_commitment": "974b497e6e0560bdc2dfbf6adb361fbc34712d53182d530ff59dcb9e71b3f9da",
+        "identity_linked": false
+      },
+      "payload_hash": "9f5bf0477f89948bed03f32cbc937aa76f2d7f2729e0830263f365b10df2f398",
+      "block_hash": "66f6d2104f7757fbc21e56f03f115ca14690373b0932b021c12a90621ce83ab7"
+    },
+    {
+      "index": 52,
+      "timestamp": "2026-12-02T11:15:30.000Z",
+      "event_type": "BALLOT_COMMITTED",
+      "prev_hash": "66f6d2104f7757fbc21e56f03f115ca14690373b0932b021c12a90621ce83ab7",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "MH-PUN-03",
+        "nullifier_prefix": "c2c82883695deb8a",
+        "masked_ballot_hash": "ea647f24a2cf7a3420a56ebcfba530b9a833ead1d28faed8cbcb296dde6a3f36",
+        "commitment_hash": "04c36ea99678aa954dee69dd208e380465cad94dd71053b70f7a23e567c09dde"
+      },
+      "payload_hash": "8380bc20c66c9d2885f754c45e25a07f5e3f6a350eedf0b2b2a40548f04dcc7f",
+      "block_hash": "c1f562d4ed7e937b600d8dec6e192b32d88a1f41502b10782b416061eb326961"
+    },
+    {
+      "index": 53,
+      "timestamp": "2026-12-02T11:21:09.000Z",
+      "event_type": "DUPLICATE_ATTEMPT_REJECTED",
+      "prev_hash": "c1f562d4ed7e937b600d8dec6e192b32d88a1f41502b10782b416061eb326961",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "KA-BLR-01",
+        "attempt_type": "CREDENTIAL_RECLAIM",
+        "masked_subject_ref": "ec81241c85b2a6f2",
+        "reason": "Credential already issued for this verified voter record."
+      },
+      "payload_hash": "0e5700a25ec9c47206be07a4d7863ec88c92e66ec2f56bf48f2b1433b4637a09",
+      "block_hash": "4e6eeb66ebb68d02422122a491869802fefd29bb06ed2af8ecd5f812809f54d0"
+    },
+    {
+      "index": 54,
+      "timestamp": "2026-12-02T11:24:40.000Z",
+      "event_type": "DUPLICATE_ATTEMPT_REJECTED",
+      "prev_hash": "4e6eeb66ebb68d02422122a491869802fefd29bb06ed2af8ecd5f812809f54d0",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "KA-BLR-01",
+        "attempt_type": "DOUBLE_VOTE_NULLIFIER",
+        "masked_subject_ref": "ee0f86d6fe43bf0f",
+        "reason": "Duplicate ballot rejected: anonymous credential nullifier already spent."
+      },
+      "payload_hash": "4279788556bb99274d68bcfa3adc81e951f3d556456020df0c35ed09e2fae456",
+      "block_hash": "44b60c8cb78c5abcee4f75ed48955e3536f75c5f8548116764132c7c703dcdeb"
+    },
+    {
+      "index": 55,
+      "timestamp": "2026-12-02T11:28:15.000Z",
+      "event_type": "DUPLICATE_ATTEMPT_REJECTED",
+      "prev_hash": "44b60c8cb78c5abcee4f75ed48955e3536f75c5f8548116764132c7c703dcdeb",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "DL-NDL-01",
+        "attempt_type": "GPS_GEOFENCE_MISMATCH",
+        "masked_subject_ref": "0e56fba96c7cfb48",
+        "reason": "GPS verification blocked: coordinates outside New Delhi Metro geofence."
+      },
+      "payload_hash": "734235b84dd0a1e29cff871353f99a7b40fa6758a020aa2dedb2a472c6ff21f7",
+      "block_hash": "c971300a913b7f5f557e621c783748b97b4723df6e08fb8630f0175a1b0afecc"
+    },
+    {
+      "index": 56,
+      "timestamp": "2026-12-02T11:31:02.000Z",
+      "event_type": "DUPLICATE_ATTEMPT_REJECTED",
+      "prev_hash": "c971300a913b7f5f557e621c783748b97b4723df6e08fb8630f0175a1b0afecc",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "WB-KOL-04",
+        "attempt_type": "CREDENTIAL_RECLAIM",
+        "masked_subject_ref": "0f9ceea8ba75b7f0",
+        "reason": "Duplicate credential claim rejected: voter already claimed one-time credential."
+      },
+      "payload_hash": "ae4b383790bec50a4cb5977848d2c91f50effac3d9e8871c05953226d63a6b25",
+      "block_hash": "8f2999d0da7d63be9183b91d52e49555e0c342751a4ff5e06911bee46813f9f1"
+    },
+    {
+      "index": 57,
+      "timestamp": "2026-12-03T00:20:00.961Z",
+      "event_type": "CREDENTIAL_ISSUED",
+      "prev_hash": "8f2999d0da7d63be9183b91d52e49555e0c342751a4ff5e06911bee46813f9f1",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "KA-BLR-01",
+        "credential_commitment": "34079318ac5a45c191b5c9f89d65b5ecc262e98c7d8b34aa1eff7ad4eb7ac51d",
+        "identity_linked": false
+      },
+      "payload_hash": "4848fcba4f4a0099d0867f0c9f7c89852c9b44a2b2162a04257a294e55384d2e",
+      "block_hash": "31041b584f8c1202d8c06a7473c0ad57b6a53a92db67849882b021adcea537d1"
+    },
+    {
+      "index": 58,
+      "timestamp": "2026-12-03T00:20:02.202Z",
+      "event_type": "BALLOT_COMMITTED",
+      "prev_hash": "31041b584f8c1202d8c06a7473c0ad57b6a53a92db67849882b021adcea537d1",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "KA-BLR-01",
+        "nullifier_prefix": "c0160ca22fe511c7",
+        "masked_ballot_hash": "8c0d01d04e7a2c5e1a6a2c3d9a1316fb35604c3a74d4331a24db23c7ac72bad1",
+        "commitment_hash": "69f048f66aec7660d750dd99743365dcd92a5bda845f31d5723d03001402b61c"
+      },
+      "payload_hash": "2a444f13f5f30f3309b67df0274d5ca7a5abfd9c675702487a82606465b408e7",
+      "block_hash": "114d837aef1d648b81dc192fc565e5fe8890702d91d98c14e865e3cb1b63b9a2"
+    },
+    {
+      "index": 59,
+      "timestamp": "2026-12-03T00:20:15.716Z",
+      "event_type": "DUPLICATE_ATTEMPT_REJECTED",
+      "prev_hash": "114d837aef1d648b81dc192fc565e5fe8890702d91d98c14e865e3cb1b63b9a2",
+      "payload": {
+        "election_id": "AZERO-VOTE-2026-GENESIS",
+        "seat_code": "KA-BLR-01",
+        "attempt_type": "DOUBLE_VOTE_NULLIFIER",
+        "masked_subject_ref": "c0160ca22fe511c7",
+        "reason": "Duplicate ballot rejected: anonymous credential nullifier has already been spent."
+      },
+      "payload_hash": "bcc52dba0d701b4b0ba4bbaa3921782e3a3aefed41ee8d6eb4cc46158cfb83ab",
+      "block_hash": "03d91610c6d00727c1d8568ce915233f29163870f8a7b2bf9fde4ddcd8d29e60"
+    }
+  ],
+  "duplicate_attempts": [
+    {
+      "id": "dup_82ec6b111f55",
+      "attempt_type": "CREDENTIAL_RECLAIM",
+      "masked_subject_ref": "ec81241c85b2a6f2",
+      "seat_code": "KA-BLR-01",
+      "constituency": "Bengaluru Central",
+      "geo_coords": {
+        "lat": 12.9716,
+        "lng": 77.5946
+      },
+      "reason": "Credential already issued for this verified voter record.",
+      "blocked_at": "2026-12-02T11:21:09.000Z",
+      "block_index": 53,
+      "block_hash": "4e6eeb66ebb68d02422122a491869802fefd29bb06ed2af8ecd5f812809f54d0"
+    },
+    {
+      "id": "dup_45c8800f1888",
+      "attempt_type": "DOUBLE_VOTE_NULLIFIER",
+      "masked_subject_ref": "ee0f86d6fe43bf0f",
+      "seat_code": "KA-BLR-01",
+      "constituency": "Bengaluru Central",
+      "geo_coords": {
+        "lat": 12.9752,
+        "lng": 77.5991
+      },
+      "reason": "Duplicate ballot rejected: anonymous credential nullifier already spent.",
+      "blocked_at": "2026-12-02T11:24:40.000Z",
+      "block_index": 54,
+      "block_hash": "44b60c8cb78c5abcee4f75ed48955e3536f75c5f8548116764132c7c703dcdeb"
+    },
+    {
+      "id": "dup_67d09107b716",
+      "attempt_type": "GPS_GEOFENCE_MISMATCH",
+      "masked_subject_ref": "0e56fba96c7cfb48",
+      "seat_code": "DL-NDL-01",
+      "constituency": "New Delhi Metro",
+      "geo_coords": {
+        "lat": 19.076,
+        "lng": 72.8777
+      },
+      "reason": "GPS verification blocked: coordinates outside New Delhi Metro geofence.",
+      "blocked_at": "2026-12-02T11:28:15.000Z",
+      "block_index": 55,
+      "block_hash": "c971300a913b7f5f557e621c783748b97b4723df6e08fb8630f0175a1b0afecc"
+    },
+    {
+      "id": "dup_6f68034da6aa",
+      "attempt_type": "CREDENTIAL_RECLAIM",
+      "masked_subject_ref": "0f9ceea8ba75b7f0",
+      "seat_code": "WB-KOL-04",
+      "constituency": "Kolkata South",
+      "geo_coords": {
+        "lat": 22.5179,
+        "lng": 88.3639
+      },
+      "reason": "Duplicate credential claim rejected: voter already claimed one-time credential.",
+      "blocked_at": "2026-12-02T11:31:02.000Z",
+      "block_index": 56,
+      "block_hash": "8f2999d0da7d63be9183b91d52e49555e0c342751a4ff5e06911bee46813f9f1"
+    },
+    {
+      "id": "dup_cae9eb18db7a",
+      "attempt_type": "DOUBLE_VOTE_NULLIFIER",
+      "masked_subject_ref": "c0160ca22fe511c7",
+      "seat_code": "KA-BLR-01",
+      "constituency": "Bengaluru Central",
+      "geo_coords": {
+        "lat": 12.9716,
+        "lng": 77.5946,
+        "radius_km": 25.0
+      },
+      "reason": "Duplicate ballot rejected: anonymous credential nullifier has already been spent.",
+      "blocked_at": "2026-12-03T00:20:15.716Z",
+      "block_index": 59,
+      "block_hash": "03d91610c6d00727c1d8568ce915233f29163870f8a7b2bf9fde4ddcd8d29e60"
+    }
+  ],
+  "admin_users": [
+    {
+      "admin_id": "ADM-2026-01",
+      "full_name": "R. K. Menon",
+      "role": "Chief Returning Officer",
+      "mobile_number": "+919876543210",
+      "constituency_scope": "National Election Core",
+      "active": true
+    },
+    {
+      "admin_id": "ADM-2026-02",
+      "full_name": "S. Banerjee",
+      "role": "Deputy Election Officer",
+      "mobile_number": "+919811223344",
+      "constituency_scope": "Eastern Zone Operations",
+      "active": true
+    },
+    {
+      "admin_id": "ADM-2026-03",
+      "full_name": "M. Nair",
+      "role": "Integrity Operations Admin",
+      "mobile_number": "+919900112233",
+      "constituency_scope": "Southern Zone Operations",
+      "active": true
+    }
+  ],
+  "admin_otp_challenges": [],
+  "admin_sessions": [],
+  "auditor_users": [
+    {
+      "auditor_id": "AUD-2026-01",
+      "full_name": "Dr. A. Sengupta",
+      "role": "Lead Election Auditor",
+      "mobile_number": "+919820112233",
+      "constituency_scope": "Independent Audit Board",
+      "active": true
+    },
+    {
+      "auditor_id": "AUD-2026-02",
+      "full_name": "P. Krishnamurthy",
+      "role": "Cryptographic Verifier",
+      "mobile_number": "+919845001122",
+      "constituency_scope": "Zero-Knowledge Verification Unit",
+      "active": true
+    },
+    {
+      "auditor_id": "AUD-2026-03",
+      "full_name": "N. Kulkarni",
+      "role": "Public Observer Liaison",
+      "mobile_number": "+919765432109",
+      "constituency_scope": "Civic Transparency Observatory",
+      "active": true
+    }
+  ],
+  "auditor_otp_challenges": [],
+  "auditor_sessions": []
+}

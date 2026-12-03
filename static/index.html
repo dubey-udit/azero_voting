@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AZERO VoteChain – Integrity Demo 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Persistent Top Header -->
+    <header class="topbar">
+      <div class="brand-cluster">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <path d="M20 3L35 11.5V28.5L20 37L5 28.5V11.5L20 3Z" stroke="url(#brandGrad)" stroke-width="2.2" fill="var(--accent-emerald-dim)"/>
+            <path d="M13 20.5L17.8 25L27.5 15" stroke="var(--accent-emerald)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="brandGrad" x1="5" y1="3" x2="35" y2="37" gradientUnits="userSpaceOnUse">
+                <stop stop-color="var(--accent-emerald)"/>
+                <stop offset="1" stop-color="var(--accent-cyan)"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <span class="brand-name" id="brandNameText" data-i18n="header.brandName">AZERO VoteChain</span>
+            <span class="badge badge-demo" data-i18n="header.demoBadge">Integrity Demo 2026</span>
+          </div>
+          <p class="brand-subtitle" data-i18n="header.tagline">One person, one anonymous credential, one secure vote, one verifiable proof.</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <button type="button" class="scope-pill" id="scopeBannerBtn" title="View Demo vs Production Architecture">
+          <span class="pulse-dot amber"></span>
+          <span data-i18n="header.scopeNotice">Simulated Verification &amp; Hash Audit • ink! Stub</span>
+        </button>
+
+        <div class="election-status-pill" id="headerElectionStatePill">
+          <span class="status-dot"></span>
+          <span id="headerElectionStateLabel">ACTIVE</span>
+        </div>
+
+        <div class="lang-switcher" role="group" aria-label="Language Selector">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="hi">हिन्दी</button>
+          <button type="button" class="lang-btn" data-lang="bn">বাংলা</button>
+          <button type="button" class="lang-btn" data-lang="te">తెలుగు</button>
+        </div>
+
+        <button type="button" class="btn-customizer-trigger" id="openCustomizerBtn" title="Customize UI/UX Design &amp; All Text">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M9 12h6M12 9v6"></path>
+          </svg>
+          <span>Customize UI &amp; Text</span>
+          <span class="customizer-override-badge hidden" id="customizerOverrideCount">0</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Toggle theme" title="Toggle Dark / Light Theme">
+          <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="hidden">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace-body">
+      <!-- Left Navigation Rail -->
+      <aside class="sidebar">
+        <nav class="nav-list" aria-label="Primary Modules">
+          <button type="button" class="nav-item active" data-module="voter">
+            <span class="nav-num">01</span>
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M9 12l2 2 4-4"></path>
+                <path d="M12 3l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V7l8-4z"></path>
+              </svg>
+            </span>
+            <span class="nav-text">
+              <strong data-i18n="nav.voter">Voter Dashboard</strong>
+              <small data-i18n="nav.voterSub">Verify, Credential &amp; Cast</small>
+            </span>
+          </button>
+
+          <button type="button" class="nav-item" data-module="admin">
+            <span class="nav-num">02</span>
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                <path d="M7 14v-3M12 14V8M17 14v-5"></path>
+              </svg>
+            </span>
+            <span class="nav-text">
+              <strong data-i18n="nav.admin">Election Admin</strong>
+              <small data-i18n="nav.adminSub">Lifecycle &amp; Duplicates</small>
+            </span>
+            <span class="nav-lock-badge locked" id="navAdminLockBadge" title="Admin Core Auth Status">LOCKED</span>
+          </button>
+
+          <button type="button" class="nav-item" data-module="explorer">
+            <span class="nav-num">03</span>
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M21 21l-4.35-4.35"></path>
+                <path d="M8.5 11h5M11 8.5v5"></path>
+              </svg>
+            </span>
+            <span class="nav-text">
+              <strong data-i18n="nav.explorer">Auditor Explorer</strong>
+              <small data-i18n="nav.explorerSub">Hash Trail &amp; Tally</small>
+            </span>
+            <span class="nav-lock-badge locked" id="navAuditorLockBadge" title="Auditor Explorer Auth Status">LOCKED</span>
+          </button>
+
+          <button type="button" class="nav-item" data-module="architecture">
+            <span class="nav-num">04</span>
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="3" width="6" height="6" rx="1.5"></rect>
+                <rect x="15" y="3" width="6" height="6" rx="1.5"></rect>
+                <rect x="9" y="15" width="6" height="6" rx="1.5"></rect>
+                <path d="M9 6h6M6 9v3l3 3M18 9v3l-3 3"></path>
+              </svg>
+            </span>
+            <span class="nav-text">
+              <strong data-i18n="nav.arch">System Architecture</strong>
+              <small data-i18n="nav.archSub">Pipeline &amp; ink! Stub</small>
+            </span>
+          </button>
+
+          <button type="button" class="nav-item" data-module="results">
+            <span class="nav-num">05</span>
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M3 17l5-5 4 3 8-8"></path>
+                <path d="M16 7h4v4"></path>
+                <path d="M3 21h18"></path>
+              </svg>
+            </span>
+            <span class="nav-text">
+              <strong data-i18n="nav.results">Seat Results</strong>
+              <small data-i18n="nav.resultsSub">Winning &amp; Margin Live</small>
+            </span>
+            <span class="nav-lock-badge unlocked" id="navResultsLiveBadge">LIVE</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-cards">
+          <div class="sidebar-card">
+            <div class="sidebar-card-label" data-i18n="sidebar.electionTitleLabel">ACTIVE ELECTION</div>
+            <div class="sidebar-card-title" id="sidebarElectionTitle">Civic Digital Governance Council Election 2026</div>
+            <div class="sidebar-metrics-mini">
+              <div>
+                <span data-i18n="sidebar.ballots">Ballots</span>
+                <strong id="sidebarBallotsCount">0</strong>
+              </div>
+              <div>
+                <span data-i18n="sidebar.blocked">Blocked</span>
+                <strong id="sidebarBlockedCount" class="text-rose">0</strong>
+              </div>
+              <div>
+                <span data-i18n="sidebar.blocks">Blocks</span>
+                <strong id="sidebarBlocksCount" class="text-emerald">0</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="sidebar-card storage-card">
+            <div class="storage-row">
+              <span class="pulse-dot emerald"></span>
+              <span data-i18n="sidebar.dbLabel">MongoDB Registry Layer</span>
+            </div>
+            <code class="storage-mode-badge" id="storageModeBadge">mongodb_compatible_local</code>
+            <p class="storage-note" data-i18n="sidebar.dbHint">Identity records &amp; ballot commitments reside in isolated collections.</p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Module Viewport -->
+      <main class="main-content">
+        <!-- Toast Banner -->
+        <div id="toastBanner" class="toast hidden" role="status" aria-live="polite"></div>
+
+        <!-- ================================================================
+             MODULE 1: VOTER DASHBOARD
+             ================================================================ -->
+        <section id="module-voter" class="module-panel active">
+          <div class="module-header">
+            <div>
+              <div class="eyebrow" data-i18n="voter.eyebrow">MODULE 01 • PRIVACY-PRESERVING VOTING JOURNEY</div>
+              <h1 data-i18n="voter.title">Voter Verification &amp; Anonymous Ballot</h1>
+              <p class="lead" data-i18n="voter.subtitle">Complete simulated eligibility checks verified against MongoDB records, receive an unlinkable anonymous credential, and cast a masked ballot with a verifiable receipt.</p>
+            </div>
+            <div class="header-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="voterOpenHelpDeskBtn" data-i18n="helpDesk.triggerBtn">AI Voting Help Desk</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="resetVoterJourneyBtn" data-i18n="voter.newSession">New Voter Session</button>
+            </div>
+          </div>
+
+          <!-- Horizontal 4-Step Progress Stepper -->
+          <div class="stepper" id="voterStepper">
+            <div class="step active" data-step="1">
+              <span class="step-num">1</span>
+              <span class="step-label" data-i18n="voter.step1">Eligibility &amp; Biometrics</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" data-step="2">
+              <span class="step-num">2</span>
+              <span class="step-label" data-i18n="voter.step2">Anonymous Credential</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" data-step="3">
+              <span class="step-num">3</span>
+              <span class="step-label" data-i18n="voter.step3">Masked Ballot</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" data-step="4">
+              <span class="step-num">4</span>
+              <span class="step-label" data-i18n="voter.step4">Verifiable Receipt</span>
+            </div>
+          </div>
+
+          <!-- Election State Lock Warning (Visible when paused/concluded) -->
+          <div id="voterElectionLockBanner" class="alert-banner warning hidden">
+            <strong data-i18n="voter.lockedTitle">Voting Currently Unavailable</strong>
+            <span id="voterElectionLockMsg"></span>
+          </div>
+
+          <!-- STEP 1 PANEL -->
+          <div id="voter-step-1" class="step-panel active">
+            <div class="preset-bar glass-card">
+              <div class="preset-header">
+                <span class="badge badge-cyan" data-i18n="voter.demoPresetsBadge">DEMO VOTER PROFILES (MONGODB)</span>
+                <span class="preset-hint" data-i18n="voter.demoPresetsHint">Select a pre-registered voter to auto-fill documentation or test duplicate protection:</span>
+              </div>
+              <div class="preset-chips" id="voterPresetChips"></div>
+            </div>
+
+            <div class="grid-2-cols">
+              <!-- Documentation Form -->
+              <div class="glass-card">
+                <div class="card-head">
+                  <div>
+                    <h2 data-i18n="voter.docCardTitle">1A. Documentation &amp; MongoDB Lookup</h2>
+                    <p class="card-sub" data-i18n="voter.docCardSub">Submitted ID credentials are checked against the MongoDB voter registry.</p>
+                  </div>
+                  <span class="badge badge-emerald" data-i18n="voter.mongodbCheckBadge">MongoDB Verified</span>
+                </div>
+
+                <form id="voterDocForm" class="form-stack">
+                  <div class="form-row">
+                    <label for="inputVoterId" data-i18n="voter.voterIdLabel">Voter ID Number</label>
+                    <input id="inputVoterId" type="text" value="IND-2026-8841" required placeholder="e.g. IND-2026-8841" />
+                  </div>
+                  <div class="form-row">
+                    <label for="inputFullName" data-i18n="voter.fullNameLabel">Full Legal Name</label>
+                    <input id="inputFullName" type="text" value="Aarav Sharma" required placeholder="e.g. Aarav Sharma" />
+                  </div>
+                  <div class="form-row-2">
+                    <div class="form-row">
+                      <label for="inputDob" data-i18n="voter.dobLabel">Date of Birth</label>
+                      <input id="inputDob" type="date" value="1994-05-14" required />
+                    </div>
+                    <div class="form-row">
+                      <label for="inputDocUpload" data-i18n="voter.docFileLabel">ID Document Scan (Optional)</label>
+                      <label class="file-drop-mini" for="inputDocUpload">
+                        <input id="inputDocUpload" type="file" accept="image/*,.pdf" class="sr-only" />
+                        <span id="docFileNameLabel" data-i18n="voter.uploadDocBtn">Upload / Use Sample ID</span>
+                      </label>
+                    </div>
+                  </div>
+                </form>
+
+                <!-- Virtual Sample ID Card Preview -->
+                <div class="virtual-id-card" id="virtualIdCard">
+                  <div class="id-card-top">
+                    <span class="id-issuer">ELECTION INTEGRITY AUTHORITY • DEMO 2026</span>
+                    <span class="badge badge-amber" data-i18n="voter.simulatedTag">SIMULATED OCR TARGET</span>
+                  </div>
+                  <div class="id-card-body">
+                    <div class="id-avatar" aria-hidden="true">
+                      <svg viewBox="0 0 48 48" fill="none">
+                        <rect width="48" height="48" rx="10" fill="rgba(56,189,248,0.14)"/>
+                        <circle cx="24" cy="18" r="7" stroke="#38BDF8" stroke-width="2"/>
+                        <path d="M11 39c2.5-6.5 7.5-9.5 13-9.5s10.5 3 13 9.5" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+                      </svg>
+                    </div>
+                    <div class="id-fields">
+                      <div class="id-val-name" id="previewCardName">Aarav Sharma</div>
+                      <div class="id-val-meta">ID: <strong id="previewCardId">IND-2026-8841</strong> • DOB: <span id="previewCardDob">1994-05-14</span></div>
+                      <div class="id-val-meta" id="previewCardConstituency">Bengaluru Central (KA-BLR-01)</div>
+                    </div>
+                  </div>
+                  <div class="ocr-scan-beam hidden" id="ocrScanBeam"></div>
+                </div>
+              </div>
+
+              <!-- Simulated Verification Checks -->
+              <div class="glass-card">
+                <div class="card-head">
+                  <div>
+                    <h2 data-i18n="voter.checksCardTitle">1B. Simulated Eligibility Verification</h2>
+                    <p class="card-sub" data-i18n="voter.checksCardSub">Run all three simulated verification stages before requesting an anonymous credential.</p>
+                  </div>
+                  <span class="badge badge-amber" data-i18n="voter.simModeBadge">Simulated Demo Checks</span>
+                </div>
+
+                <div class="sim-checks-stack">
+                  <!-- OCR Check -->
+                  <div class="sim-check-tile" id="tileOcr">
+                    <div class="sim-check-info">
+                      <div class="sim-check-title">
+                        <span data-i18n="voter.ocrTitle">Simulated OCR Document Extraction</span>
+                        <span class="status-pill pending" id="statusOcr" data-i18n="status.pending">Pending</span>
+                      </div>
+                      <p id="detailOcr" data-i18n="voter.ocrDesc">Extracts Voter ID, Name, and DOB fields for MongoDB cross-verification.</p>
+                    </div>
+                    <button type="button" class="btn btn-secondary btn-sm" id="runOcrBtn" data-i18n="voter.runOcrBtn">Run OCR Scan</button>
+                  </div>
+
+                  <!-- Liveness Check -->
+                  <div class="sim-check-tile" id="tileLiveness">
+                    <div class="sim-check-info">
+                      <div class="sim-check-title">
+                        <span data-i18n="voter.livenessTitle">Camera-Based Liveness Check</span>
+                        <span class="status-pill pending" id="statusLiveness" data-i18n="status.pending">Pending</span>
+                      </div>
+                      <p id="detailLiveness" data-i18n="voter.livenessDesc">Simulated facial-liveness detection (supports live browser camera or sandbox simulation).</p>
+                      <div class="liveness-stage hidden" id="livenessStage">
+                        <video id="livenessVideo" autoplay playsinline muted class="liveness-video hidden"></video>
+                        <div class="liveness-sim-frame" id="livenessSimFrame">
+                          <svg viewBox="0 0 120 80" class="face-mesh-svg">
+                            <ellipse cx="60" cy="40" rx="22" ry="28" stroke="#00E5A3" stroke-width="1.6" stroke-dasharray="4 3"/>
+                            <circle cx="51" cy="34" r="2.2" fill="#38BDF8"/>
+                            <circle cx="69" cy="34" r="2.2" fill="#38BDF8"/>
+                            <path d="M52 49c4 3 12 3 16 0" stroke="#00E5A3" stroke-width="1.8" stroke-linecap="round"/>
+                          </svg>
+                          <span id="livenessProgressLabel">Liveness verified (0.98 confidence)</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="btn-col-compact">
+                      <button type="button" class="btn btn-secondary btn-sm" id="runLivenessBtn" data-i18n="voter.runLivenessBtn">Simulate Liveness</button>
+                      <button type="button" class="btn btn-ghost btn-xs" id="tryCameraBtn" data-i18n="voter.useCameraBtn">Use Camera</button>
+                    </div>
+                  </div>
+
+                  <!-- GPS Geofence Check -->
+                  <div class="sim-check-tile" id="tileGps">
+                    <div class="sim-check-info">
+                      <div class="sim-check-title">
+                        <span data-i18n="voter.gpsTitle">GPS Location Validation</span>
+                        <span class="status-pill pending" id="statusGps" data-i18n="status.pending">Pending</span>
+                      </div>
+                      <p id="detailGps" data-i18n="voter.gpsDesc">Validates voter presence within authorized constituency geofence coordinates.</p>
+                    </div>
+                    <div class="btn-col-compact">
+                      <button type="button" class="btn btn-secondary btn-sm" id="runGpsBtn" data-i18n="voter.runGpsBtn">Validate GPS</button>
+                      <button type="button" class="btn btn-ghost btn-xs" id="testGpsSpoofBtn" data-i18n="voter.spoofGpsBtn">Test Out-of-Zone</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card-footer-actions">
+                  <button type="button" class="btn btn-ghost btn-sm" id="runAllChecksBtn" data-i18n="voter.runAllChecksBtn">Run All Demo Checks</button>
+                  <button type="button" class="btn btn-primary" id="verifyAgainstMongoBtn" data-i18n="voter.verifyMongoBtn">Verify Eligibility in MongoDB →</button>
+                </div>
+                <div id="step1Feedback" class="feedback-box hidden"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 2 PANEL: ANONYMOUS CREDENTIAL -->
+          <div id="voter-step-2" class="step-panel hidden">
+            <div class="glass-card">
+              <div class="card-head">
+                <div>
+                  <h2 data-i18n="voter.credTitle">Step 2: Identity Separation &amp; Anonymous Credential Generation</h2>
+                  <p class="card-sub" data-i18n="voter.credSub">Your identity record is marked as issued in MongoDB without storing the generated anonymous credential or nullifier hash.</p>
+                </div>
+                <span class="badge badge-emerald" data-i18n="voter.privacyFirewallBadge">Cryptographic Privacy Firewall</span>
+              </div>
+
+              <div class="firewall-diagram">
+                <div class="firewall-node identity-side">
+                  <div class="node-badge badge-cyan" data-i18n="voter.identitySideLabel">IDENTITY SIDE (MONGODB VOTERS)</div>
+                  <h3 id="credVoterName">Aarav Sharma</h3>
+                  <div class="mono-line" id="credVoterId">IND-2026-8841</div>
+                  <div class="meta-line" id="credConstituency">Bengaluru Central</div>
+                  <div class="kv-pill"><span data-i18n="voter.dbStores">Stored in MongoDB:</span> <code>credential_issued: true</code></div>
+                </div>
+
+                <div class="firewall-barrier">
+                  <div class="barrier-line"></div>
+                  <div class="barrier-shield">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M12 2l8 4v6c0 5.25-3.4 9.74-8 11-4.6-1.26-8-5.75-8-11V6l8-4z"></path>
+                      <path d="M9 12h6"></path>
+                    </svg>
+                    <span data-i18n="voter.unlinkableGap">ZERO IDENTITY LINKAGE</span>
+                  </div>
+                  <div class="barrier-line"></div>
+                </div>
+
+                <div class="firewall-node anon-side">
+                  <div class="node-badge badge-emerald" data-i18n="voter.ballotSideLabel">BALLOT SIDE (ANONYMOUS TOKEN)</div>
+                  <div id="credPendingState">
+                    <p class="muted" data-i18n="voter.credPendingMsg">Click below to generate your one-time anonymous voting credential.</p>
+                  </div>
+                  <div id="credIssuedState" class="hidden">
+                    <div class="hash-field">
+                      <label data-i18n="voter.credTokenLabel">Anonymous Credential Token</label>
+                      <code id="credTokenVal">—</code>
+                    </div>
+                    <div class="hash-field">
+                      <label data-i18n="voter.nullifierLabel">One-Time Nullifier Hash</label>
+                      <code id="credNullifierVal">—</code>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="step2Feedback" class="feedback-box hidden"></div>
+
+              <div class="card-footer-actions">
+                <button type="button" class="btn btn-ghost" id="backToStep1Btn" data-i18n="common.back">← Back</button>
+                <button type="button" class="btn btn-primary" id="issueCredentialBtn" data-i18n="voter.issueCredBtn">Generate Anonymous Credential</button>
+                <button type="button" class="btn btn-primary hidden" id="proceedToBallotBtn" data-i18n="voter.proceedBallotBtn">Proceed to Masked Ballot →</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 3 PANEL: MASKED BALLOT CASTING -->
+          <div id="voter-step-3" class="step-panel hidden">
+            <div class="grid-2-cols ballot-layout">
+              <div class="glass-card">
+                <div class="card-head">
+                  <div>
+                    <h2 data-i18n="voter.ballotTitle">Step 3: Select Candidate &amp; Mask Ballot</h2>
+                    <p class="card-sub" data-i18n="voter.ballotSub">Your selection is cryptographically masked with a random blinding salt before generating the ballot commitment.</p>
+                  </div>
+                  <div class="header-actions">
+                    <span class="badge badge-cyan" id="ballotSeatBadge">KA-BLR-01</span>
+                    <span class="badge badge-emerald" data-i18n="voter.anonSessionBadge">Anonymous Session Active</span>
+                  </div>
+                </div>
+
+                <div class="candidate-list" id="ballotCandidateList"></div>
+
+                <div class="card-footer-actions">
+                  <button type="button" class="btn btn-ghost" id="backToStep2Btn" data-i18n="common.back">← Back</button>
+                  <button type="button" class="btn btn-primary" id="submitBallotBtn" disabled data-i18n="voter.castBallotBtn">Cast Masked Ballot →</button>
+                </div>
+                <div id="step3Feedback" class="feedback-box hidden"></div>
+              </div>
+
+              <div class="glass-card masking-preview-card">
+                <div class="card-head">
+                  <div>
+                    <h2 data-i18n="voter.maskPreviewTitle">Live Ballot Masking Preview</h2>
+                    <p class="card-sub" data-i18n="voter.maskPreviewSub">Inspect how your ballot hides your choice and omits voter identity.</p>
+                  </div>
+                </div>
+
+                <div class="mask-terminal">
+                  <div class="mask-row">
+                    <span data-i18n="voter.maskIdentityIncluded">Voter Name / ID Included:</span>
+                    <span class="badge badge-emerald" data-i18n="voter.falseStrippedBadge">FALSE (STRIPPED)</span>
+                  </div>
+                  <div class="mask-row">
+                    <span data-i18n="voter.maskNullifier">Nullifier Hash:</span>
+                    <code id="previewBallotNullifier">—</code>
+                  </div>
+                  <div class="mask-row">
+                    <span data-i18n="voter.maskSalt">Random Blinding Salt:</span>
+                    <code id="previewBlindingSalt">—</code>
+                  </div>
+                  <div class="mask-row">
+                    <span data-i18n="voter.maskChoiceDigest">Masked Ballot Digest (SHA-256):</span>
+                    <code id="previewMaskedDigest">Select a candidate to preview...</code>
+                  </div>
+                </div>
+
+                <div class="privacy-callout">
+                  <strong data-i18n="voter.privacyGuaranteeTitle">Zero-Linkage Commitment</strong>
+                  <p data-i18n="voter.privacyGuaranteeDesc">Even a database administrator inspecting the ballots collection sees only the commitment hash and nullifier—never your name or Voter ID.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 4 PANEL: VERIFIABLE VOTING RECEIPT -->
+          <div id="voter-step-4" class="step-panel hidden">
+            <div class="glass-card receipt-card">
+              <div class="receipt-header">
+                <div>
+                  <span class="badge badge-emerald" data-i18n="voter.receiptVerifiedBadge">BALLOT COMMITTED • VERIFIABLE RECEIPT</span>
+                  <h2 id="receiptIdDisplay">RCPT-000000000000</h2>
+                  <p class="card-sub" data-i18n="voter.receiptSub">Save this commitment receipt to independently verify your ballot in the Auditor &amp; Blockchain Explorer.</p>
+                </div>
+                <div class="receipt-seal" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" fill="none">
+                    <circle cx="32" cy="32" r="28" stroke="#00E5A3" stroke-width="2.2" stroke-dasharray="5 3"/>
+                    <path d="M21 32.5L28 39.5L43 24.5" stroke="#00E5A3" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="receipt-grid">
+                <div class="receipt-field">
+                  <label data-i18n="voter.receiptCommitment">Ballot Commitment Hash</label>
+                  <code id="receiptCommitmentHash">—</code>
+                </div>
+                <div class="receipt-field">
+                  <label data-i18n="voter.receiptMaskedHash">Masked Ballot Hash</label>
+                  <code id="receiptMaskedHash">—</code>
+                </div>
+                <div class="receipt-field">
+                  <label data-i18n="voter.receiptBlockIndex">Audit Trail Block</label>
+                  <code id="receiptBlockIndex">—</code>
+                </div>
+                <div class="receipt-field">
+                  <label data-i18n="voter.receiptTimestamp">Committed Timestamp (UTC)</label>
+                  <code id="receiptTimestamp">—</code>
+                </div>
+                <div class="receipt-field full-span">
+                  <label data-i18n="voter.receiptBlockHash">Audit Block Hash</label>
+                  <code id="receiptBlockHash">—</code>
+                </div>
+              </div>
+
+              <div id="duplicateTestFeedback" class="feedback-box hidden"></div>
+
+              <div class="receipt-actions">
+                <button type="button" class="btn btn-primary" id="verifyInExplorerBtn" data-i18n="voter.verifyInExplorerBtn">Verify Receipt in Explorer →</button>
+                <button type="button" class="btn btn-secondary" id="viewSeatResultsFromReceiptBtn" data-i18n="voter.viewSeatResultsBtn">View Seat Margins →</button>
+                <button type="button" class="btn btn-danger-outline" id="simulateDoubleVoteBtn" data-i18n="voter.testDoubleVoteBtn">Test Duplicate Vote Defense</button>
+                <button type="button" class="btn btn-secondary" id="printReceiptBtn" data-i18n="voter.printReceiptBtn">Print Receipt</button>
+                <button type="button" class="btn btn-ghost" id="startNextVoterBtn" data-i18n="voter.startAnotherBtn">Vote With Next Demo Profile</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             MODULE 2: ELECTION ADMINISTRATION (MOBILE + OTP GATED)
+             ================================================================ -->
+        <section id="module-admin" class="module-panel">
+          <!-- ADMIN CORE LOGIN GATE -->
+          <div id="adminAuthGate" class="admin-auth-gate">
+            <div class="glass-card admin-login-card">
+              <div class="admin-login-hero">
+                <div class="login-shield-emblem" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none">
+                    <path d="M24 4L40 11V23C40 33.4 33.1 41.8 24 44C14.9 41.8 8 33.4 8 23V11L24 4Z" stroke="#00E5A3" stroke-width="2.2" fill="rgba(0,229,163,0.1)"/>
+                    <rect x="17.5" y="21" width="13" height="10" rx="2.5" stroke="#38BDF8" stroke-width="2"/>
+                    <path d="M20.5 21V18C20.5 16.07 22.07 14.5 24 14.5C25.93 14.5 27.5 16.07 27.5 18V21" stroke="#38BDF8" stroke-width="2"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="eyebrow" data-i18n="adminLogin.eyebrow">ADMIN CORE ACCESS • MONGODB + MOBILE OTP</div>
+                  <h1 data-i18n="adminLogin.title">Election Admin Sector Login</h1>
+                  <p class="lead" data-i18n="adminLogin.subtitle">Enter a mobile number registered in the MongoDB admin registry. An OTP is dispatched only if the number is authorized.</p>
+                </div>
+              </div>
+
+              <!-- Quick Registered Officer Presets -->
+              <div class="preset-bar admin-preset-bar">
+                <div class="preset-header">
+                  <span class="badge badge-cyan" data-i18n="adminLogin.directoryBadge">REGISTERED ADMIN NUMBERS (MONGODB)</span>
+                  <span class="preset-hint" data-i18n="adminLogin.directoryHint">Select a registered officer or test an unregistered number:</span>
+                </div>
+                <div class="preset-chips" id="adminPresetChips"></div>
+              </div>
+
+              <!-- Phase 1: Registered Mobile Lookup -->
+              <form id="adminMobileForm" class="admin-auth-form">
+                <div class="form-row">
+                  <label for="adminMobileInput" data-i18n="adminLogin.mobileLabel">Registered Mobile Number</label>
+                  <div class="mobile-input-row">
+                    <input id="adminMobileInput" type="tel" value="+919876543210" required placeholder="+91 98765 43210" autocomplete="tel" />
+                    <button type="submit" class="btn btn-primary" id="requestAdminOtpBtn" data-i18n="adminLogin.sendOtpBtn">Verify &amp; Send OTP →</button>
+                  </div>
+                </div>
+              </form>
+
+              <!-- Phase 2: OTP Challenge Verification -->
+              <div id="adminOtpPanel" class="admin-otp-panel hidden">
+                <div class="otp-dispatch-banner">
+                  <div>
+                    <span class="badge badge-emerald" data-i18n="adminLogin.otpSentBadge">REGISTERED IN MONGODB • OTP DISPATCHED</span>
+                    <div class="otp-target-line">
+                      <span data-i18n="adminLogin.sentToLabel">OTP sent to</span>
+                      <strong id="adminOtpTargetText">+91******3210</strong>
+                      <span id="adminOtpOfficerMeta" class="muted"></span>
+                    </div>
+                  </div>
+                  <div class="otp-timer-pill">
+                    <span data-i18n="adminLogin.expiresIn">Expires in</span>
+                    <strong id="adminOtpCountdown">05:00</strong>
+                  </div>
+                </div>
+
+                <!-- Demo SMS Gateway Preview (Only displayed when delivery_mode is demo_simulated_sms) -->
+                <div id="adminDemoSmsBox" class="demo-sms-box hidden">
+                  <div class="demo-sms-head">
+                    <span class="badge badge-amber" data-i18n="adminLogin.simSmsBadge">SIMULATED SMS INBOX (INTEGRITY DEMO)</span>
+                    <button type="button" class="btn btn-secondary btn-xs" id="fillDemoOtpBtn" data-i18n="adminLogin.fillOtpBtn">Auto-Fill OTP</button>
+                  </div>
+                  <p class="demo-sms-text">
+                    [AZERO VoteChain] <span data-i18n="adminLogin.smsBodyPrefix">Your Election Admin OTP is</span>
+                    <code class="demo-otp-code" id="adminDemoSmsCode">000000</code>.
+                    <span data-i18n="adminLogin.smsBodySuffix">Valid for 5 minutes.</span>
+                  </p>
+                </div>
+
+                <form id="adminOtpForm" class="otp-verify-form">
+                  <label data-i18n="adminLogin.enterOtpLabel">Enter 6-Digit Verification OTP</label>
+                  <div class="otp-digits-row" id="adminOtpDigits" role="group" aria-label="6-digit OTP code">
+                    <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" aria-label="OTP digit 1" />
+                    <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" aria-label="OTP digit 2" />
+                    <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" aria-label="OTP digit 3" />
+                    <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" aria-label="OTP digit 4" />
+                    <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" aria-label="OTP digit 5" />
+                    <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" aria-label="OTP digit 6" />
+                  </div>
+                  <div class="otp-actions-row">
+                    <button type="button" class="btn btn-ghost btn-sm" id="changeAdminMobileBtn" data-i18n="adminLogin.changeMobileBtn">← Change Mobile</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="resendAdminOtpBtn" data-i18n="adminLogin.resendOtpBtn">Resend OTP</button>
+                    <button type="submit" class="btn btn-primary" id="verifyAdminOtpBtn" data-i18n="adminLogin.verifyEnterBtn">Verify OTP &amp; Enter Admin Sector →</button>
+                  </div>
+                </form>
+              </div>
+
+              <div id="adminLoginFeedback" class="feedback-box hidden"></div>
+            </div>
+          </div>
+
+          <!-- AUTHENTICATED ADMIN CONSOLE -->
+          <div id="adminConsoleBody" class="hidden">
+            <div class="module-header">
+              <div>
+                <div class="eyebrow" data-i18n="admin.eyebrow">MODULE 02 • ELECTION LIFECYCLE &amp; SECURITY OPERATIONS</div>
+                <h1 data-i18n="admin.title">Election Administration Console</h1>
+                <p class="lead" data-i18n="admin.subtitle">Control election lifecycle states, monitor verified voter participation in MongoDB without ballot linkage, and audit blocked duplicate voting attempts.</p>
+              </div>
+              <div class="header-actions">
+                <div class="admin-session-pill" id="adminOfficerBadge">
+                  <span class="pulse-dot emerald"></span>
+                  <span id="adminOfficerLabel">Authenticated Admin</span>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" id="openRegisterVoterBtn" data-i18n="admin.addVoterBtn">+ Register Voter</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="resetDemoDataBtn" data-i18n="admin.resetDemoBtn">Reset Demo State</button>
+                <button type="button" class="btn btn-danger-outline btn-sm" id="adminLogoutBtn" data-i18n="adminLogin.logoutBtn">Lock / Logout</button>
+              </div>
+            </div>
+
+          <!-- KPI Cards -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-label" data-i18n="admin.kpiEligible">Eligible Voters</span>
+              <strong class="kpi-value" id="adminKpiEligible">0</strong>
+              <span class="kpi-sub" data-i18n="admin.kpiMongoSource">Stored in MongoDB</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label" data-i18n="admin.kpiCredentials">Anonymous Credentials</span>
+              <strong class="kpi-value text-cyan" id="adminKpiCredentials">0</strong>
+              <span class="kpi-sub" data-i18n="admin.kpiIssuedSub">1 per verified voter</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label" data-i18n="admin.kpiBallots">Committed Ballots</span>
+              <strong class="kpi-value text-emerald" id="adminKpiBallots">0</strong>
+              <span class="kpi-sub" id="adminKpiTurnout">0% turnout</span>
+            </div>
+            <div class="kpi-card alert-kpi">
+              <span class="kpi-label" data-i18n="admin.kpiDuplicates">Rejected Duplicates</span>
+              <strong class="kpi-value text-rose" id="adminKpiDuplicates">0</strong>
+              <span class="kpi-sub" data-i18n="admin.kpiBlockedSub">Blocked &amp; logged</span>
+            </div>
+          </div>
+
+          <!-- GPS-TRACKED TELEMETRY & FRAUD HOTSPOT DASHBOARD (ADMIN-ONLY) -->
+          <div class="glass-card gps-telemetry-dashboard" id="adminGpsDashboard">
+            <div class="card-head gps-dash-head">
+              <div>
+                <div class="gps-dash-title-row">
+                  <span class="pulse-dot emerald"></span>
+                  <h2 data-i18n="gpsDash.title">Live GPS-Tracked Regional &amp; Integrity Telemetry</h2>
+                  <span class="badge badge-cyan" data-i18n="gpsDash.badge">Aggregate Geofence Stats</span>
+                </div>
+                <p class="card-sub" data-i18n="gpsDash.subtitle">Statistical overview of highest voting region, duplicate/fraud hotspot areas, and vote percentages across all seats tracked via GPS verification zones.</p>
+              </div>
+              <button type="button" class="btn btn-ghost btn-xs" id="toggleGpsDashboardBtn" data-i18n="gpsDash.toggleHide">Hide Stats</button>
+            </div>
+
+            <div id="adminGpsDashboardBody" class="gps-dash-body">
+              <!-- 3 Statistical Highlight Cards -->
+              <div class="gps-kpi-grid">
+                <div class="gps-kpi-card highlight-emerald">
+                  <span class="kpi-label" data-i18n="gpsDash.highestRegionLabel">Highest Voting Region</span>
+                  <strong class="gps-kpi-main" id="gpsTopRegionName">—</strong>
+                  <div class="gps-kpi-meta" id="gpsTopRegionMeta">—</div>
+                </div>
+                <div class="gps-kpi-card highlight-rose">
+                  <span class="kpi-label" data-i18n="gpsDash.mostFraudLabel">Highest Duplicate / Fraud Area</span>
+                  <strong class="gps-kpi-main text-rose" id="gpsTopFraudName">—</strong>
+                  <div class="gps-kpi-meta" id="gpsTopFraudMeta">—</div>
+                </div>
+                <div class="gps-kpi-card highlight-cyan">
+                  <span class="kpi-label" data-i18n="gpsDash.overallTurnoutLabel">Votes Cast Across All GPS Seats</span>
+                  <strong class="gps-kpi-main text-cyan" id="gpsOverallTurnout">0%</strong>
+                  <div class="gps-kpi-meta" id="gpsOverallTurnoutMeta">—</div>
+                </div>
+              </div>
+
+              <!-- 2-Column Visual Charts: GPS Geo Radar + Seat Vote % & Fraud Breakdown -->
+              <div class="grid-2-cols gps-charts-grid">
+                <div class="gps-chart-panel">
+                  <div class="gps-panel-head">
+                    <strong data-i18n="gpsDash.radarTitle">GPS Geo-Coordinate Activity Map</strong>
+                    <span class="muted" style="font-size:0.72rem" data-i18n="gpsDash.radarHint">Click pin to inspect seat</span>
+                  </div>
+                  <svg id="gpsGeoRadarSvg" viewBox="0 0 420 240" class="gps-radar-svg" role="img" aria-label="GPS Seat Activity Coordinate Map"></svg>
+                  <div class="gps-pin-readout" id="gpsPinReadout">—</div>
+                </div>
+
+                <div class="gps-chart-panel">
+                  <div class="gps-panel-head">
+                    <strong data-i18n="gpsDash.barsTitle">Vote % &amp; Fraud Hotspots Across All Seats</strong>
+                    <span class="muted" style="font-size:0.72rem" data-i18n="gpsDash.barsHint">Turnout % • Share % • Blocked</span>
+                  </div>
+                  <div class="gps-area-bars" id="gpsAreaBarsList"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lifecycle Controls + Inline Register Voter Drawer -->
+          <div class="glass-card lifecycle-card">
+            <div class="card-head">
+              <div>
+                <h2 data-i18n="admin.lifecycleTitle">Election Lifecycle Governance</h2>
+                <p class="card-sub" data-i18n="admin.lifecycleSub">Every state transition appends an immutable event block to the audit trail.</p>
+              </div>
+              <div class="state-toggle-group" role="group" aria-label="Election State Controls">
+                <button type="button" class="state-btn" data-state="active" id="btnStateActive">
+                  <span class="dot emerald"></span>
+                  <span data-i18n="admin.stateActive">Active</span>
+                </button>
+                <button type="button" class="state-btn" data-state="paused" id="btnStatePaused">
+                  <span class="dot amber"></span>
+                  <span data-i18n="admin.statePaused">Paused</span>
+                </button>
+                <button type="button" class="state-btn" data-state="concluded" id="btnStateConcluded">
+                  <span class="dot rose"></span>
+                  <span data-i18n="admin.stateConcluded">Concluded</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Inline Register Voter Form -->
+            <form id="registerVoterDrawer" class="register-drawer hidden">
+              <div class="drawer-title-row">
+                <h3 data-i18n="admin.registerDrawerTitle">Add New Eligible Voter to MongoDB Registry</h3>
+                <button type="button" class="btn btn-ghost btn-xs" id="closeRegisterVoterBtn">✕</button>
+              </div>
+              <div class="drawer-grid">
+                <input type="text" id="regVoterId" placeholder="IND-2026-9012" required />
+                <input type="text" id="regFullName" placeholder="Full Legal Name" required />
+                <input type="date" id="regDob" value="1995-04-12" required />
+                <input type="text" id="regConstituency" placeholder="Constituency (e.g. Chennai North)" required />
+                <input type="text" id="regCode" placeholder="Code (e.g. TN-CHN-01)" required />
+                <button type="submit" class="btn btn-primary btn-sm" data-i18n="admin.saveVoterBtn">Save to MongoDB</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Two-Column Operations Grid -->
+          <div class="grid-2-cols">
+            <div class="glass-card">
+              <div class="card-head">
+                <div>
+                  <h2 data-i18n="admin.registryTitle">Voter Registry Monitor (Privacy-Safe)</h2>
+                  <p class="card-sub" data-i18n="admin.registrySub">Shows eligibility &amp; credential issuance status without any link to ballot choice.</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th data-i18n="admin.colVoterId">Voter ID</th>
+                      <th data-i18n="admin.colName">Name</th>
+                      <th data-i18n="admin.colStatus">Verification</th>
+                      <th data-i18n="admin.colBallotLink">Ballot Link</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminVotersTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="glass-card">
+              <div class="card-head">
+                <div>
+                  <h2 data-i18n="admin.dupFeedTitle">Rejected Duplicate Attempts Log</h2>
+                  <p class="card-sub" data-i18n="admin.dupFeedSub">Real-time ledger of blocked credential re-claims and double-vote nullifier attacks.</p>
+                </div>
+                <span class="badge badge-rose" data-i18n="admin.zeroTrustBadge">1-Person-1-Vote Guard</span>
+              </div>
+              <div class="dup-feed" id="adminDuplicatesFeed"></div>
+            </div>
+          </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             MODULE 3: AUDITOR & BLOCKCHAIN EXPLORER (MOBILE + OTP GATED)
+             ================================================================ -->
+        <section id="module-explorer" class="module-panel">
+          <!-- AUDITOR EXPLORER LOGIN GATE -->
+          <div id="auditorAuthGate" class="admin-auth-gate">
+            <div class="glass-card admin-login-card">
+              <div class="admin-login-hero">
+                <div class="login-shield-emblem" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none">
+                    <path d="M24 4L40 11V23C40 33.4 33.1 41.8 24 44C14.9 41.8 8 33.4 8 23V11L24 4Z" stroke="#38BDF8" stroke-width="2.2" fill="rgba(56,189,248,0.1)"/>
+                    <circle cx="22.5" cy="23.5" r="5.5" stroke="#00E5A3" stroke-width="2"/>
+                    <path d="M26.5 27.5L31 32" stroke="#00E5A3" stroke-width="2.2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="eyebrow" data-i18n="auditorLogin.eyebrow">AUDITOR CORE ACCESS • MONGODB + MOBILE OTP</div>
+                  <h1 data-i18n="auditorLogin.title">Auditor Explorer Sector Login</h1>
+                  <p class="lead" data-i18n="auditorLogin.subtitle">Enter a mobile number registered in the MongoDB auditor registry. An OTP is dispatched only if the auditor number is authorized.</p>
+                </div>
+              </div>
+
+              <!-- Quick Registered Auditor Presets -->
+              <div class="preset-bar admin-preset-bar">
+                <div class="preset-header">
+                  <span class="badge badge-cyan" data-i18n="auditorLogin.directoryBadge">REGISTERED AUDITOR NUMBERS (MONGODB)</span>
+                  <span class="preset-hint" data-i18n="auditorLogin.directoryHint">Select a registered auditor or test an unregistered number:</span>
+                </div>
+                <div class="preset-chips" id="auditorPresetChips"></div>
+              </div>
+
+              <!-- Phase 1: Registered Mobile Lookup -->
+              <form id="auditorMobileForm" class="admin-auth-form">
+                <div class="form-row">
+                  <label for="auditorMobileInput" data-i18n="adminLogin.mobileLabel">Registered Mobile Number</label>
+                  <div class="mobile-input-row">
+                    <input id="auditorMobileInput" type="tel" value="+919820112233" required placeholder="+91 98201 12233" autocomplete="tel" />
+                    <button type="submit" class="btn btn-primary" id="requestAuditorOtpBtn" data-i18n="adminLogin.sendOtpBtn">Verify &amp; Send OTP →</button>
+                  </div>
+                </div>
+              </form>
+
+              <!-- Phase 2: OTP Challenge Verification -->
+              <div id="auditorOtpPanel" class="admin-otp-panel hidden">
+                <div class="otp-dispatch-banner">
+                  <div>
+                    <span class="badge badge-emerald" data-i18n="adminLogin.otpSentBadge">REGISTERED IN MONGODB • OTP DISPATCHED</span>
+                    <div class="otp-target-line">
+                      <span data-i18n="adminLogin.sentToLabel">OTP sent to</span>
+                      <strong id="auditorOtpTargetText">+91******2233</strong>
+                      <span id="auditorOtpOfficerMeta" class="muted"></span>
+                    </div>
+                  </div>
+                  <div class="otp-timer-pill">
+                    <span data-i18n="adminLogin.expiresIn">Expires in</span>
+                    <strong id="auditorOtpCountdown">05:00</strong>
+                  </div>
+                </div>
+
+                <!-- Demo SMS Gateway Preview -->
+                <div id="auditorDemoSmsBox" class="demo-sms-box hidden">
+                  <div class="demo-sms-head">
+                    <span class="badge badge-amber" data-i18n="adminLogin.simSmsBadge">SIMULATED SMS INBOX (INTEGRITY DEMO)</span>
+                    <button type="button" class="btn btn-secondary btn-xs" id="fillAuditorDemoOtpBtn" data-i18n="adminLogin.fillOtpBtn">Auto-Fill OTP</button>
+                  </div>
+                  <p class="demo-sms-text">
+                    [AZERO VoteChain] <span data-i18n="auditorLogin.smsBodyPrefix">Your Auditor Explorer OTP is</span>
+                    <code class="demo-otp-code" id="auditorDemoSmsCode">000000</code>.
+                    <span data-i18n="adminLogin.smsBodySuffix">Valid for 5 minutes.</span>
+                  </p>
+                </div>
+
+                <form id="auditorOtpForm" class="otp-verify-form">
+                  <label data-i18n="adminLogin.enterOtpLabel">Enter 6-Digit Verification OTP</label>
+                  <div class="otp-digits-row" id="auditorOtpDigits" role="group" aria-label="6-digit Auditor OTP code">
+                    <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" aria-label="Auditor OTP digit 1" />
+                    <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" aria-label="Auditor OTP digit 2" />
+                    <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" aria-label="Auditor OTP digit 3" />
+                    <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" aria-label="Auditor OTP digit 4" />
+                    <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" aria-label="Auditor OTP digit 5" />
+                    <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" aria-label="Auditor OTP digit 6" />
+                  </div>
+                  <div class="otp-actions-row">
+                    <button type="button" class="btn btn-ghost btn-sm" id="changeAuditorMobileBtn" data-i18n="adminLogin.changeMobileBtn">← Change Mobile</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="resendAuditorOtpBtn" data-i18n="adminLogin.resendOtpBtn">Resend OTP</button>
+                    <button type="submit" class="btn btn-primary" id="verifyAuditorOtpBtn" data-i18n="auditorLogin.verifyEnterBtn">Verify OTP &amp; Enter Explorer →</button>
+                  </div>
+                </form>
+              </div>
+
+              <div id="auditorLoginFeedback" class="feedback-box hidden"></div>
+            </div>
+          </div>
+
+          <!-- AUTHENTICATED AUDITOR EXPLORER CONSOLE -->
+          <div id="auditorConsoleBody" class="hidden">
+            <div class="module-header">
+              <div>
+                <div class="eyebrow" data-i18n="explorer.eyebrow">MODULE 03 • INDEPENDENT CRYPTOGRAPHIC AUDITABILITY</div>
+                <h1 data-i18n="explorer.title">Auditor &amp; Blockchain Explorer</h1>
+                <p class="lead" data-i18n="explorer.subtitle">Inspect the append-only hash-based audit trail, verify ballot commitments, review privacy-preserving tallies, and execute server-side audit checks.</p>
+              </div>
+              <div class="header-actions">
+                <div class="admin-session-pill" id="auditorOfficerBadge">
+                  <span class="pulse-dot emerald"></span>
+                  <span id="auditorOfficerLabel">Authenticated Auditor</span>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" id="runFullAuditBtn" data-i18n="explorer.runAuditBtn">Run Server Integrity Audit</button>
+                <button type="button" class="btn btn-danger-outline btn-sm" id="simulateTamperBtn" data-i18n="explorer.simTamperBtn">Simulate Tamper Test</button>
+                <button type="button" class="btn btn-danger-outline btn-sm" id="auditorLogoutBtn" data-i18n="adminLogin.logoutBtn">Lock / Logout</button>
+              </div>
+            </div>
+
+          <!-- Integrity Verification Scorecard -->
+          <div class="audit-scorecard glass-card" id="auditScorecard">
+            <div class="audit-score-top">
+              <div class="audit-badge-cluster">
+                <span class="audit-shield-icon" id="auditStatusIcon">✓</span>
+                <div>
+                  <h2 id="auditHeadline" data-i18n="explorer.auditPassedHeadline">All Integrity Checks Passed</h2>
+                  <p id="auditMetaLine" class="mono-meta">—</p>
+                </div>
+              </div>
+              <div class="audit-tip-box">
+                <span data-i18n="explorer.tipHashLabel">Chain Tip Hash</span>
+                <code id="explorerTipHash">—</code>
+              </div>
+            </div>
+            <div class="audit-checks-grid" id="auditChecksGrid"></div>
+            <div id="tamperSimulationBanner" class="feedback-box hidden"></div>
+          </div>
+
+          <!-- Tally & Receipt Lookup Grid -->
+          <div class="grid-2-cols">
+            <div class="glass-card">
+              <div class="card-head">
+                <div>
+                  <h2 data-i18n="explorer.tallyTitle">Privacy-Preserving Vote Tally</h2>
+                  <p class="card-sub" data-i18n="explorer.tallySub">Aggregated totals reconciled against verified ballot commitments—zero individual voter exposure.</p>
+                </div>
+                <span class="badge badge-emerald" id="tallyMatchBadge" data-i18n="explorer.tallyMatchBadge">MATCHES COMMITMENTS</span>
+              </div>
+              <div class="tally-bars" id="explorerTallyBars"></div>
+            </div>
+
+            <div class="glass-card">
+              <div class="card-head">
+                <div>
+                  <h2 data-i18n="explorer.verifierTitle">Ballot Commitment &amp; Receipt Verifier</h2>
+                  <p class="card-sub" data-i18n="explorer.verifierSub">Enter any commitment hash from a voting receipt to confirm inclusion in the hash chain.</p>
+                </div>
+              </div>
+              <form id="commitmentLookupForm" class="lookup-form">
+                <input type="text" id="commitmentSearchInput" placeholder="Paste 64-char commitment hash..." />
+                <button type="submit" class="btn btn-primary btn-sm" data-i18n="explorer.verifyBtn">Verify</button>
+              </form>
+              <div class="quick-commitments" id="quickCommitmentChips"></div>
+              <div id="commitmentVerifyResult" class="feedback-box hidden"></div>
+            </div>
+          </div>
+
+          <!-- Append-Only Audit Trail -->
+          <div class="glass-card">
+            <div class="card-head">
+              <div>
+                <h2 data-i18n="explorer.chainTitle">Append-Only Hash-Based Audit Trail</h2>
+                <p class="card-sub" data-i18n="explorer.chainSub">Every genesis event, credential issuance, ballot commitment, duplicate rejection, and state change is chained via SHA-256.</p>
+              </div>
+              <div class="filter-pills" id="auditFilterPills">
+                <button type="button" class="filter-pill active" data-filter="ALL" data-i18n="explorer.filterAll">All</button>
+                <button type="button" class="filter-pill" data-filter="BALLOT_COMMITTED" data-i18n="explorer.filterBallots">Ballots</button>
+                <button type="button" class="filter-pill" data-filter="CREDENTIAL_ISSUED" data-i18n="explorer.filterCreds">Credentials</button>
+                <button type="button" class="filter-pill" data-filter="DUPLICATE_ATTEMPT_REJECTED" data-i18n="explorer.filterDups">Rejected</button>
+              </div>
+            </div>
+            <div class="audit-chain-list" id="auditChainList"></div>
+          </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             MODULE 4: SYSTEM ARCHITECTURE
+             ================================================================ -->
+        <section id="module-architecture" class="module-panel">
+          <div class="module-header">
+            <div>
+              <div class="eyebrow" data-i18n="arch.eyebrow">MODULE 04 • ARCHITECTURE &amp; PRODUCTION ROADMAP</div>
+              <h1 data-i18n="arch.title">System Architecture &amp; ink! Smart Contract Stub</h1>
+              <p class="lead" data-i18n="arch.subtitle">Explore the end-to-end cryptographic flow and review the transparent boundary between simulated 2026 Integrity Demo capabilities and planned Aleph Zero on-chain deployment.</p>
+            </div>
+          </div>
+
+          <!-- Interactive 5-Stage Pipeline -->
+          <div class="glass-card">
+            <div class="card-head">
+              <div>
+                <h2 data-i18n="arch.pipelineTitle">Interactive End-to-End Flow (Click Any Stage)</h2>
+                <p class="card-sub" data-i18n="arch.pipelineSub">Follow how voter identity is verified in MongoDB and severed before ballot commitments reach the audit trail.</p>
+              </div>
+            </div>
+
+            <div class="arch-pipeline" id="archPipeline">
+              <button type="button" class="arch-node active" data-stage="0">
+                <span class="arch-step">01</span>
+                <strong data-i18n="arch.stage1Title">Eligibility &amp; MongoDB</strong>
+                <span class="badge badge-amber" data-i18n="arch.tagSim">Simulated + DB</span>
+              </button>
+              <div class="arch-arrow">→</div>
+              <button type="button" class="arch-node" data-stage="1">
+                <span class="arch-step">02</span>
+                <strong data-i18n="arch.stage2Title">Anonymous Credential</strong>
+                <span class="badge badge-emerald" data-i18n="arch.tagUnlink">Unlinkable Token</span>
+              </button>
+              <div class="arch-arrow">→</div>
+              <button type="button" class="arch-node" data-stage="2">
+                <span class="arch-step">03</span>
+                <strong data-i18n="arch.stage3Title">Masked Ballot Commit</strong>
+                <span class="badge badge-emerald" data-i18n="arch.tagHash">SHA-256 Commit</span>
+              </button>
+              <div class="arch-arrow">→</div>
+              <button type="button" class="arch-node" data-stage="3">
+                <span class="arch-step">04</span>
+                <strong data-i18n="arch.stage4Title">Audit Chain &amp; Tally</strong>
+                <span class="badge badge-cyan" data-i18n="arch.tagServer">Server Audit</span>
+              </button>
+              <div class="arch-arrow">→</div>
+              <button type="button" class="arch-node" data-stage="4">
+                <span class="arch-step">05</span>
+                <strong data-i18n="arch.stage5Title">Aleph Zero ink!</strong>
+                <span class="badge badge-amber" data-i18n="arch.tagStub">Contract Stub</span>
+              </button>
+            </div>
+
+            <div class="arch-inspector" id="archStageInspector"></div>
+          </div>
+
+          <!-- Simulated vs Production Comparison -->
+          <div class="grid-2-cols">
+            <div class="glass-card scope-card-demo">
+              <div class="card-head">
+                <div>
+                  <h2 data-i18n="arch.demoScopeTitle">Current Integrity Demo 2026 (Simulated &amp; Local)</h2>
+                  <p class="card-sub" data-i18n="arch.demoScopeSub">Active functional prototype built for transparent verification walkthroughs.</p>
+                </div>
+                <span class="badge badge-amber" data-i18n="arch.demoModeBadge">DEMO MODE</span>
+              </div>
+              <ul class="scope-list" id="demoScopeList">
+                <li data-i18n="arch.demoItem1">Simulated OCR extraction, camera liveness detection, and GPS geofence verification.</li>
+                <li data-i18n="arch.demoItem2">MongoDB-compatible document store separating voter identity records from ballot commitments.</li>
+                <li data-i18n="arch.demoItem3">Server-side append-only SHA-256 hash chain and automated commitment-to-tally integrity audit.</li>
+                <li data-i18n="arch.demoItem4">Aleph Zero ink! smart contract source stub included for architectural review (not deployed on-chain).</li>
+              </ul>
+            </div>
+
+            <div class="glass-card scope-card-prod">
+              <div class="card-head">
+                <div>
+                  <h2 data-i18n="arch.prodScopeTitle">Planned Production Blockchain Architecture</h2>
+                  <p class="card-sub" data-i18n="arch.prodScopeSub">Target decentralized deployment—not yet deployed or independently audited.</p>
+                </div>
+                <span class="badge badge-cyan" data-i18n="arch.prodTargetBadge">PRODUCTION TARGET</span>
+              </div>
+              <ul class="scope-list" id="prodScopeList">
+                <li data-i18n="arch.prodItem1">Certified government e-KYC, hardware-backed biometric attestation, and cryptographic geolocation proofs.</li>
+                <li data-i18n="arch.prodItem2">Zero-knowledge membership and ballot-validity proofs verified directly by Aleph Zero ink! contracts.</li>
+                <li data-i18n="arch.prodItem3">Decentralized consensus finality on Aleph Zero replacing single-server audit trail storage.</li>
+                <li data-i18n="arch.prodItem4">Formal third-party cryptographic security audit and public election observatory integration.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Aleph Zero ink! Smart Contract Stub Viewer -->
+          <div class="glass-card">
+            <div class="card-head">
+              <div>
+                <h2 data-i18n="arch.contractTitle">Aleph Zero ink! Smart Contract Implementation Stub</h2>
+                <p class="card-sub"><code id="contractFilePath">contracts/azero_votechain/lib.rs</code> — <span data-i18n="arch.contractSub">Planned on-chain contract interface (demo stub, not deployed).</span></p>
+              </div>
+              <div class="header-actions">
+                <span class="badge badge-amber" data-i18n="arch.contractStubBadge">IMPLEMENTATION STUB</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="copyContractBtn" data-i18n="arch.copyCodeBtn">Copy Rust Code</button>
+              </div>
+            </div>
+            <pre class="code-viewer"><code id="contractCodeBlock">Loading contracts/azero_votechain/lib.rs...</code></pre>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             MODULE 5: SEAT RESULTS & LIVE WINNING / LOSING MARGINS
+             ================================================================ -->
+        <section id="module-results" class="module-panel">
+          <div class="module-header">
+            <div>
+              <div class="eyebrow" data-i18n="results.eyebrow">MODULE 05 • CONSTITUENCY / SEAT RESULTS &amp; MARGIN TRACKER</div>
+              <h1 data-i18n="results.title">Seat-Wise Candidate Standings &amp; Live Margins</h1>
+              <p class="lead" data-i18n="results.subtitle">Inspect every seat/area's candidates with live vote counts, exceeding or decreasing vote margins, and real-time winning or losing standings computed from verified anonymous ballots.</p>
+            </div>
+            <div class="header-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="refreshSeatResultsBtn" data-i18n="results.refreshBtn">Refresh Live Tallies</button>
+            </div>
+          </div>
+
+          <!-- Top KPI Summary Strip -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-label" data-i18n="results.kpiSeats">Total Seats / Areas</span>
+              <strong class="kpi-value" id="resultsKpiSeats">0</strong>
+              <span class="kpi-sub" data-i18n="results.kpiSeatsSub">Active constituencies</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label" data-i18n="results.kpiVotes">Verified Votes Cast</span>
+              <strong class="kpi-value text-emerald" id="resultsKpiVotes">0</strong>
+              <span class="kpi-sub" data-i18n="results.kpiVotesSub">SHA-256 committed ballots</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label" data-i18n="results.kpiAllianceLead">Seats Leading by Party</span>
+              <div class="party-seat-chips" id="resultsPartyLeadChips"></div>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label" data-i18n="results.kpiClosest">Closest Battleground</span>
+              <strong class="kpi-value text-cyan" id="resultsClosestSeatName">—</strong>
+              <span class="kpi-sub" id="resultsClosestSeatMargin">—</span>
+            </div>
+          </div>
+
+          <!-- Seat Filter & Legend Bar -->
+          <div class="glass-card seat-toolbar-card">
+            <div class="card-head seat-toolbar-head">
+              <div class="filter-pills" id="seatFilterPills"></div>
+              <div class="seat-legend">
+                <span class="badge badge-emerald" data-i18n="results.legendWinning">WINNING (+Margin)</span>
+                <span class="badge badge-rose" data-i18n="results.legendLosing">LOSING (-Margin)</span>
+                <span class="badge badge-amber" data-i18n="results.legendTied">TIED (0)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Seat Cards Grid -->
+          <div class="seat-results-grid" id="seatResultsGrid"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- On-Page Click-to-Edit Copy Picker Floating Banner -->
+  <div id="copyPickerBanner" class="copy-picker-banner hidden" role="status">
+    <span class="pulse-dot emerald"></span>
+    <span>Click any highlighted text on the page to edit it</span>
+    <button type="button" class="btn btn-ghost btn-xs" id="cancelCopyPickerBtn">Done / Esc</button>
+  </div>
+
+  <!-- Live UI/UX Design & Copy Customizer Slide-Over Drawer -->
+  <div id="customizerBackdrop" class="customizer-backdrop hidden"></div>
+  <aside id="customizerDrawer" class="customizer-drawer hidden" aria-label="UI/UX Design &amp; Text Customizer Studio">
+    <div class="customizer-header">
+      <div>
+        <div class="eyebrow">LIVE DESIGN &amp; COPY SYSTEM</div>
+        <h2>UI/UX &amp; Text Studio</h2>
+      </div>
+      <div class="customizer-header-actions">
+        <button type="button" class="btn btn-ghost btn-xs" id="quickResetCustomBtn">Reset</button>
+        <button type="button" class="btn btn-ghost btn-xs" id="closeCustomizerBtn" aria-label="Close Customizer">✕</button>
+      </div>
+    </div>
+
+    <div class="customizer-tabs" id="customizerTabs" role="tablist">
+      <button type="button" class="customizer-tab-btn active" data-tab="design" role="tab" aria-selected="true">UI &amp; UX Design</button>
+      <button type="button" class="customizer-tab-btn" data-tab="text" role="tab" aria-selected="false">All Text &amp; Copy</button>
+      <button type="button" class="customizer-tab-btn" data-tab="export" role="tab" aria-selected="false">Save &amp; Export</button>
+    </div>
+
+    <div class="customizer-body">
+      <!-- TAB 1: DESIGN & UX -->
+      <div id="custTabDesign" class="customizer-section">
+        <div class="cust-group">
+          <div class="cust-group-head">
+            <span class="cust-group-title">Design Presets</span>
+            <span class="badge badge-cyan" id="custActivePresetBadge">obsidian-emerald</span>
+          </div>
+          <div class="preset-grid" id="customizerPresetGrid"></div>
+        </div>
+
+        <div class="cust-group">
+          <span class="cust-group-title">Theme Mode &amp; Accent Colors</span>
+          <div class="segmented-control two-up" id="custThemeSeg">
+            <button type="button" class="seg-btn active" data-theme-opt="dark">Dark Mode</button>
+            <button type="button" class="seg-btn" data-theme-opt="light">Light Mode</button>
+          </div>
+          <div class="cust-row-2">
+            <div class="cust-field">
+              <label for="custPrimaryHex">Primary Accent</label>
+              <div class="color-input-wrap">
+                <input type="color" id="custPrimaryColor" value="#00e5a3" aria-label="Primary Accent Color Picker" />
+                <input type="text" id="custPrimaryHex" value="#00e5a3" maxlength="7" aria-label="Primary Accent Hex" />
+              </div>
+            </div>
+            <div class="cust-field">
+              <label for="custSecondaryHex">Secondary Accent</label>
+              <div class="color-input-wrap">
+                <input type="color" id="custSecondaryColor" value="#38bdf8" aria-label="Secondary Accent Color Picker" />
+                <input type="text" id="custSecondaryHex" value="#38bdf8" maxlength="7" aria-label="Secondary Accent Hex" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cust-group">
+          <span class="cust-group-title">Typography, Radius &amp; Glass</span>
+          <div class="cust-field">
+            <label for="custFontPairing">Font Pairing</label>
+            <select id="custFontPairing" class="cust-select"></select>
+          </div>
+          <div class="cust-row-2">
+            <div class="cust-field">
+              <label for="custRadiusRange">
+                <span>Corner Radius</span>
+                <span id="custRadiusValue">20px</span>
+              </label>
+              <input type="range" id="custRadiusRange" class="cust-range" min="0" max="28" step="2" value="20" />
+            </div>
+            <div class="cust-field">
+              <label for="custBlurRange">
+                <span>Glass Blur</span>
+                <span id="custBlurValue">18px</span>
+              </label>
+              <input type="range" id="custBlurRange" class="cust-range" min="0" max="28" step="2" value="18" />
+            </div>
+          </div>
+          <div class="cust-field">
+            <label>Spacing &amp; Scale Density</label>
+            <div class="segmented-control" id="custDensitySeg">
+              <button type="button" class="seg-btn" data-density-opt="compact">Compact</button>
+              <button type="button" class="seg-btn active" data-density-opt="comfortable">Balanced</button>
+              <button type="button" class="seg-btn" data-density-opt="spacious">Spacious</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cust-group">
+          <span class="cust-group-title">Navigation Layout &amp; Visibility</span>
+          <div class="cust-field">
+            <label>Navigation Position</label>
+            <div class="segmented-control" id="custLayoutSeg">
+              <button type="button" class="seg-btn active" data-layout-opt="sidebar-left">Left Rail</button>
+              <button type="button" class="seg-btn" data-layout-opt="sidebar-right">Right Rail</button>
+              <button type="button" class="seg-btn" data-layout-opt="top-tabs">Top Bar</button>
+            </div>
+          </div>
+          <div class="cust-toggle-list">
+            <label class="cust-toggle-item">
+              <span>Ambient Glow &amp; Matrix Grid</span>
+              <input type="checkbox" id="custToggleAmbient" checked />
+            </label>
+            <label class="cust-toggle-item">
+              <span>Show Scope Warning Pill</span>
+              <input type="checkbox" id="custToggleScopePill" checked />
+            </label>
+            <label class="cust-toggle-item">
+              <span>Show Sidebar Election &amp; DB Cards</span>
+              <input type="checkbox" id="custToggleSidebarCards" checked />
+            </label>
+            <label class="cust-toggle-item">
+              <span>Show LOCKED / OPEN / LIVE Badges</span>
+              <input type="checkbox" id="custToggleNavBadges" checked />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: TEXT & COPY STUDIO -->
+      <div id="custTabText" class="customizer-section hidden">
+        <div class="cust-group">
+          <div class="cust-group-head">
+            <span class="cust-group-title">Visual Text Inspector</span>
+            <span class="badge badge-emerald">All UI Strings</span>
+          </div>
+          <p class="cust-sub">Click any heading, label, badge, or button directly in the live interface to jump straight to editing it.</p>
+          <button type="button" class="btn btn-primary btn-sm" id="startCopyPickerBtn">Pick Text on Page to Edit</button>
+        </div>
+
+        <div class="cust-group">
+          <span class="cust-group-title">Brand &amp; Election Title</span>
+          <div class="cust-field">
+            <label for="custPageTitleInput">Browser Tab Title</label>
+            <input type="text" id="custPageTitleInput" class="cust-input" placeholder="AZERO VoteChain – Integrity Demo 2026" />
+          </div>
+          <div class="cust-field">
+            <label for="custElectionTitleInput">Sidebar Election Title Override</label>
+            <input type="text" id="custElectionTitleInput" class="cust-input" placeholder="Leave blank to use MongoDB election title" />
+          </div>
+        </div>
+
+        <div class="cust-group">
+          <div class="cust-group-head">
+            <span class="cust-group-title">All Page Text &amp; Labels</span>
+            <span class="muted" style="font-size:0.72rem" id="custKeyMatchCount">0 keys</span>
+          </div>
+          <div class="cust-row-2">
+            <div class="cust-field">
+              <label for="custTextLangSelect">Editing Language</label>
+              <select id="custTextLangSelect" class="cust-select">
+                <option value="en">English (EN)</option>
+                <option value="hi">हिन्दी (HI)</option>
+                <option value="bn">বাংলা (BN)</option>
+                <option value="te">తెలుగు (TE)</option>
+              </select>
+            </div>
+            <div class="cust-field">
+              <label for="custTextCategorySelect">Section Filter</label>
+              <select id="custTextCategorySelect" class="cust-select">
+                <option value="ALL">All Sections</option>
+                <option value="header.">Header &amp; Brand</option>
+                <option value="nav.">Navigation Rail</option>
+                <option value="sidebar.">Sidebar Cards</option>
+                <option value="voter.">01 Voter Dashboard</option>
+                <option value="gpsDash.">GPS Telemetry</option>
+                <option value="admin.">02 Admin Console</option>
+                <option value="adminLogin.">Admin Login Gate</option>
+                <option value="auditorLogin.">Auditor Login Gate</option>
+                <option value="explorer.">03 Auditor Explorer</option>
+                <option value="arch.">04 Architecture</option>
+                <option value="results.">05 Seat Results</option>
+                <option value="helpDesk.">AI Help Desk</option>
+              </select>
+            </div>
+          </div>
+          <div class="cust-field">
+            <input type="search" id="custTextSearchInput" class="cust-input" placeholder="Search any visible text or key (e.g. Cast, Voter, Title)..." />
+          </div>
+          <div class="cust-key-list" id="custTextKeyList"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: SAVE, EXPORT & RESET -->
+      <div id="custTabExport" class="customizer-section hidden">
+        <div class="cust-group">
+          <span class="cust-group-title">Portable Config &amp; Code Export</span>
+          <p class="cust-sub">Changes save automatically in your browser. Export JSON to share presets across devices, or download <code>custom-config.js</code> to bake them permanently into the codebase.</p>
+          <div class="cust-btn-stack">
+            <button type="button" class="btn btn-primary btn-sm" id="downloadCustomConfigJsBtn">Download Permanent custom-config.js</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="exportConfigJsonBtn">Export Settings (.json)</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="importConfigJsonBtn">Import Settings (.json)</button>
+            <input type="file" id="importConfigFileInput" accept=".json,application/json" class="hidden" />
+          </div>
+        </div>
+
+        <div class="cust-group">
+          <span class="cust-group-title">Reset Controls</span>
+          <p class="cust-sub">Revert only styling/layout, only custom text edits, or restore everything to default.</p>
+          <div class="cust-btn-stack">
+            <button type="button" class="btn btn-ghost btn-sm" id="resetDesignOnlyBtn">Reset UI/UX Design Only</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="resetTextOnlyBtn">Reset Custom Text Only</button>
+            <button type="button" class="btn btn-danger-outline btn-sm" id="resetAllCustomBtn">Reset Everything to Defaults</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Floating AI Voting Help Desk Launcher + Panel -->
+  <button type="button" class="helpdesk-fab" id="helpDeskFabBtn" aria-label="Open AI Voting Help Desk">
+    <span class="pulse-dot emerald"></span>
+    <span data-i18n="helpDesk.fabLabel">AI Help Desk</span>
+    <span class="helpdesk-fab-alert hidden" id="helpDeskFabAlert">!</span>
+  </button>
+
+  <section id="helpDeskPanel" class="helpdesk-panel hidden" role="dialog" aria-label="AI Voting Help Desk">
+    <div class="helpdesk-header">
+      <div>
+        <div class="eyebrow" data-i18n="helpDesk.eyebrow">LOCAL AI SUPPORT AGENT</div>
+        <h2 data-i18n="helpDesk.title">Voter AI Help Desk</h2>
+        <p class="helpdesk-sub" data-i18n="helpDesk.subtitle">Diagnoses and resolves verification, camera, GPS, credential, ballot, and receipt problems live.</p>
+      </div>
+      <div class="helpdesk-header-actions">
+        <button type="button" class="btn btn-secondary btn-xs" id="helpDeskScanBtn" data-i18n="helpDesk.scanBtn">Auto-Diagnose</button>
+        <button type="button" class="btn btn-ghost btn-xs" id="closeHelpDeskBtn" aria-label="Close Help Desk">✕</button>
+      </div>
+    </div>
+
+    <div class="helpdesk-lang-bar" id="helpDeskLangBar" role="group" aria-label="Help Desk Language">
+      <button type="button" class="hd-lang-btn active" data-hd-lang="en">EN</button>
+      <button type="button" class="hd-lang-btn" data-hd-lang="hi">हिन्दी</button>
+      <button type="button" class="hd-lang-btn" data-hd-lang="bn">বাংলা</button>
+      <button type="button" class="hd-lang-btn" data-hd-lang="te">తెలుగు</button>
+      <button type="button" class="hd-lang-btn" data-hd-lang="ta">தமிழ்</button>
+      <button type="button" class="hd-lang-btn" data-hd-lang="mr">मराठी</button>
+    </div>
+
+    <div class="helpdesk-preflight" id="helpDeskPreflightBar"></div>
+
+    <div class="helpdesk-topics" id="helpDeskTopicChips" aria-label="Common voting issue topics"></div>
+
+    <div class="helpdesk-messages" id="helpDeskMessages" aria-live="polite"></div>
+
+    <form id="helpDeskForm" class="helpdesk-form">
+      <input
+        type="text"
+        id="helpDeskInput"
+        class="cust-input"
+        placeholder="Describe any voting problem (e.g. GPS blocked, camera denied, DOB mismatch)..."
+        autocomplete="off"
+      />
+      <button type="submit" class="btn btn-primary btn-sm" id="helpDeskSendBtn" data-i18n="helpDesk.askBtn">Ask AI</button>
+    </form>
+  </section>
+
+  <script src="/js/custom-config.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/customizer.js"></script>
+  <script src="/js/helpdesk.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
