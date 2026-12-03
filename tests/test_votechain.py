@@ -820,6 +820,66 @@ class TestVoteChainHTTPAPI(unittest.TestCase):
             bad_code, _ = store_c.verify_sector_otp("admin", "+919876543210", challenge_id, "000000")
             self.assertEqual(bad_code, 401)
 
+    def test_helpdesk_voting_only_guardrail_and_dotenv_gemini_loader(self) -> None:
+        from unittest.mock import patch
+        from db.gemini_helpdesk import get_configured_gemini_key, load_dotenv_file
+
+        # 1. Off-topic / unrelated inputs are rejected in all modes
+        _, off_en = self._request(
+            "/api/helpdesk/diagnose",
+            method="POST",
+            payload={"lang": "en", "query": "give me a chocolate cake recipe", "step": 1},
+        )
+        self.assertEqual(off_en["issue_code"], "OUT_OF_SCOPE_VOTING_ONLY")
+        self.assertEqual(off_en["severity"], "warning")
+        self.assertEqual(off_en["auto_actions"], [])
+
+        _, off_hi = self._request(
+            "/api/helpdesk/diagnose",
+            method="POST",
+            payload={"lang": "hi", "query": "tell me tomorrow weather in mumbai", "step": 1},
+        )
+        self.assertEqual(off_hi["issue_code"], "OUT_OF_SCOPE_VOTING_ONLY")
+        self.assertEqual(off_hi["lang"], "hi")
+
+        # 2. .env loader ignores placeholder and reads real key cleanly
+        with tempfile.TemporaryDirectory() as tmpdir:
+            env_file = Path(tmpdir) / ".env"
+            env_file.write_text('GEMINI_API_KEY="your_gemini_api_key_here"\n', encoding="utf-8")
+            old_val = os.environ.pop("GEMINI_API_KEY", None)
+            try:
+                load_dotenv_file(env_file)
+                self.assertEqual(get_configured_gemini_key(), "")
+                os.environ.pop("GEMINI_API_KEY", None)
+                env_file.write_text('GEMINI_API_KEY="AIzaTestKey12345"\n', encoding="utf-8")
+                load_dotenv_file(env_file)
+                self.assertEqual(os.environ.get("GEMINI_API_KEY"), "AIzaTestKey12345")
+            finally:
+                os.environ.pop("GEMINI_API_KEY", None)
+                if old_val is not None:
+                    os.environ["GEMINI_API_KEY"] = old_val
+
+        # 3. Mocked Gemini response integration
+        mocked_reply = {
+            "in_scope": True,
+            "severity": "info",
+            "title": "2-Blink Camera Liveness Guide",
+            "diagnosis": "Blink naturally twice inside the oval guide to capture your selfie.",
+            "resolution_steps": ["Click Use Camera", "Blink 2 times cleanly"],
+            "recommended_action_ids": ["use_sandbox_liveness"],
+            "model": "gemini-2.5-flash",
+        }
+        with patch("db.mongo_store.query_gemini_voting_assistant", return_value=mocked_reply):
+            status_g, data_g = self._request(
+                "/api/helpdesk/diagnose",
+                method="POST",
+                payload={"lang": "en", "query": "how does 2 blink liveness work", "step": 1},
+            )
+            self.assertEqual(status_g, 200)
+            self.assertEqual(data_g["issue_code"], "GEMINI_VOTING_ASSISTANT")
+            self.assertEqual(data_g["ai_provider"], "gemini")
+            self.assertEqual(data_g["auto_actions"][0]["id"], "use_sandbox_liveness")
+
 
 if __name__ == "__main__":
     unittest.main()

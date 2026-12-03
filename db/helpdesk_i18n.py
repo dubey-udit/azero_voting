@@ -614,6 +614,15 @@ HELPDESK_MESSAGES: dict[str, dict[str, dict[str, Any]]] = {
             ],
             "note": "Zero blockers detected in the active session.",
         },
+        "OUT_OF_SCOPE_VOTING_ONLY": {
+            "title": "Voting-System-Only Assistant",
+            "diagnosis": "I am built exclusively for the AZERO VoteChain – Vote for One voting system and cannot answer unrelated queries or non-voting demo inputs.",
+            "steps": [
+                "Ask about voter eligibility, UniqueID lookup, OCR scan, 2-blink camera liveness, or GPS geofence checks.",
+                "Or ask about anonymous credentials, masked ballots, verifiable receipts, Admin/Auditor OTP, architecture, or seat results.",
+            ],
+            "note": "Scope guard active: this AI Help Desk answers only AZERO VoteChain voting questions.",
+        },
     },
     "hi": {
         "DOUBLE_VOTE_OR_NULLIFIER_SPENT": {
@@ -775,6 +784,15 @@ HELPDESK_MESSAGES: dict[str, dict[str, dict[str, Any]]] = {
                 "अगले चरण पर बढ़ने के लिए नीचे मुख्य बटन पर क्लिक करें।",
             ],
             "note": "सक्रिय सत्र में कोई अवरोध नहीं मिला।",
+        },
+        "OUT_OF_SCOPE_VOTING_ONLY": {
+            "title": "केवल मतदान प्रणाली सहायता",
+            "diagnosis": "यह AI सहायता डेस्क केवल AZERO VoteChain – Vote for One मतदान प्रणाली के लिए बनाया गया है और गैर-मतदान या बाहरी प्रश्नों का उत्तर नहीं दे सकता।",
+            "steps": [
+                "मतदाता पात्रता, UniqueID, OCR, 2-ब्लिंक कैमरा लाइवनेस या GPS जांच के बारे में पूछें।",
+                "या गुमनाम क्रेडेंशियल, मास्क्ड मतपत्र, रसीद, एडमिन/ऑडिटर OTP या सीट परिणामों के बारे में पूछें।",
+            ],
+            "note": "दायरा नियम सक्रिय: केवल मतदान प्रणाली से जुड़े प्रश्न ही पूछे जा सकते हैं।",
         },
     },
     "bn": {
@@ -938,6 +956,15 @@ HELPDESK_MESSAGES: dict[str, dict[str, dict[str, Any]]] = {
             ],
             "note": "বর্তমান সেশনে কোনো বাধা পাওয়া যায়নি।",
         },
+        "OUT_OF_SCOPE_VOTING_ONLY": {
+            "title": "শুধুমাত্র ভোটিং সিস্টেম সহায়তা",
+            "diagnosis": "এই AI হেল্প ডেস্কটি শুধুমাত্র AZERO VoteChain – Vote for One ভোটিং সিস্টেমের জন্য তৈরি এবং ভোটের বাইরের কোনো প্রশ্নের উত্তর দিতে পারে না।",
+            "steps": [
+                "ভোটার যোগ্যতা, UniqueID, OCR, ২-ব্লিঙ্ক ক্যামেরা লাইভনেস বা GPS যাচাই সম্পর্কে জিজ্ঞাসা করুন।",
+                "অথবা বেনামী ক্রেডেনশিয়াল, মাস্কড ব্যালট, রসিদ, অ্যাডমিন/অডিটর OTP বা আসন ফলাফল সম্পর্কে জিজ্ঞাসা করুন।",
+            ],
+            "note": "সীমা সুরক্ষা সক্রিয়: শুধুমাত্র ভোটিং সিস্টেম সম্পর্কিত প্রশ্ন গ্রহণযোগ্য।",
+        },
     },
     "te": {
         "DOUBLE_VOTE_OR_NULLIFIER_SPENT": {
@@ -1099,6 +1126,15 @@ HELPDESK_MESSAGES: dict[str, dict[str, dict[str, Any]]] = {
                 "తదుపరి దశకు వెళ్ళడానికి కింద ప్రధాన బటన్ క్లిక్ చేయండి.",
             ],
             "note": "ప్రస్తుత సెషన్‌లో ఎటువంటి లోపాలు లేవు.",
+        },
+        "OUT_OF_SCOPE_VOTING_ONLY": {
+            "title": "ఓటింగ్ సిస్టమ్‌కు మాత్రమే సహాయం",
+            "diagnosis": "ఈ AI హెల్ప్ డెస్క్ కేవలం AZERO VoteChain – Vote for One ఓటింగ్ సిస్టమ్ కోసం మాత్రమే రూపొందించబడింది; ఇతర అంశాలకు సమాధానం ఇవ్వదు.",
+            "steps": [
+                "ఓటర్ అర్హత, UniqueID, OCR, 2-బ్లింక్ కెమెరా లైవ్‌నెస్ లేదా GPS తనిఖీ గురించి అడగండి.",
+                "లేదా అనామక క్రెడెన్షియల్, మాస్క్డ్ బ్యాలెట్, రసీదు, అడ్మిన్/ఆడిటర్ OTP లేదా సీటు ఫలితాల గురించి అడగండి.",
+            ],
+            "note": "పరిధి నియమం: కేవలం ఓటింగ్ సిస్టమ్ ప్రశ్నలకు మాత్రమే అనుమతి ఉంది.",
         },
     },
     "ta": {
@@ -1262,6 +1298,15 @@ HELPDESK_MESSAGES: dict[str, dict[str, dict[str, Any]]] = {
             ],
             "note": "நடப்பு அமர்வில் எந்தத் தடையும் இல்லை.",
         },
+        "OUT_OF_SCOPE_VOTING_ONLY": {
+            "title": "வாக்களிப்பு அமைப்புக்கு மட்டும் உதவி",
+            "diagnosis": "இந்த AI உதவி மையம் AZERO VoteChain – Vote for One வாக்களிப்பு அமைப்புக்காக மட்டுமே உருவாக்கப்பட்டது; தொடர்பில்லாத கேள்விகளுக்கு பதிலளிக்காது.",
+            "steps": [
+                "வாக்காளர் தகுதி, UniqueID, OCR, 2-பிளிங்க் கேமரா லைவ்னஸ் அல்லது GPS சரிபார்ப்பு பற்றி கேளுங்கள்.",
+                "அல்லது அநாமதேய சான்று, மறைக்கப்பட்ட வாக்குச்சீட்டு, ரசீது, நிர்வாகி/தணிக்கையாளர் OTP அல்லது தொகுதி முடிவுகள் பற்றி கேளுங்கள்.",
+            ],
+            "note": "எல்லை விதி: வாக்களிப்பு அமைப்பு சார்ந்த கேள்விகள் மட்டுமே ஏற்கப்படும்.",
+        },
     },
     "mr": {
         "DOUBLE_VOTE_OR_NULLIFIER_SPENT": {
@@ -1423,6 +1468,15 @@ HELPDESK_MESSAGES: dict[str, dict[str, dict[str, Any]]] = {
                 "पुढील पायरीवर जाण्यासाठी खालील मुख्य बटणावर क्लिक करा.",
             ],
             "note": "सध्याच्या सत्रात कोणताही अडथळा नाही.",
+        },
+        "OUT_OF_SCOPE_VOTING_ONLY": {
+            "title": "केवळ मतदान प्रणालीसाठी सहाय्य",
+            "diagnosis": "हा AI मदत डेस्क फक्त AZERO VoteChain – Vote for One मतदान प्रणालीसाठीच बनवला आहे आणि इतर विषयांवरील प्रश्नांची उत्तरे देऊ शकत नाही.",
+            "steps": [
+                "मतदार पात्रता, UniqueID, OCR, २-ब्लिंक कॅमेरा लाईव्हनेस किंवा GPS तपासणीबद्दल विचारा.",
+                "किंवा निनावी क्रेडेंशियल, मास्क्ड मतपत्रिका, पावती, अॅडमिन/ऑडिटर OTP किंवा मतदारसंघ निकालांबद्दल विचारा.",
+            ],
+            "note": "मर्यादा नियम सक्रिय: फक्त मतदान प्रणालीसंबंधित प्रश्नच विचारता येतील.",
         },
     },
 }

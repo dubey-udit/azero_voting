@@ -33,7 +33,17 @@ from crypto.votechain_crypto import (
     sha256_hex,
     utc_now_iso,
 )
-from db.helpdesk_i18n import INTENT_KEYWORDS, localize_helpdesk_report
+from db.gemini_helpdesk import (
+    ALLOWED_ACTION_IDS,
+    is_voting_system_query,
+    query_gemini_voting_assistant,
+)
+from db.helpdesk_i18n import (
+    ACTION_LABELS,
+    INTENT_KEYWORDS,
+    SUPPORTED_HELPDESK_LANGS,
+    localize_helpdesk_report,
+)
 
 try:
     from pymongo import MongoClient  # type: ignore
@@ -2368,8 +2378,9 @@ class VoteChainStore:
 
     def diagnose_voting_issue(self, payload: dict[str, Any]) -> dict[str, Any]:
         """Diagnose live voter pipeline problems and return localized Help Desk resolutions."""
+        raw_query = str(payload.get("query", "")).strip()
         lang = str(payload.get("lang", "en")).strip().lower() or "en"
-        query = str(payload.get("query", "")).strip().lower()
+        query = raw_query.lower()
         last_error = str(payload.get("last_error", "")).strip().lower()
         combined_text = f"{query} {last_error}".strip()
         step = int(payload.get("step", 1) or 1)
@@ -2500,6 +2511,76 @@ class VoteChainStore:
         )
         kw = lambda intent, src: any(w in src for w in INTENT_KEYWORDS.get(intent, ()))
 
+        # Try Google Gemini Voting-Only AI Assistant if GEMINI_API_KEY is configured (.env / Vercel Env)
+        seat_summaries = [
+            f"{s.get('seat_code')}: {s.get('seat_name')}"
+            for s in cfg.get("seats", [])
+        ]
+        gemini_context = {
+            "election": {
+                "election_id": cfg.get("election_id"),
+                "title": cfg.get("title"),
+                "state": election_state,
+                "seats": seat_summaries,
+                "eligible_voters": len(voters),
+                "committed_ballots": len(state.get("ballots", [])),
+                "rejected_duplicates": len(state.get("duplicate_attempts", [])),
+            },
+            "session": diagnostics,
+        }
+        gemini_reply = query_gemini_voting_assistant(
+            query=raw_query,
+            last_error=last_error,
+            lang=lang,
+            context_snapshot=gemini_context,
+        )
+        if gemini_reply:
+            clean_lang = lang if lang in SUPPORTED_HELPDESK_LANGS else "en"
+            if not gemini_reply.get("in_scope", True):
+                out_report = respond("OUT_OF_SCOPE_VOTING_ONLY", "warning", [])
+                if str(gemini_reply.get("diagnosis", "")).strip():
+                    out_report["diagnosis"] = str(gemini_reply["diagnosis"]).strip()
+                out_report["ai_provider"] = "gemini"
+                out_report["ai_model"] = gemini_reply.get("model", "")
+                return out_report
+
+            act_dict = ACTION_LABELS.get(clean_lang, ACTION_LABELS["en"])
+            rec_actions = []
+            for idx, aid in enumerate(gemini_reply.get("recommended_action_ids") or []):
+                if aid in ALLOWED_ACTION_IDS:
+                    rec_actions.append(
+                        {
+                            "id": aid,
+                            "label": act_dict.get(aid) or ACTION_LABELS["en"].get(aid) or aid,
+                            "kind": "primary" if idx == 0 else "secondary",
+                        }
+                    )
+            sev = str(gemini_reply.get("severity", "info")).lower()
+            if sev not in ("info", "warning", "blocker"):
+                sev = "info"
+            steps = [
+                str(s).strip()
+                for s in (gemini_reply.get("resolution_steps") or [])
+                if str(s).strip()
+            ]
+            return {
+                "lang": clean_lang,
+                "issue_code": "GEMINI_VOTING_ASSISTANT",
+                "title": str(gemini_reply.get("title") or "AZERO VoteChain AI Assistant").strip(),
+                "severity": sev,
+                "diagnosis": str(gemini_reply.get("diagnosis") or "").strip(),
+                "resolution_steps": steps,
+                "auto_actions": rec_actions[:3],
+                "integrity_note": respond("SYSTEM_HEALTHY", "info", [])["integrity_note"],
+                "diagnostics": diagnostics,
+                "ai_provider": "gemini",
+                "ai_model": gemini_reply.get("model", ""),
+            }
+
+        # Strict voting-only fallback guard when Gemini key is absent or offline
+        if raw_query and not is_voting_system_query(raw_query, last_error):
+            return respond("OUT_OF_SCOPE_VOTING_ONLY", "warning", [])
+
         # 1. Duplicate-vote / nullifier / credential-reclaim errors take priority
         if kw("double_vote", combined_text):
             actions = [
@@ -2544,7 +2625,6 @@ class VoteChainStore:
                 "info",
                 [
                     {"id": "enable_readable_mode", "kind": "primary"},
-                    {"id": "open_customizer_text", "kind": "secondary"},
                 ],
             )
 

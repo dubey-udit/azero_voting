@@ -17,7 +17,7 @@
       scanBtn: 'Auto-Diagnose',
       askBtn: 'Ask AI',
       fabLabel: 'AI Help Desk',
-      placeholder: 'Describe any voting problem (e.g. GPS blocked, camera denied, DOB mismatch)...',
+      placeholder: 'Ask anything about this voting system or enter your issue...',
       stepLabel: 'Step',
       electionLabel: 'Election',
       ocrLabel: 'OCR',
@@ -32,27 +32,13 @@
       badgeNotice: 'ACTION NOTICE',
       welcomeTitle: 'AI Voting Help Desk Online',
       welcomeDiag: 'I inspect your live verification checks, MongoDB lookup status, camera/GPS readiness, credential nullifier, and receipt state—and execute fixes directly.',
-      welcomeStep: 'Choose any language above, tap an issue chip, or describe your problem below.',
-      welcomeNote: 'Integrity guard active: Help Desk never bypasses 1-person-1-vote, Admin/Auditor OTP auth, or ballot anonymity.',
+      welcomeStep: 'Choose any language above and type your voting-system question or issue below.',
+      welcomeNote: 'Voting-only AI guard active: answers only AZERO VoteChain questions and never bypasses 1-person-1-vote, OTP auth, or ballot anonymity.',
       welcomeBtn: 'Scan My Current Voting Step',
       autoBubble: 'Auto-diagnose current voting session',
       offlineTitle: 'Offline System Check Guidance',
       offlineDiag: 'Unable to reach backend diagnostic API right now. Use automatic recovery actions below.',
       actionFail: 'Could not apply action automatically.',
-      topics: [
-        { id: 'auto', label: 'Auto-Diagnose', query: '' },
-        { id: 'id_missing', label: 'ID Not Found', query: 'voter id not found in registry' },
-        { id: 'doc_mismatch', label: 'Name / DOB Mismatch', query: 'name or dob mismatch' },
-        { id: 'ocr', label: 'OCR Scan Issue', query: 'ocr scan upload stuck' },
-        { id: 'camera', label: 'Camera Blocked', query: 'camera permission denied liveness' },
-        { id: 'gps', label: 'GPS Out of Zone', query: 'gps geofence out of zone distance' },
-        { id: 'cred_dup', label: 'Credential Duplicate', query: 'duplicate credential already issued' },
-        { id: 'ballot_dup', label: 'Ballot Rejected', query: 'double vote nullifier ballot rejected' },
-        { id: 'salt', label: 'Masking / Salt', query: 'blinding salt ballot mask digest' },
-        { id: 'receipt', label: 'Verify Receipt', query: 'verify my ballot receipt privacy' },
-        { id: 'paused', label: 'Election Paused/Ended', query: 'election paused or concluded' },
-        { id: 'a11y', label: 'Language / Larger Text', query: 'switch language or larger readable text' },
-      ],
       actionsDone: {
         run_diagnostics: 'Live voting session diagnostics refreshed.',
         fix_voter_id_format: 'Formatted UniqueID Number to {voter_id}.',
@@ -93,27 +79,13 @@
       badgeNotice: 'सूचना',
       welcomeTitle: 'AI मतदान सहायता डेस्क सक्रिय है',
       welcomeDiag: 'मैं आपकी लाइव सत्यापन जांच, MongoDB स्थिति, कैमरा/GPS, क्रेडेंशियल और रसीद की जांच कर तुरंत समाधान लागू कर सकता हूँ।',
-      welcomeStep: 'ऊपर अपनी भाषा चुनें, किसी समस्या चिप पर क्लिक करें या नीचे अपना प्रश्न लिखें।',
-      welcomeNote: 'सुरक्षा नियम सक्रिय: सहायता डेस्क कभी भी 1-व्यक्ति-1-वोट, OTP प्रमाणीकरण या मतदाता गोपनीयता को बायपास नहीं करता।',
+      welcomeStep: 'ऊपर अपनी भाषा चुनें और नीचे केवल मतदान प्रणाली से जुड़ा अपना प्रश्न लिखें।',
+      welcomeNote: 'सुरक्षा नियम सक्रिय: यह AI केवल AZERO VoteChain मतदान प्रणाली के प्रश्नों का उत्तर देता है।',
       welcomeBtn: 'मेरा वर्तमान मतदान चरण जांचें',
       autoBubble: 'वर्तमान मतदान सत्र की स्वतः जांच करें',
       offlineTitle: 'ऑफ़लाइन सिस्टम जांच सहायता',
       offlineDiag: 'बैकएंड से संपर्क नहीं हो पा रहा है। नीचे दिए त्वरित सुधार बटन उपयोग करें।',
       actionFail: 'स्वचालित कार्रवाई पूरी नहीं हो सकी।',
-      topics: [
-        { id: 'auto', label: 'स्वतः जांचें', query: '' },
-        { id: 'id_missing', label: 'आईडी नहीं मिली', query: 'voter id not found in registry' },
-        { id: 'doc_mismatch', label: 'नाम / जन्मतिथि बेमेल', query: 'name or dob mismatch' },
-        { id: 'ocr', label: 'OCR स्कैन समस्या', query: 'ocr scan upload stuck' },
-        { id: 'camera', label: 'कैमरा अवरुद्ध', query: 'camera permission denied liveness' },
-        { id: 'gps', label: 'GPS क्षेत्र से बाहर', query: 'gps geofence out of zone distance' },
-        { id: 'cred_dup', label: 'डुप्लीकेट क्रेडेंशियल', query: 'duplicate credential already issued' },
-        { id: 'ballot_dup', label: 'मतपत्र अस्वीकृत', query: 'double vote nullifier ballot rejected' },
-        { id: 'salt', label: 'मास्किंग / सॉल्ट', query: 'blinding salt ballot mask digest' },
-        { id: 'receipt', label: 'रसीद सत्यापित करें', query: 'verify my ballot receipt privacy' },
-        { id: 'paused', label: 'चुनाव रुका / समाप्त', query: 'election paused or concluded' },
-        { id: 'a11y', label: 'भाषा / बड़ा टेक्स्ट', query: 'switch language or larger readable text' },
-      ],
       actionsDone: {
         run_diagnostics: 'लाइव मतदान सत्र जांच ताज़ा कर दी गई है।',
         fix_voter_id_format: 'मतदाता आईडी को {voter_id} में ठीक कर दिया गया।',
@@ -161,20 +133,6 @@
       offlineTitle: 'অফলাইন সিস্টেম সহায়তা',
       offlineDiag: 'ব্যাকএন্ডের সাথে সংযোগ পাওয়া যাচ্ছে না। নিচের দ্রুত সমাধান বোতামগুলো ব্যবহার করুন।',
       actionFail: 'স্বয়ংক্রিয় সমাধান চালানো যায়নি।',
-      topics: [
-        { id: 'auto', label: 'স্বয়ংক্রিয় পরীক্ষা', query: '' },
-        { id: 'id_missing', label: 'আইডি পাওয়া যায়নি', query: 'voter id not found in registry' },
-        { id: 'doc_mismatch', label: 'নাম / জন্মতারিখ অমিল', query: 'name or dob mismatch' },
-        { id: 'ocr', label: 'OCR স্ক্যান সমস্যা', query: 'ocr scan upload stuck' },
-        { id: 'camera', label: 'ক্যামেরা ব্লক হয়েছে', query: 'camera permission denied liveness' },
-        { id: 'gps', label: 'GPS এলাকার বাইরে', query: 'gps geofence out of zone distance' },
-        { id: 'cred_dup', label: 'ডুপ্লিকেট ক্রেডেনশিয়াল', query: 'duplicate credential already issued' },
-        { id: 'ballot_dup', label: 'ব্যালট বাতিল', query: 'double vote nullifier ballot rejected' },
-        { id: 'salt', label: 'মাস্কিং / সল্ট', query: 'blinding salt ballot mask digest' },
-        { id: 'receipt', label: 'রসিদ যাচাই', query: 'verify my ballot receipt privacy' },
-        { id: 'paused', label: 'নির্বাচন স্থগিত / সমাপ্ত', query: 'election paused or concluded' },
-        { id: 'a11y', label: 'ভাষা / বড় লেখা', query: 'switch language or larger readable text' },
-      ],
       actionsDone: {
         run_diagnostics: 'লাইভ ভোটিং সেশন পরীক্ষা রিফ্রেশ হয়েছে।',
         fix_voter_id_format: 'ভোটার আইডি {voter_id}-এ ঠিক করা হয়েছে।',
@@ -222,20 +180,6 @@
       offlineTitle: 'ఆఫ్‌లైన్ సిస్టమ్ తనిఖీ సహాయం',
       offlineDiag: 'బ్యాకెండ్ సర్వర్‌కు కనెక్ట్ కాలేదు. కింది త్వరిత పరిష్కార బటన్లు ఉపయోగించండి.',
       actionFail: 'ఆటోమేటిక్ చర్యను అమలు చేయలేకపోయాము.',
-      topics: [
-        { id: 'auto', label: 'స్వయంచాలక తనిఖీ', query: '' },
-        { id: 'id_missing', label: 'ID కనుగొనబడలేదు', query: 'voter id not found in registry' },
-        { id: 'doc_mismatch', label: 'పేరు / తేదీ సరిపోలలేదు', query: 'name or dob mismatch' },
-        { id: 'ocr', label: 'OCR స్కాన్ సమస్య', query: 'ocr scan upload stuck' },
-        { id: 'camera', label: 'కెమెరా బ్లాక్ అయింది', query: 'camera permission denied liveness' },
-        { id: 'gps', label: 'GPS ప్రాంతం వెలుపల', query: 'gps geofence out of zone distance' },
-        { id: 'cred_dup', label: 'డూప్లికేట్ క్రెడెన్షియల్', query: 'duplicate credential already issued' },
-        { id: 'ballot_dup', label: 'బ్యాలెట్ తిరస్కరణ', query: 'double vote nullifier ballot rejected' },
-        { id: 'salt', label: 'మాస్కింగ్ / సాల్ట్', query: 'blinding salt ballot mask digest' },
-        { id: 'receipt', label: 'రసీదు తనిఖీ', query: 'verify my ballot receipt privacy' },
-        { id: 'paused', label: 'ఎన్నిక నిలిపివేత / ముగింపు', query: 'election paused or concluded' },
-        { id: 'a11y', label: 'భాష / పెద్ద అక్షరాలు', query: 'switch language or larger readable text' },
-      ],
       actionsDone: {
         run_diagnostics: 'లైవ్ ఓటింగ్ సెషన్ తనిఖీలు తాజాగా నవీకరించబడ్డాయి.',
         fix_voter_id_format: 'ఓటర్ ID {voter_id}గా సరిదిద్దబడింది.',
@@ -283,20 +227,6 @@
       offlineTitle: 'ஆஃப்லைன் சரிபார்ப்பு உதவி',
       offlineDiag: 'பின்தள சேவையை அணுக முடியவில்லை. கீழே உள்ள மீட்பு பொத்தான்களைப் பயன்படுத்தவும்.',
       actionFail: 'தானியங்கு செயலை இயக்க முடியவில்லை.',
-      topics: [
-        { id: 'auto', label: 'தானியங்கு ஆய்வு', query: '' },
-        { id: 'id_missing', label: 'ID கிடைக்கவில்லை', query: 'voter id not found in registry' },
-        { id: 'doc_mismatch', label: 'பெயர் / தேதி முரண்', query: 'name or dob mismatch' },
-        { id: 'ocr', label: 'OCR ஸ்கேன் சிக்கல்', query: 'ocr scan upload stuck' },
-        { id: 'camera', label: 'கேமரா தடை', query: 'camera permission denied liveness' },
-        { id: 'gps', label: 'GPS எல்லைக்கு வெளியே', query: 'gps geofence out of zone distance' },
-        { id: 'cred_dup', label: 'நகல் சான்று', query: 'duplicate credential already issued' },
-        { id: 'ballot_dup', label: 'வாக்குச்சீட்டு நிராகரிப்பு', query: 'double vote nullifier ballot rejected' },
-        { id: 'salt', label: 'மறைப்பு / சால்ட்', query: 'blinding salt ballot mask digest' },
-        { id: 'receipt', label: 'ரசீது சரிபார்', query: 'verify my ballot receipt privacy' },
-        { id: 'paused', label: 'தேர்தல் நிறுத்தம் / முடிவு', query: 'election paused or concluded' },
-        { id: 'a11y', label: 'மொழி / பெரிய எழுத்து', query: 'switch language or larger readable text' },
-      ],
       actionsDone: {
         run_diagnostics: 'நேரலை வாக்களிப்பு அமர்வு ஆய்வு புதுப்பிக்கப்பட்டது.',
         fix_voter_id_format: 'வாக்காளர் ID {voter_id} என சரிசெய்யப்பட்டது.',
@@ -344,20 +274,6 @@
       offlineTitle: 'ऑफलाइन सिस्टीम तपासणी मदत',
       offlineDiag: 'बॅकएंडशी संपर्क होत नाही. खालील थेट उपाय बटणे वापरा.',
       actionFail: 'स्वयंचलित कृती पूर्ण होऊ शकली नाही.',
-      topics: [
-        { id: 'auto', label: 'स्वयंचलित तपासणी', query: '' },
-        { id: 'id_missing', label: 'आयडी सापडला नाही', query: 'voter id not found in registry' },
-        { id: 'doc_mismatch', label: 'नाव / तारीख जुळत नाही', query: 'name or dob mismatch' },
-        { id: 'ocr', label: 'OCR स्कॅन समस्या', query: 'ocr scan upload stuck' },
-        { id: 'camera', label: 'कॅमेरा अडवला', query: 'camera permission denied liveness' },
-        { id: 'gps', label: 'GPS क्षेत्राबाहेर', query: 'gps geofence out of zone distance' },
-        { id: 'cred_dup', label: 'डुप्लिकेट क्रेडेंशियल', query: 'duplicate credential already issued' },
-        { id: 'ballot_dup', label: 'मतपत्रिका नाकारली', query: 'double vote nullifier ballot rejected' },
-        { id: 'salt', label: 'मास्किंग / सॉल्ट', query: 'blinding salt ballot mask digest' },
-        { id: 'receipt', label: 'पावती तपासा', query: 'verify my ballot receipt privacy' },
-        { id: 'paused', label: 'निवडणूक थांबली / संपली', query: 'election paused or concluded' },
-        { id: 'a11y', label: 'भाषा / मोठा मजकूर', query: 'switch language or larger readable text' },
-      ],
       actionsDone: {
         run_diagnostics: 'लाइव्ह मतदान सत्र तपासणी अद्ययावत झाली.',
         fix_voter_id_format: 'मतदार आयडी {voter_id} मध्ये दुरुस्त केला.',
@@ -423,7 +339,6 @@
     });
 
     renderPreflightBar();
-    renderTopicChips();
   }
 
   function renderPreflightBar() {
@@ -451,27 +366,6 @@
       span.className = `hd-chip-status ${pill.cls}`;
       span.textContent = pill.label;
       bar.appendChild(span);
-    });
-  }
-
-  function renderTopicChips() {
-    const container = document.getElementById('helpDeskTopicChips');
-    if (!container) return;
-    const p = pack();
-
-    container.innerHTML = '';
-    p.topics.forEach((topic) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'hd-topic-btn';
-      btn.textContent = topic.label;
-      btn.addEventListener('click', () => {
-        runDiagnostic(topic.query, {
-          userBubble: topic.query ? topic.label : p.autoBubble,
-          overrideError: topic.query ? '' : undefined,
-        });
-      });
-      container.appendChild(btn);
     });
   }
 

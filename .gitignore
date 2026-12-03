@@ -1,0 +1,11 @@
+# Environment secrets (never commit .env!)
+.env
+.env.local
+.env.*.local
+
+# Python & local runtime state
+__pycache__/
+*.pyc
+*.pyo
+data/
+.vercel/
