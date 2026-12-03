@@ -7,7 +7,10 @@ at data/votechain_mongodb.json so the demo runs out-of-the-box with zero setup.
 
 from __future__ import annotations
 
+import base64
 import copy
+import hashlib
+import hmac
 import json
 import math
 import os
@@ -42,6 +45,41 @@ except ImportError:
 
 
 DEFAULT_ELECTION_ID = "AZERO-VOTE-2026-GENESIS"
+
+
+def _auth_signing_secret() -> bytes:
+    """Return HMAC signing key shared across serverless containers."""
+    secret = os.environ.get("VOTECHAIN_AUTH_SECRET", "azero-votechain-demo-hmac-2026-v1")
+    return secret.encode("utf-8")
+
+
+def _sign_stateless_token(prefix: str, payload: dict[str, Any]) -> str:
+    """Create a compact HMAC-SHA256 signed token verifiable across stateless instances."""
+    raw = json.dumps(payload, separators=(",", ":"), sort_keys=True).encode("utf-8")
+    b64 = base64.urlsafe_b64encode(raw).decode("ascii").rstrip("=")
+    sig = hmac.new(_auth_signing_secret(), f"{prefix}.{b64}".encode("utf-8"), hashlib.sha256).hexdigest()[:32]
+    return f"{prefix}.{b64}.{sig}"
+
+
+def _verify_stateless_token(prefix: str, token: str) -> dict[str, Any] | None:
+    """Verify and decode a compact HMAC-SHA256 signed token."""
+    if not token or not token.startswith(f"{prefix}."):
+        return None
+    parts = token.split(".")
+    if len(parts) != 3 or parts[0] != prefix:
+        return None
+    _, b64, sig = parts
+    expected_sig = hmac.new(
+        _auth_signing_secret(), f"{prefix}.{b64}".encode("utf-8"), hashlib.sha256
+    ).hexdigest()[:32]
+    if not secrets.compare_digest(sig, expected_sig):
+        return None
+    try:
+        padded = b64 + ("=" * ((4 - len(b64) % 4) % 4))
+        data = json.loads(base64.urlsafe_b64decode(padded.encode("ascii")).decode("utf-8"))
+        return data if isinstance(data, dict) else None
+    except Exception:
+        return None
 
 SEED_CANDIDATES = [
     {
@@ -1987,10 +2025,22 @@ class VoteChainStore:
                 }
 
             otp_code = f"{secrets.randbelow(900000) + 100000:06d}"
-            challenge_id = f"otp_{secrets.token_hex(12)}"
+            nonce = secrets.token_hex(8)
             ttl_seconds = 300
             expires_at = _iso_after_seconds(ttl_seconds)
-            otp_hash = sha256_hex(f"{scfg['otp_domain']}|{challenge_id}|{normalized}|{otp_code}")
+            exp_ts = int(datetime.now(timezone.utc).timestamp()) + ttl_seconds
+            otp_hash = sha256_hex(f"{scfg['otp_domain']}|{nonce}|{normalized}|{otp_code}")
+            challenge_id = _sign_stateless_token(
+                "otp1",
+                {
+                    "s": sector,
+                    "u": sector_user[id_field],
+                    "m": normalized,
+                    "n": nonce,
+                    "h": otp_hash,
+                    "e": exp_ts,
+                },
+            )
 
             challenges = [
                 ch
@@ -2000,6 +2050,7 @@ class VoteChainStore:
             challenges.append(
                 {
                     "challenge_id": challenge_id,
+                    "nonce": nonce,
                     "user_id": sector_user[id_field],
                     "mobile_number": normalized,
                     "otp_hash": otp_hash,
@@ -2096,6 +2147,31 @@ class VoteChainStore:
                 None,
             )
             if not challenge:
+                signed_ch = _verify_stateless_token("otp1", cleaned_challenge)
+                if (
+                    signed_ch
+                    and signed_ch.get("s") == sector
+                    and signed_ch.get("m") == normalized
+                ):
+                    exp_iso = (
+                        datetime.fromtimestamp(int(signed_ch.get("e", 0)), timezone.utc)
+                        .isoformat()
+                        .replace("+00:00", "Z")
+                    )
+                    challenge = {
+                        "challenge_id": cleaned_challenge,
+                        "nonce": signed_ch.get("n", ""),
+                        "user_id": signed_ch.get("u", ""),
+                        "mobile_number": normalized,
+                        "otp_hash": signed_ch.get("h", ""),
+                        "attempts": 0,
+                        "max_attempts": 5,
+                        "verified": False,
+                        "created_at": now,
+                        "expires_at": exp_iso,
+                    }
+                    state.setdefault(challenges_col, []).append(challenge)
+            if not challenge:
                 return 404, {"error": "OTP challenge not found. Request a new OTP."}
 
             if challenge.get("verified"):
@@ -2107,8 +2183,9 @@ class VoteChainStore:
             if challenge.get("attempts", 0) >= challenge.get("max_attempts", 5):
                 return 429, {"error": "Maximum OTP verification attempts exceeded. Request a new OTP."}
 
+            hash_nonce = challenge.get("nonce") or cleaned_challenge
             expected_hash = sha256_hex(
-                f"{scfg['otp_domain']}|{cleaned_challenge}|{normalized}|{cleaned_otp}"
+                f"{scfg['otp_domain']}|{hash_nonce}|{normalized}|{cleaned_otp}"
             )
             if not secrets.compare_digest(expected_hash, challenge["otp_hash"]):
                 challenge["attempts"] = challenge.get("attempts", 0) + 1
@@ -2130,10 +2207,23 @@ class VoteChainStore:
             challenge["verified"] = True
             challenge["verified_at"] = now
 
-            session_token = f"{scfg['token_prefix']}{secrets.token_hex(24)}"
-            token_hash = sha256_hex(session_token)
-            expires_at = _iso_after_seconds(7200)
+            ttl_session = 7200
+            session_exp_ts = int(datetime.now(timezone.utc).timestamp()) + ttl_session
+            expires_at = _iso_after_seconds(ttl_session)
             masked = mask_mobile(normalized)
+            session_token = _sign_stateless_token(
+                f"{scfg['token_prefix']}v1",
+                {
+                    "s": sector,
+                    "u": sector_user[id_field],
+                    "n": sector_user["full_name"],
+                    "r": sector_user["role"],
+                    "m": masked,
+                    "e": session_exp_ts,
+                    "j": secrets.token_hex(8),
+                },
+            )
+            token_hash = sha256_hex(session_token)
 
             sessions = [
                 s
@@ -2198,23 +2288,46 @@ class VoteChainStore:
         token_hash = sha256_hex(token)
         with self._lock:
             state = self._read_state()
+            if token_hash in state.get("revoked_session_hashes", []):
+                return None
             session = next(
                 (s for s in state.get(scfg["sessions_col"], []) if s.get("token_hash") == token_hash),
                 None,
             )
-            if not session:
-                return None
-            if datetime.now(timezone.utc) > _parse_iso(session["expires_at"]):
-                return None
-            uid = session.get("user_id") or session.get(id_field)
-            return {
-                "user_id": uid,
-                id_field: uid,
-                "full_name": session["full_name"],
-                "role": session["role"],
-                "masked_mobile": session["masked_mobile"],
-                "expires_at": session["expires_at"],
-            }
+            if session:
+                if datetime.now(timezone.utc) > _parse_iso(session["expires_at"]):
+                    return None
+                uid = session.get("user_id") or session.get(id_field)
+                return {
+                    "user_id": uid,
+                    id_field: uid,
+                    "full_name": session["full_name"],
+                    "role": session["role"],
+                    "masked_mobile": session["masked_mobile"],
+                    "expires_at": session["expires_at"],
+                }
+
+            signed_sess = _verify_stateless_token(f"{scfg['token_prefix']}v1", token)
+            if (
+                signed_sess
+                and signed_sess.get("s") == sector
+                and int(signed_sess.get("e", 0)) >= int(datetime.now(timezone.utc).timestamp())
+            ):
+                uid = signed_sess.get("u", "")
+                exp_iso = (
+                    datetime.fromtimestamp(int(signed_sess.get("e", 0)), timezone.utc)
+                    .isoformat()
+                    .replace("+00:00", "Z")
+                )
+                return {
+                    "user_id": uid,
+                    id_field: uid,
+                    "full_name": signed_sess.get("n", ""),
+                    "role": signed_sess.get("r", ""),
+                    "masked_mobile": signed_sess.get("m", ""),
+                    "expires_at": exp_iso,
+                }
+            return None
 
     def logout_sector_session(self, sector: str, session_token: str) -> dict[str, Any]:
         """Revoke an active sector session token."""
@@ -2229,6 +2342,11 @@ class VoteChainStore:
                 s for s in state.get(sessions_col, []) if s.get("token_hash") != token_hash
             ]
             removed = before != len(state[sessions_col])
+            revoked_list = state.setdefault("revoked_session_hashes", [])
+            if token_hash and token_hash not in revoked_list:
+                revoked_list.append(token_hash)
+                state["revoked_session_hashes"] = revoked_list[-200:]
+                removed = True
             if removed:
                 self._write_state(state)
             return {"logged_out": True, "sector": sector, "revoked": removed}

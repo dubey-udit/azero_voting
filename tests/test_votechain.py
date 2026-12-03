@@ -792,6 +792,34 @@ class TestVoteChainHTTPAPI(unittest.TestCase):
         self.assertTrue(data_two["verified"])
         self.assertEqual(data_two["checks"]["liveness_blink_count"], 2)
 
+    def test_stateless_otp_challenge_and_session_across_cold_instances(self) -> None:
+        with tempfile.TemporaryDirectory() as d1, tempfile.TemporaryDirectory() as d2, tempfile.TemporaryDirectory() as d3:
+            store_a = VoteChainStore(data_file=Path(d1) / "a.json")
+            store_b = VoteChainStore(data_file=Path(d2) / "b.json")
+            store_c = VoteChainStore(data_file=Path(d3) / "c.json")
+
+            req_code, req_data = store_a.request_sector_otp("admin", "+919876543210")
+            self.assertEqual(req_code, 200)
+            challenge_id = req_data["challenge_id"]
+            otp_code = req_data["demo_otp_preview"]
+
+            # Cold instance B has never seen request_sector_otp, yet verifies cleanly
+            ver_code, ver_data = store_b.verify_sector_otp(
+                "admin", "+919876543210", challenge_id, otp_code
+            )
+            self.assertEqual(ver_code, 200)
+            self.assertTrue(ver_data["authenticated"])
+            session_token = ver_data["session_token"]
+
+            # Cold instance C has never seen verify_sector_otp, yet validates session cleanly
+            officer = store_c.validate_sector_session("admin", session_token)
+            self.assertIsNotNone(officer)
+            self.assertEqual(officer["full_name"], ver_data["officer"]["full_name"])
+
+            # Wrong OTP on cold instance still rejects with 401
+            bad_code, _ = store_c.verify_sector_otp("admin", "+919876543210", challenge_id, "000000")
+            self.assertEqual(bad_code, 401)
+
 
 if __name__ == "__main__":
     unittest.main()
